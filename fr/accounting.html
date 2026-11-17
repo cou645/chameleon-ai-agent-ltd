@@ -278,6 +278,7 @@
 <div class="sg-frame"><img alt="Chameleon Accounting MTD — Écran Factures avec factures, devis et un bouton Nouvelle facture" loading="lazy" src="../accounting-assets/xsr-261025121635.png"/><div class="sg-cap">Factures et devis</div></div>
 <div class="sg-frame"><img alt="Chameleon Accounting MTD — Écran Agent : interrogez votre propre IA sur les livres avec des outils en lecture seule" loading="lazy" src="../accounting-assets/xsr-261025121659.png"/><div class="sg-cap">Renseignez-vous sur les livres</div></div>
 <div class="sg-frame"><img alt="Chameleon Accounting MTD — Paramètres : détails de l'entreprise, début de la période comptable, contact, clé Companies House et sauvegardes cryptées" loading="lazy" src="../accounting-assets/xsr-261025121722.png"/><div class="sg-cap">Paramètres et sauvegardes</div></div>
+<div class="sg-frame"><img alt="Chameleon Accounting — onglet du tableau de bord : revenus, dépenses, bénéfice net et TVA due depuis le début de l'année, les cases de déclaration de TVA pour la période et les transactions récentes" loading="lazy" src="../accounting-assets/xsr-261113134147.png"/><div class="sg-cap">Onglet Tableau de bord</div></div>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>Codes de TVA</h2>
@@ -353,6 +354,33 @@
 <a class="btn" href="../index.html">← Retour à l'aperçu</a>
 </div>
 <div class="section-title" style="margin-top:3rem;">
+<h2>Votre ordinateur est-il sécurisé pour vos livres ?</h2>
+<p>Vos livres vivent sur votre propre ordinateur, sa sécurité est donc aussi importante que celle de l'application.</p>
+</div>
+<p>Chameleon Accounting MTD conserve votre grand livre, votre connexion HMRC et vos coordonnées bancaires sur votre propre appareil, pas sur nos serveurs. Cela vous protège contre une violation de notre côté, mais cela signifie qu'un ordinateur portable perdu, un disque non crypté ou un système obsolète met vos livres en danger. Ainsi, l'application peut vérifier l'ordinateur sur lequel elle s'exécute et vous indiquer, en termes simples, ce qu'il faut réparer.</p>
+<div class="cards">
+<div class="card">
+<div class="card-icon">🛡️</div>
+<h3>Vérifiez cet appareil</h3>
+<p>Dans Paramètres, <strong>Vérifiez cet appareil</strong> effectue 18 vérifications sous Windows, macOS et Linux. Le système reçoit-il toujours des mises à jour de sécurité et sont-elles installées ? Le disque est-il crypté ? Le pare-feu, la protection contre les logiciels malveillants et le verrouillage de l'écran sont-ils activés ? Travaillez-vous en tant qu'administrateur ou le bureau à distance est-il ouvert au réseau ? D'autres personnes sur l'ordinateur peuvent-elles ouvrir les fichiers de l'application, ou se trouvent-ils dans un dossier de synchronisation dans le cloud ? Le registre est-il crypté et les sauvegardes sont-elles récentes ? Chaque résultat indique quoi faire et vous pouvez enregistrer un rapport.</p>
+</div>
+<div class="card">
+<div class="card-icon">👀</div>
+<h3>Lecture seule : rien n'est modifié</h3>
+<p>La vérification de l'appareil lit les paramètres et ne change rien. Il ne nécessite aucun droit d'administrateur. Le rapport reste sur votre ordinateur jusqu'à ce que vous l'enregistriez, et il ne contient aucun nom d'utilisateur, nom d'ordinateur ou adresse réseau. Si vous l'autorisez, il vérifie également votre horloge et la connexion sécurisée au HMRC, en contactant uniquement HMRC et GOV.UK, comme le fait déjà l'application. Si quelque chose ne peut pas être vérifié, il le dit plutôt que de l'appeler une réussite.</p>
+</div>
+<div class="card">
+<div class="card-icon">🧰</div>
+<h3>Pour les comptables et les aides informatiques</h3>
+<p>Une version autonome effectue les mêmes vérifications sans l’application, pour quelqu’un qui s’occupe de plusieurs ordinateurs. Il peut enregistrer ses résultats sous une forme qu'un programme peut collecter et comparer. Il n'est pas encore disponible en téléchargement.</p>
+</div>
+<div class="card">
+<div class="card-icon">🧪</div>
+<h3>Comment la vérification de l'appareil est testée</h3>
+<p>32 tests automatisés rejouent les réponses d'ordinateurs Windows, macOS et Linux bien entretenus et mal entretenus, enregistrées à partir des propres outils de ces systèmes. Un test échoue si une vérification exécute une commande susceptible de changer quelque chose, et un autre si un rapport contient des informations personnelles. Les dates de support des systèmes d'exploitation sont obsolètes, donc un test échoue si personne ne les a revérifiés dans les six mois. Les vérifications Windows et macOS sont testées sur ces réponses enregistrées ; les tests sur de vrais ordinateurs Windows et Mac sont encore à venir.</p>
+</div>
+</div>
+<div class="section-title" style="margin-top:3rem;">
 <h2>Comment il est construit et testé</h2>
 <p>Le logiciel fiscal doit être correct, donc la majeure partie du travail consiste à le prouver</p>
 </div>
@@ -388,6 +416,11 @@
 <h3>3. Prochainement, potentiellement : les comptes statutaires</h3>
 <p>Nous disposons de versions provisoires, pas encore publiées, des comptes annuels qu'une micro-entité (FRS 105) ou une petite entreprise (FRS 102 Section 1A) doit préparer, un calcul d'impôt selon la présentation prescrite par HMRC et une déclaration de revenus des sociétés (CT600). Ils pourraient laisser une petite entreprise faire sa clôture d’année au même endroit. <strong>Cette application ne peut en déposer aucune aujourd’hui, et nous ne promettons pas qu’elle le fera.</strong> Cela dépend de l'examen d'un comptable, de la reconnaissance par le HMRC du logiciel pour les déclarations de revenus des sociétés, de la réussite des services de test du HMRC et des propres exigences de Companies House.</p>
 </div>
+<div class="card">
+<div class="card-icon">📋</div>
+<h3>Documents de sécurité, vérifiés comme code</h3>
+<p>ISO/IEC 27001 est la norme internationale pour la gestion de la sécurité de l'information. Il répertorie 93 mesures de sécurité, et une entreprise doit dire pour chacune si elle s'applique et ce qui le prouve. Nous conservons cette liste et des tests automatisés vérifient à chaque changement que les 93 sont présents, que chaque fichier et test nommé comme preuve existe et que les scores de risque s'additionnent. La première analyse a révélé qu'il manquait 14 mesures dans notre liste ; ils sont désormais couverts. Nous travaillons vers la norme ; nous sommes <strong>non certifié</strong> à cela.</p>
+</div>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>Utilisateurs Linux : noyau standard recommandé</h2>
@@ -422,6 +455,13 @@
 <li><a href="https://www.icaew.com/technical/corporate-reporting/uk-gaap/uk-gaap-faqs/micro-entities-accounts-faqs" rel="noopener">ICAEW : FAQ sur les comptes de micro-entités</a></li>
 <li><a href="https://www.icaew.com/insights/viewpoints-on-the-news/2024/dec-2024/uk-company-size-thresholds-to-increase-from-april-2025" rel="noopener">ICAEW : les seuils de taille des entreprises au Royaume-Uni augmentent à partir d'avril 2025</a></li>
 <li><a href="https://gofile.co.uk/knowledgebase/corporation-tax/ct-payment-deadlines/" rel="noopener">GoFile : délais de paiement de l'impôt sur les sociétés</a></li>
+<li><a href="https://www.iso.org/standard/27001" rel="noopener">ISO/IEC 27001 :2022 : Systèmes de gestion de la sécurité de l'information, exigences</a></li>
+<li><a href="https://www.iso.org/standard/75652.html" rel="noopener">ISO/IEC 27002 : 2022 : Contrôles de sécurité des informations</a></li>
+<li><a href="https://www.iso27001security.com/" rel="noopener">Forum ISO27k : ISO27k Toolkit (gratuit, CC BY-NC-SA 4.0), étudié pour la vérification des appareils et nos enregistrements de sécurité</a></li>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro" rel="noopener">Microsoft : cycle de vie de Windows 11 Famille et Pro</a></li>
+<li><a href="https://support.apple.com/en-gb/HT201222" rel="noopener">Apple : versions de sécurité</a></li>
+<li><a href="https://ubuntu.com/about/release-cycle" rel="noopener">Ubuntu : cycle de publication</a></li>
+<li><a href="https://wiki.debian.org/LTS" rel="noopener">Debian : support à long terme</a></li>
 </ul>
 </div>
 <footer>

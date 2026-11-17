@@ -278,6 +278,7 @@
 <div class="sg-frame"><img alt="Chameleon Accounting MTD — 带有发票、报价和新发票按钮的发票屏幕" loading="lazy" src="../accounting-assets/xsr-261025121635.png"/><div class="sg-cap">发票和报价</div></div>
 <div class="sg-frame"><img alt="Chameleon Accounting MTD — 代理屏幕：使用只读工具向您自己的 AI 询问书籍" loading="lazy" src="../accounting-assets/xsr-261025121659.png"/><div class="sg-cap">询问有关书籍的问题</div></div>
 <div class="sg-frame"><img alt="Chameleon Accounting MTD — 设置：公司详细信息、会计​​期间开始、联系人、公司内部密钥和加密备份" loading="lazy" src="../accounting-assets/xsr-261025121722.png"/><div class="sg-cap">设置和备份</div></div>
+<div class="sg-frame"><img alt="Chameleon Accounting — 仪表板选项卡：年初至今的收入、支出、净利润和应缴增值税、该期间的增值税申报表以及最近的交易" loading="lazy" src="../accounting-assets/xsr-261113134147.png"/><div class="sg-cap">仪表板选项卡</div></div>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>增值税代码</h2>
@@ -353,6 +354,33 @@
 <a class="btn" href="../index.html">← 返回概述</a>
 </div>
 <div class="section-title" style="margin-top:3rem;">
+<h2>您的电脑对您的书籍安全吗？</h2>
+<p>您的图书存储在您自己的计算机上，因此其安全性与应用程序的安全性一样重要</p>
+</div>
+<p>Chameleon Accounting MTD 将您的账本、HMRC 登录信息和银行详细信息保存在您自己的设备上，而不是我们的服务器上。这可以保护您免受我们的破坏，但这意味着丢失的笔记本电脑、未加密的磁盘或过时的系统会使您的书籍面临风险。因此，该应用程序可以检查运行它的计算机，并用简单的语言告诉您要修复什么。</p>
+<div class="cards">
+<div class="card">
+<div class="card-icon">🛡️</div>
+<h3>检查此设备</h3>
+<p>在“设置”中， <strong>检查此设备</strong> 在 Windows、macOS 和 Linux 上运行 18 项检查。系统是否仍然可以获得安全更新，并且是否已安装？磁盘是否加密？防火墙、恶意软件防护和屏幕锁定是否打开？您是否以管理员身份工作，或者远程桌面是否向网络开放？计算机上的其他人是否可以打开应用程序的文件，或者它们是否位于云同步文件夹中？账本是否已加密，备份是否是最新的？每个结果都会说明要做什么，并且您可以保存报告。</p>
+</div>
+<div class="card">
+<div class="card-icon">👀</div>
+<h3>只读：没有任何改变</h3>
+<p>设备检查会读取设置并且不会更改任何内容。它不需要管理员权限。除非您保存，否则该报告将保留在您的计算机上，并且它不包含用户名、计算机名或网络地址。如果您允许，它还会检查您的时钟以及与 HMRC 的安全连接，仅联系 HMRC 和 GOV.UK，就像应用程序已经做的那样。如果某些东西无法检查，它会这样说，而不是称其为通过。</p>
+</div>
+<div class="card">
+<div class="card-icon">🧰</div>
+<h3>适合会计师和 IT 助手</h3>
+<p>对于照顾多台计算机的人来说，独立版本在没有应用程序的情况下运行相同的检查。它可以以程序可以收集和比较的形式保存其结果。目前尚无法下载。</p>
+</div>
+<div class="card">
+<div class="card-icon">🧪</div>
+<h3>如何测试设备检查</h3>
+<p>32 项自动化测试重播了保存良好和保存不当的 Windows、macOS 和 Linux 计算机的答案，这些答案是通过这些系统自己的工具记录的。如果任何检查运行可能更改某些内容的命令，则一项测试将失败；如果报告包含个人详细信息，则另一项测试将失败。操作系统的支持日期已经过时，因此如果六个月内没有人重新检查它们，测试就会失败。 Windows 和 macOS 检查是根据这些记录的答案进行测试的；真正的 Windows 和 Mac 计算机上的测试尚未完成。</p>
+</div>
+</div>
+<div class="section-title" style="margin-top:3rem;">
 <h2>它是如何构建和测试的</h2>
 <p>税务软件必须正确，因此大部分工作都用于证明它</p>
 </div>
@@ -388,6 +416,11 @@
 <h3>3. 接下来可能：法定账户</h3>
 <p>我们有微型实体 (FRS 105) 或小型公司 (FRS 102 第 1A 部分) 必须准备的年度账目、HMRC 规定布局中的税务计算以及公司纳税申报表 (CT600) 的工作草案（尚未发布）。他们可以让一家小公司在一个地方进行年终总结。 <strong>该应用程序今天无法归档其中的任何内容，我们也不保证它会这样做。</strong> 这取决于会计师的审查、HMRC 是否认可公司纳税申报表软件、是否通过 HMRC 的测试服务以及 Companies House 自己的要求。</p>
 </div>
+<div class="card">
+<div class="card-icon">📋</div>
+<h3>安全文件，像代码一样检查</h3>
+<p>ISO/IEC 27001 是管理信息安全的国际标准。它列出了 93 项安全措施，公司必须对每一项措施说明其是否适用以及有何证据证明。我们保留该列表，并通过自动化测试检查所有 93 项都存在的每一项更改、作为证据命名的每个文件和测试是否存在以及风险评分是否相加。第一次运行发现我们的列表中缺少 14 项措施；现在它们已被覆盖。我们正在努力实现标准；我们是 <strong>未认证</strong> 到它。</p>
+</div>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>Linux用户：推荐标准内核</h2>
@@ -422,6 +455,13 @@
 <li><a href="https://www.icaew.com/technical/corporate-reporting/uk-gaap/uk-gaap-faqs/micro-entities-accounts-faqs" rel="noopener">ICAEW：微型实体账户常见问题解答</a></li>
 <li><a href="https://www.icaew.com/insights/viewpoints-on-the-news/2024/dec-2024/uk-company-size-thresholds-to-increase-from-april-2025" rel="noopener">ICAEW：英国公司规模门槛自 2025 年 4 月起提高</a></li>
 <li><a href="https://gofile.co.uk/knowledgebase/corporation-tax/ct-payment-deadlines/" rel="noopener">GoFile：公司税缴纳期限</a></li>
+<li><a href="https://www.iso.org/standard/27001" rel="noopener">ISO/IEC 27001:2022：信息安全管理体系、要求</a></li>
+<li><a href="https://www.iso.org/standard/75652.html" rel="noopener">ISO/IEC 27002:2022：信息安全控制</a></li>
+<li><a href="https://www.iso27001security.com/" rel="noopener">ISO27k 论坛：ISO27k 工具包（免费，CC BY-NC-SA 4.0），研究设备检查和我们的安全记录</a></li>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro" rel="noopener">微软：Windows 11 家庭版和专业版生命周期</a></li>
+<li><a href="https://support.apple.com/en-gb/HT201222" rel="noopener">苹果：安全发布</a></li>
+<li><a href="https://ubuntu.com/about/release-cycle" rel="noopener">Ubuntu：发布周期</a></li>
+<li><a href="https://wiki.debian.org/LTS" rel="noopener">Debian：长期支持</a></li>
 </ul>
 </div>
 <footer>

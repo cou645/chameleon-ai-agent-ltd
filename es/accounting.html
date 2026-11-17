@@ -278,6 +278,7 @@
 <div class="sg-frame"><img alt="Chameleon Accounting MTD: pantalla Facturas con facturas, cotizaciones y un botón Nueva factura" loading="lazy" src="../accounting-assets/xsr-261025121635.png"/><div class="sg-cap">Facturas y cotizaciones</div></div>
 <div class="sg-frame"><img alt="Chameleon Accounting MTD - Pantalla de agente: pregunte a su propia IA sobre los libros con herramientas de solo lectura" loading="lazy" src="../accounting-assets/xsr-261025121659.png"/><div class="sg-cap">pregunta por los libros</div></div>
 <div class="sg-frame"><img alt="Chameleon Accounting MTD - Configuración: detalles de la empresa, inicio del período contable, contacto, clave de Companies House y copias de seguridad cifradas" loading="lazy" src="../accounting-assets/xsr-261025121722.png"/><div class="sg-cap">Configuraciones y copias de seguridad</div></div>
+<div class="sg-frame"><img alt="Chameleon Accounting: pestaña del panel de control: ingresos, gastos, ganancias netas e IVA adeudados del año hasta la fecha, casillas de devolución de IVA para el período y transacciones recientes" loading="lazy" src="../accounting-assets/xsr-261113134147.png"/><div class="sg-cap">Pestaña Panel de control</div></div>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>Códigos de IVA</h2>
@@ -353,6 +354,33 @@
 <a class="btn" href="../index.html">← Volver a la descripción general</a>
 </div>
 <div class="section-title" style="margin-top:3rem;">
+<h2>¿Su computadora es segura para sus libros?</h2>
+<p>Tus libros residen en tu propia computadora, por lo que su seguridad es tan importante como la de la aplicación.</p>
+</div>
+<p>Chameleon Accounting MTD mantiene su libro de contabilidad, su inicio de sesión en HMRC y sus datos bancarios en su propio dispositivo, no en nuestros servidores. Eso lo protege de una infracción por nuestra parte, pero significa que una computadora portátil perdida, un disco no cifrado o un sistema desactualizado ponen sus libros en riesgo. Entonces, la aplicación puede verificar la computadora en la que se ejecuta y decirle, en palabras sencillas, qué arreglar.</p>
+<div class="cards">
+<div class="card">
+<div class="card-icon">🛡️</div>
+<h3>Comprueba este dispositivo</h3>
+<p>En Configuración, <strong>Comprueba este dispositivo</strong> ejecuta 18 comprobaciones en Windows, macOS y Linux. ¿El sistema todavía recibe actualizaciones de seguridad y están instaladas? ¿Está cifrado el disco? ¿Están activados el firewall, la protección contra malware y el bloqueo de pantalla? ¿Está trabajando como administrador o el escritorio remoto está abierto a la red? ¿Pueden otras personas en la computadora abrir los archivos de la aplicación o están en una carpeta de sincronización en la nube? ¿Está cifrado el libro de contabilidad y las copias de seguridad son recientes? Cada resultado dice qué hacer y puede guardar un informe.</p>
+</div>
+<div class="card">
+<div class="card-icon">👀</div>
+<h3>Sólo lectura: nada ha cambiado</h3>
+<p>La verificación del dispositivo lee la configuración y no cambia nada. No necesita derechos de administrador. El informe permanece en su computadora a menos que lo guarde y no contiene nombres de usuario, nombres de computadora ni direcciones de red. Si lo permite, también verifica su reloj y la conexión segura a HMRC, contactando solo a HMRC y GOV.UK, como ya lo hace la aplicación. Si algo no se puede verificar, lo dice en lugar de llamarlo aprobado.</p>
+</div>
+<div class="card">
+<div class="card-icon">🧰</div>
+<h3>Para contables y ayudantes de TI</h3>
+<p>Una versión independiente ejecuta las mismas comprobaciones sin la aplicación, para alguien que cuida varias computadoras. Puede guardar sus resultados en un formulario que un programa pueda recopilar y comparar. Aún no está disponible para descargar.</p>
+</div>
+<div class="card">
+<div class="card-icon">🧪</div>
+<h3>Cómo se prueba la verificación del dispositivo</h3>
+<p>32 pruebas automatizadas reproducen las respuestas de computadoras Windows, macOS y Linux bien y mal mantenidas, registradas desde las propias herramientas de esos sistemas. Una prueba falla si alguna verificación ejecuta un comando que podría cambiar algo, y otra si un informe contiene detalles personales. Las fechas de soporte para los sistemas operativos quedan obsoletas, por lo que una prueba falla si nadie las vuelve a verificar en seis meses. Las comprobaciones de Windows y macOS se prueban con esas respuestas grabadas; Las pruebas en computadoras reales con Windows y Mac aún están por llegar.</p>
+</div>
+</div>
+<div class="section-title" style="margin-top:3rem;">
 <h2>Cómo se construye y prueba</h2>
 <p>El software fiscal tiene que ser correcto, por lo que la mayor parte del trabajo consiste en demostrarlo</p>
 </div>
@@ -388,6 +416,11 @@
 <h3>3. Próximamente, potencialmente: cuentas estatutarias</h3>
 <p>Tenemos borradores de trabajo, que aún no se han publicado, de las cuentas anuales que debe preparar una microentidad (FRS 105) o una pequeña empresa (FRS 102 Sección 1A), un cálculo de impuestos en el diseño prescrito por HMRC y una declaración de impuestos de la empresa (CT600). Podrían dejar que una pequeña empresa cierre su año en un solo lugar. <strong>Esta aplicación no puede presentar ninguno de ellos hoy y no prometemos que lo hará.</strong> Eso depende de la revisión de un contador, de que HMRC reconozca el software para las declaraciones de impuestos de las empresas, de que se aprueben los servicios de prueba de HMRC y de los propios requisitos de Companies House.</p>
 </div>
+<div class="card">
+<div class="card-icon">📋</div>
+<h3>Papeleo de seguridad, verificado como código.</h3>
+<p>ISO/IEC 27001 es el estándar internacional para la gestión de la seguridad de la información. Enumera 93 medidas de seguridad, y una empresa debe decir para cada una si aplica y qué lo demuestra. Mantenemos esa lista y las pruebas automatizadas verifican cada cambio, que los 93 están ahí, que cada archivo y prueba nombrados como prueba existe y que las puntuaciones de riesgo se suman. La primera ejecución encontró que faltaban 14 medidas en nuestra lista; ahora están cubiertos. Estamos trabajando para lograr el estándar; somos <strong>no certificado</strong> lo.</p>
+</div>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>Usuarios de Linux: se recomienda el kernel estándar</h2>
@@ -422,6 +455,13 @@
 <li><a href="https://www.icaew.com/technical/corporate-reporting/uk-gaap/uk-gaap-faqs/micro-entities-accounts-faqs" rel="noopener">ICAEW: Preguntas frecuentes sobre cuentas de microentidades</a></li>
 <li><a href="https://www.icaew.com/insights/viewpoints-on-the-news/2024/dec-2024/uk-company-size-thresholds-to-increase-from-april-2025" rel="noopener">ICAEW: los umbrales de tamaño de las empresas del Reino Unido aumentan a partir de abril de 2025</a></li>
 <li><a href="https://gofile.co.uk/knowledgebase/corporation-tax/ct-payment-deadlines/" rel="noopener">GoFile: Plazos de pago del Impuesto sobre Sociedades</a></li>
+<li><a href="https://www.iso.org/standard/27001" rel="noopener">ISO/IEC 27001:2022: Sistemas de gestión de seguridad de la información, requisitos</a></li>
+<li><a href="https://www.iso.org/standard/75652.html" rel="noopener">ISO/IEC 27002:2022: Controles de seguridad de la información</a></li>
+<li><a href="https://www.iso27001security.com/" rel="noopener">Foro ISO27k: ISO27k Toolkit (gratis, CC BY-NC-SA 4.0), estudiado para la verificación de dispositivos y nuestros registros de seguridad</a></li>
+<li><a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro" rel="noopener">Microsoft: ciclo de vida de Windows 11 Home y Pro</a></li>
+<li><a href="https://support.apple.com/en-gb/HT201222" rel="noopener">Apple: comunicados de seguridad</a></li>
+<li><a href="https://ubuntu.com/about/release-cycle" rel="noopener">Ubuntu: ciclo de lanzamiento</a></li>
+<li><a href="https://wiki.debian.org/LTS" rel="noopener">Debian: soporte a largo plazo</a></li>
 </ul>
 </div>
 <footer>
