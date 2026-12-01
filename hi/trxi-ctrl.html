@@ -63,7 +63,7 @@
 <p class="sub">आपके Linux डेस्कटॉप के लिए मुफ़्त रिमोट नियंत्रण — Bluetooth, फ़ायरवॉल, ऑडियो, मीडिया, विंडो, टर्मिनल, स्क्रीन शेयर, साझा क्लिपबोर्ड और AI चैट, अपने फ़ोन से या किसी अन्य कंप्यूटर से — साथ ही, रूट किए गए फ़ोन पर, एक VPN हॉटस्पॉट और USB मास स्टोरेज। Debian Trixie के लिए बनाया गया; अधिकांश अन्य X11 Linux डेस्कटॉप पर भी काम करता है।</p>
 <div class="hero-badges">
 <span class="badge">🆓 व्यक्तिगत उपयोग के लिए मुफ़्त</span>
-<span class="badge">🆕 संस्करण 1.2.0</span>
+<span class="badge">🆕 संस्करण 1.5.2</span>
 <span class="badge">📱 Android और iOS · 💻 Windows, macOS और Linux ऐप्स</span>
 <span class="badge">🐧 Linux / X11 डेस्कटॉप को नियंत्रित करता है</span>
 <span class="badge">🔌 17 स्क्रीन (+2 रूट किए गए फ़ोन पर)</span>
@@ -74,9 +74,11 @@
 <div class="page" id="main" role="main">
 <div class="section-title">
 <h2>नया क्या है</h2>
-<p>1.2.0 और गेटवे 0.3.1, अक्टूबर 2026</p>
+<p>1.5.2, दिसंबर 2026, और गेटवे 0.3.1</p>
 </div>
 <div class="cards">
+<div class="card"><div class="card-icon">🔐</div><h3>सुरक्षित युग्मन और अद्यतन <span class="free-badge">1.5.2 में नया</span></h3><p>ऐप अपनी पेयरिंग कुंजी केवल उस कंप्यूटर को भेजता है जिसके साथ इसे जोड़ा गया है, इसलिए किसी अन्य पते के लिए क्यूआर कोड इसे एकत्र नहीं कर सकता है, और कुंजी फोन बैकअप से बाहर रह जाती है। गेटवे से अपडेट अब होम नेटवर्क पर भी काम करते हैं, और अपडेट टैब केवल एक बिल्ड प्रदान करता है जो वास्तव में नया है।</p></div>
+<div class="card"><div class="card-icon">📺</div><h3>CMC Remote <span class="free-badge">1.5 में नया</span></h3><p>के लिए एक रिमोट <a href="../media.html">Chameleon Media Center</a> स्क्रीन रीडर्स के लिए बनाया गया है, अपने स्वयं के लॉन्चर आइकन के साथ: खोजें, पीसी पर चलाएं, प्लेलिस्ट और देखने की सूची, और पीसी, फोन या दोनों पर ध्वनि। इसे पीसी पर चलाने के लिए YouTube या ब्राउज़र से TrXi-Ctrl पर एक लिंक साझा करें। अगले गेटवे रिलीज़ तक GitHub से वर्तमान गेटवे स्रोत की आवश्यकता है।</p></div>
 <div class="card"><div class="card-icon">🎮</div><h3>गेम पैड <span class="free-badge">1.4 में नया</span></h3><p>आपका फ़ोन पीसी पर Bounty Heist Football जैसे गेम के लिए नियंत्रक बन जाता है <a href="../media.html">Chameleon Media Center</a>. वाई-फाई, टेलस्केल या यूएसबी केबल पर किसी भी संख्या में फोन एक साथ खेल सकते हैं: पीसी स्क्रीन पर कोड को स्कैन करें, या आस-पास के गेम की सूची से गेम चुनें। जहां भी आपका अंगूठा जाता है वहां एक जॉयस्टिक, किक ऑफ और पॉज़, गेम द्वारा चुने गए बटन, लाइव स्कोर और जब आप गेंद या स्कोर प्राप्त करते हैं तो कंपन होता है। किसी प्रवेश द्वार की आवश्यकता नहीं.</p></div>
 <div class="card"><div class="card-icon">🔐</div><h3>आपके होम नेटवर्क पर भी एन्क्रिप्टेड</h3><p>Tailscale के ज़रिए कनेक्शन पहले से ही एन्क्रिप्टेड था। होम नेटवर्क पर ऐप अब HTTPS का उपयोग करता है और गेटवे के अपने सर्टिफ़िकेट फ़िंगरप्रिंट की जाँच करता है, जो पेयरिंग QR के साथ आता है।</p></div>
 <div class="card"><div class="card-icon">🛡️</div><h3>सुरक्षा समीक्षा के सुधार</h3><p>गेटवे 0.3.1 हमारी <a href="../security.html#trxi-27001">ISO 27001 समीक्षा</a>में पाई गई कमियों को बंद करता है: रद्द करने योग्य डिवाइस, डिफ़ॉल्ट रूप से केवल Tailscale, प्रति डिवाइस टर्मिनल एक्सेस, छेड़छाड़-स्पष्ट लॉग, और एक root हेल्पर ताकि गेटवे सामान्य उपयोगकर्ता के रूप में चल सके।</p></div>
@@ -158,15 +160,15 @@
 <div class="sg-frame"><img alt="TrXi-Ctrl - गेम पैड टैब: अपना नाम दर्ज करें, पीसी स्क्रीन पर कोड स्कैन करें, पास में कोई गेम चुनें या पीसी पता टाइप करें" loading="lazy" src="../trxi-ctrl-assets/Screenshot_20261025-190532-gamepad.png"/><div class="sg-cap">गेम पैड</div></div>
 </div>
 <div class="cta-band" id="download" style="margin-top:2.5rem;">
-<h3>TrXi-Ctrl 1.2.0 डाउनलोड करें <span class="free-badge">मुफ़्त</span></h3>
+<h3>TrXi-Ctrl 1.5.2 डाउनलोड करें <span class="free-badge">मुफ़्त</span></h3>
 <p>ऐप, आपके फ़ोन या कंप्यूटर के लिए, साथ ही उस Linux डेस्कटॉप के लिए गेटवे जिसे आप नियंत्रित करना चाहते हैं।</p>
-<a class="btn btn-solid" href="https://github.com/cou645/trixie-gateway/releases/download/trxi-ctrl-v1.2.0/TrXi-Ctrl-1.2.0-android-arm64.apk">⬇ एंड्रॉइड (एपीके)</a>
-<a class="btn btn-solid" href="https://github.com/cou645/trixie-gateway/releases/download/trxi-ctrl-v1.2.0/TrXi-Ctrl-1.2.0-windows.zip">⬇ खिड़कियाँ</a>
-<a class="btn btn-solid" href="https://github.com/cou645/trixie-gateway/releases/download/trxi-ctrl-v1.2.0/TrXi-Ctrl-1.2.0-macos.dmg">⬇ macOS (.dmg)</a>
-<a class="btn btn-solid" href="https://github.com/cou645/trixie-gateway/releases/download/trxi-ctrl-v1.2.0/TrXi-Ctrl-1.2.0-linux.tar.gz">⬇ लिनक्स</a>
-<a class="btn" href="https://github.com/cou645/trixie-gateway/releases/download/trxi-ctrl-v1.2.0/TrXi-Ctrl-1.2.0-ios-unsigned.ipa">⬇ iOS (अहस्ताक्षरित, साइडलोड)</a>
+<a class="btn btn-solid" href="https://github.com/cou645/trixie-gateway/releases/download/trxi-ctrl-v1.5.2/TrXi-Ctrl-1.5.2-android-arm64.apk">⬇ एंड्रॉइड (एपीके)</a>
+<a class="btn btn-solid" href="https://github.com/cou645/trixie-gateway/releases/download/trxi-ctrl-v1.5.2/TrXi-Ctrl-1.5.2-windows.zip">⬇ खिड़कियाँ</a>
+<a class="btn btn-solid" href="https://github.com/cou645/trixie-gateway/releases/download/trxi-ctrl-v1.5.2/TrXi-Ctrl-1.5.2-macos.dmg">⬇ macOS (.dmg)</a>
+<a class="btn btn-solid" href="https://github.com/cou645/trixie-gateway/releases/download/trxi-ctrl-v1.5.2/TrXi-Ctrl-1.5.2-linux.tar.gz">⬇ लिनक्स</a>
+<a class="btn" href="https://github.com/cou645/trixie-gateway/releases/download/trxi-ctrl-v1.5.2/TrXi-Ctrl-1.5.2-ios-unsigned.ipa">⬇ iOS (अहस्ताक्षरित, साइडलोड)</a>
 <a class="btn btn-solid" href="https://github.com/cou645/trixie-gateway/releases/download/v0.3.1/trixie-gateway-linux-x86_64.tar.gz">⬇ Linux के लिए गेटवे</a>
-<p style="font-size:.9rem; margin-top:1rem;">गेटवे v0.3.1 या बाद का संस्करण आवश्यक है। पुराने फ़ोन (32-बिट Android): <a href="https://github.com/cou645/trixie-gateway/releases/download/trxi-ctrl-v1.2.0/TrXi-Ctrl-1.2.0-android-armv7.apk">एआरएमवी7 एपीके</a> · सभी फ़ाइलें: <a href="https://github.com/cou645/trixie-gateway/releases/tag/trxi-ctrl-v1.2.0">रिलीज़ पेज</a> · <a href="https://github.com/cou645/trixie-gateway">GitHub पर गेटवे →</a></p>
+<p style="font-size:.9rem; margin-top:1rem;">गेटवे v0.3.1 या बाद का संस्करण आवश्यक है। पुराने फ़ोन (32-बिट Android): <a href="https://github.com/cou645/trixie-gateway/releases/download/trxi-ctrl-v1.5.2/TrXi-Ctrl-1.5.2-android-armv7.apk">एआरएमवी7 एपीके</a> · सभी फ़ाइलें: <a href="https://github.com/cou645/trixie-gateway/releases/tag/trxi-ctrl-v1.5.2">रिलीज़ पेज</a> · <a href="https://github.com/cou645/trixie-gateway">GitHub पर गेटवे →</a></p>
 </div>
 <p style="font-size:.9rem; margin-top:1.5rem; padding:1rem; border-left:4px solid #e0a000; background:rgba(224,160,0,.08);"><strong>⚠️ अपने जोखिम पर उपयोग करें।</strong> TrXi-Ctrl और trixie-gateway मुफ़्त सॉफ़्टवेयर हैं जो किसी पेयर किए गए डिवाइस को आपके कंप्यूटर पर शक्तिशाली नियंत्रण देते हैं, जिसमें गेटवे के उपयोगकर्ता (अक्सर root) के रूप में कमांड चलाना भी शामिल है। आपके द्वारा भेजे गए हर कमांड के लिए, गेटवे को खुले इंटरनेट से दूर रखने और अपने पेयरिंग कोड निजी रखने के लिए, और केवल उन मशीनों को नियंत्रित करने के लिए जिनके लिए आप अधिकृत हैं, आप ज़िम्मेदार हैं। CHAMELEON-AI-AGENT LTD और लेखक विनाशकारी कमांड, इंटरनेट पर संसाधन साझा करने, या असमर्थित सेटअप से होने वाले नुकसान के लिए कोई दायित्व स्वीकार नहीं करते — देखें <a href="../terms.html#remote-control">शर्तें §8A</a>. हमने क्या ठीक किया है और क्या ठीक करने की योजना है, ISO/IEC 27001 के अनुसार मापा गया: <a href="../security.html#trxi-27001">सुरक्षा समीक्षा</a> (संरेखण कार्य, प्रमाणन नहीं)।</p>
 <div class="section-title" style="margin-top:3rem;">
@@ -178,7 +180,7 @@
 <div class="card"><div class="card-icon">🍏</div><h3>iPhone और iPad</h3><p>iOS बिल्ड अहस्ताक्षरित है, इसलिए इसे साइडलोड किया जाता है: इंस्टॉल करें <a href="https://sideloadly.io">साइडलोडली</a> या <a href="https://altstore.io">ऑल्टस्टोर</a> किसी कंप्यूटर पर, iPhone कनेक्ट करें, इसमें <code>.ipa</code> डालें और किसी भी Apple ID से साइन इन करें। फिर iPhone पर: Settings → General → VPN &amp; Device Management → अपनी Apple ID पर भरोसा करें। मुफ़्त Apple ID के साथ ऐप को हर 7 दिन में फिर से साइडलोड करना होगा।</p></div>
 <div class="card"><div class="card-icon">🪟</div><h3>विंडोज 10/11</h3><p>डाउनलोड को कहीं भी अनज़िप करें (उदाहरण के लिए <code>C:\Programs\TrXi-Ctrl</code>) और चलाएँ <code>trxi_ctrl.exe</code>. पहली बार SmartScreen कहता है "Windows protected your PC": <b>अधिक जानकारी → फिर भी चलाएँ</b>. फ़ाइलों को साथ रखें — .exe को DLLs और <code>data</code> फ़ोल्डर की ज़रूरत होती है।</p></div>
 <div class="card"><div class="card-icon">🍎</div><h3>मैक ओएस</h3><p>खोलें <code>.dmg</code> और खींचें <b>TrXi-Ctrl</b> में <b>अनुप्रयोग</b>. पहली बार, ऐप पर राइट-क्लिक करें → <b>खुला</b> → खोलें (डबल-क्लिक अवरुद्ध है क्योंकि यह नोटराइज़्ड नहीं है)। यदि macOS अभी भी मना करता है, System Settings → Privacy &amp; Security → <b>फिर भी खोलें</b>.</p></div>
-<div class="card"><div class="card-icon">🐧</div><h3>लिनक्स</h3><p>GTK 3 और libmpv चाहिए: Debian/Ubuntu पर <code>sudo apt install libgtk-3-0 libmpv2</code>. फिर <code>tar -xzf TrXi-Ctrl-1.2.0-linux.tar.gz</code> और चलाएँ <code>./bundle/trxi_ctrl</code>. फ़ोल्डर को <code>bundle</code> साथ रखें।</p></div>
+<div class="card"><div class="card-icon">🐧</div><h3>लिनक्स</h3><p>GTK 3 और libmpv चाहिए: Debian/Ubuntu पर <code>sudo apt install libgtk-3-0 libmpv2</code>. फिर <code>tar -xzf TrXi-Ctrl-1.5.2-linux.tar.gz</code> और चलाएँ <code>./bundle/trxi_ctrl</code>. फ़ोल्डर को <code>bundle</code> साथ रखें।</p></div>
 <div class="card"><div class="card-icon">🔗</div><h3>अपने डेस्कटॉप के साथ पेयर करें</h3><p>गेटवे चलाने वाले Linux डेस्कटॉप पर, खोलें <code>http://localhost:8772/admin</code> (या Gateway Manager)। <b>फ़ोन और Mac:</b> ऐप → सेटिंग्स → QR-स्कैनर आइकन → QR स्कैन करें, या किसी के ईमेल किए गए QR चित्र को खोलने के लिए इमेज आइकन पर टैप करें। <b>Windows और Linux:</b> QR के नीचे दिखाया गया गेटवे पता और पेयरिंग कोड दर्ज करें। एक कोड एक बार काम करता है और 10 मिनट तक चलता है। दोनों डिवाइस एक ही Tailscale नेटवर्क पर होने चाहिए (होम-नेटवर्क एक्सेस बंद है जब तक आप इसे चालू न करें)। नए डिवाइस तब तक Terminal का उपयोग नहीं कर सकते जब तक आप उन्हें टिक न करें <b>टर्मिनल</b> एडमिन पेज पर।</p></div>
 </div>
 <div class="section-title" style="margin-top:3rem;">
