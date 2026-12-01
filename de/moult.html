@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>moult — Chameleon AI</title>
+<link href="../style.css" rel="stylesheet"/>
+<style>
+    .moult-code {
+      background: #1e1e2e; color: #e6e6f0; border-radius: 10px;
+      padding: 1rem 1.2rem; margin: 1rem 0; overflow-x: auto;
+      font-family: "Noto Sans Mono", ui-monospace, monospace; font-size: .85rem; line-height: 1.5;
+    }
+    .intro-block code, .card code { background: #eeeeff; color: var(--brand-text); padding: 0 .3rem; border-radius: 4px; }
+    .pre-note {
+      background: #f0fdf4; border: 1px solid #86efac;
+      color: #166534; text-align: center;
+      padding: .6rem 1rem; font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<div class="pre-note">
+  moult is free software under the GNU GPL version 3 or later — <a href="https://github.com/cou645/moult">Holen Sie es sich auf GitHub</a>.
+</div>
+<nav aria-label="Primär">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html"><img alt="Chameleon AI-Logo" src="../icon.png"/><strong>Chameleon AI</strong></a>
+<div class="nav-links">
+<a href="../index.html">Start</a>
+<a href="../ide.html">SIE HABEN IDEEN</a>
+<a href="../presenter.html">Moderator</a>
+<a href="../book64.html">Book64 Narrator</a>
+<a href="../companion.html">Begleit-App</a>
+<a href="../trxi-ctrl.html">TrXi-Ctrl</a>
+<a href="../media.html">Mediencenter</a>
+<a href="../logistics4x4.html">Logistics 4×4</a>
+<a href="../services.html">Webdienste</a>
+<a href="../accounting.html">Buchhaltung</a>
+<a href="../technician.html">PC-Techniker</a>
+<a href="../classroom.html">Unterricht</a>
+<a class="active" href="../moult.html">moult</a>
+<a href="../contact.html">Kontakt</a>
+<div class="lang-switcher"><button aria-expanded="false" aria-haspopup="true" class="lang-btn" onclick="var s=this.parentElement,o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)" type="button">🇩🇪 DE ▾</button><div class="lang-menu"><a href="../moult.html">🌐 EN — English</a><a href="../ar/moult.html">🇸🇦 AR — العربية</a><a href="../cy/moult.html">🏴󠁧󠁢󠁷󠁬󠁳󠁿 CY — Cymraeg</a><a href="../es/moult.html">🇪🇸 ES — Español</a><a href="../fr/moult.html">🇫🇷 FR — Français</a><a href="../hi/moult.html">🇮🇳 HI — हिन्दी</a><a href="../it/moult.html">🇮🇹 IT — Italiano</a><a href="../ja/moult.html">🇯🇵 JA — 日本語</a><a href="../ko/moult.html">🇰🇷 KO — 한국어</a><a href="../pt/moult.html">🇵🇹 PT — Português</a><a href="../ru/moult.html">🇷🇺 RU — Русский</a><a href="../zh/moult.html">🇨🇳 ZH — 中文</a><a href="../el/moult.html">🇬🇷 EL — Ελληνικά</a><a href="../id/moult.html">🇮🇩 ID — Indonesia</a><a href="../pl/moult.html">🇵🇱 PL — Polski</a><a href="../ro/moult.html">🇷🇴 RO — Română</a><a href="../sw/moult.html">🇰🇪 SW — Kiswahili</a><a href="../uk/moult.html">🇺🇦 UK — Українська</a><a href="../vi/moult.html">🇻🇳 VI — Tiếng Việt</a></div></div></div>
+</div>
+</nav>
+<div class="hero">
+<div class="hero-icon">🦎</div>
+<h1>moult</h1>
+<p class="sub">Erstellen Sie ein Linux-Betriebssystem als Stapel von Schichten – nach einem kurzen Rezept in einer Sandbox, ohne jemals das neu zu erstellen, was sich nicht geändert hat.</p>
+<div class="hero-badges">
+<span class="badge">🧩 Debian, Ubuntu, Arch, Fedora</span>
+<span class="badge">⚡ Nichts wird zweimal gebaut</span>
+<span class="badge">🔒 Versiegelte Sandbox-Builds</span>
+<span class="badge">🐧 Bootet mit eigener Initialisierung</span>
+<span class="badge">🆓 Kostenlose Software (GPL v3)</span>
+</div>
+</div>
+<div class="page" id="main" role="main">
+<div class="intro-block">
+<h2>What moult does</h2>
+<p>moult builds the files of a Linux system from a short recipe you write. The recipe names a starting point, called the <strong>Samen</strong> – ein minimales Debian, Ubuntu, Arch oder Fedora – und dann eine Liste von <strong>Schichten</strong>. Jede Ebene fügt der Ebene darunter etwas hinzu: einige Pakete, einige eigene Dateien, einige auszuführende Befehle.</p>
+<p>Jede Ebene ist in einer versiegelten Sandbox aufgebaut und speichert nur die Dateien, die diese Ebene geändert hat. Eine fertige Schicht ist eine komprimierte <code>.sfs</code> Datei. Booten Sie die übereinander gestapelten Ebenen oder führen Sie sie in einer einzigen Datei zusammen.</p>
+</div>
+<div class="section-title">
+<h2>Warum es schnell und vorhersehbar ist</h2>
+<p>Drei Ideen erledigen die ganze Arbeit</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">♻️</div><h3>Nichts wird zweimal gebaut</h3><p>Jede Schicht erhält einen Fingerabdruck von allem, was darin enthalten ist. Erstellen Sie erneut, ohne dass sich etwas ändert, und die Ebene wird in Sekundenschnelle wiederverwendet. Wenn Sie eine Ebene ändern, werden nur diese und die darüber liegenden Ebenen neu erstellt.</p></div>
+<div class="card"><div class="card-icon">⚡</div><h3>Nebeneinander</h3><p>Ebenen, die auf demselben übergeordneten Element liegen, werden gleichzeitig erstellt. Ein baumförmiges Image – ein gemeinsamer Kern mit Desktop-, Server- und Entwicklerzweigen – wird schneller erstellt als eine lange Zeile.</p></div>
+<div class="card"><div class="card-icon">🧼</div><h3>Nichts schleicht sich ein</h3><p>Paket-Downloads und Caches werden von Builds gemeinsam genutzt, jedoch niemals innerhalb einer Ebene gespeichert. Die eigenen Dateien, der Hostname und die Netzwerkeinstellungen der Build-Maschine werden niemals in das Image übernommen.</p></div>
+<div class="card"><div class="card-icon">📌</div><h3>Gleiches Ergebnis nächste Woche</h3><p>Sperren Sie ein Bild und jedes Paket wird einer genauen Version zugeordnet. Wenn Sie später erneut erstellen, erhalten Sie dasselbe System, und jedes Paket wird auf einmal heruntergeladen, bevor der Build beginnt.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>Stellen Sie Ihre eigenen Programme zusammen</h3><p>Aus dem Quellcode erstellte Programme werden in einer Wegwerf-Sandbox auf einer Build-Ebene kompiliert. Nur das, was sie installieren, erreicht das Image – niemals den Compiler, die Header oder den Quellcode.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>Freundlich für Ihren Desktop</h3><p>Builds werden mit niedriger Priorität und einer Speicherobergrenze ausgeführt und warten, während der Computer ausgelastet ist. Ihr Desktop bleibt nutzbar, während ein vollständiges Systemabbild erstellt wird.</p></div>
+</div>
+<div class="intro-block" style="margin-top:3rem;">
+<h2>Why it is called moult</h2>
+<p>Puppy Linux wurde mit erstellt <em>Schuss</em>, und der Welpe wuchs heran <em>Fetter Hund</em>. moult is what the dog does next: dogs moult their coat, and chameleons shed their skin, a piece at a time, with the new one already there underneath. That is how moult builds a system — one layer at a time, each replaceable on its own, instead of rebuilding everything.</p>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Dein erstes Bild</h2>
+<p>Vier Befehle als Root</p>
+</div>
+<div class="intro-block">
+<pre class="moult-code">./moult.py plan  trixie-mini     # what will be built
+./moult.py lock  trixie-mini     # pin exact package versions
+./moult.py build trixie-mini     # build the layers
+./moult.py shell trixie-mini     # look around inside — changes vanish on exit
+./moult.py flatten trixie-mini   # one squashfs file of the whole image</pre>
+<p>Ein Rezept ist eine kurze TOML-Datei. Dieses beginnt mit einem minimalen Debian und fügt zwei Ebenen hinzu, die gleichzeitig erstellt werden:</p>
+<pre class="moult-code">[image]
+name = "trixie-mini"
+distro = "debian"
+suite = "trixie"
+
+[layer.core]
+seed = "debootstrap:minbase"
+packages = ["systemd-sysv", "udev", "dbus", "locales", "nano"]
+
+[layer.net]
+parent = "core"
+packages = ["network-manager", "openssh-client", "curl"]
+
+[layer.tools]
+parent = "core"
+packages = ["rsync", "htop", "squashfs-tools"]</pre>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Jede Distribution, von jeder Distribution</h2>
+<p>Lediglich der Schritt „Pakete installieren“ unterscheidet sich</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">🌀</div><h3>Debian und Ubuntu</h3><p>Beginnen Sie mit Debootstrap oder dem offiziellen Image. Vollversionssperre und schnelle parallele Downloads.</p></div>
+<div class="card"><div class="card-icon">🏔️</div><h3>Arch und CachyOS</h3><p>Beginnen Sie mit dem offiziellen Arch-Bild. Auf Ihrem eigenen Computer ist kein Pacman erforderlich – ein Arch-Image lässt sich problemlos auf einem Debian-PC erstellen.</p></div>
+<div class="card"><div class="card-icon">🎩</div><h3>Fedora</h3><p>Beginnen Sie mit dem offiziellen Image von Fedora, wobei schwache Abhängigkeiten weggelassen werden, um die Ebenen klein zu halten.</p></div>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Booten des Ergebnisses</h2>
+<p>Eine einzelne Datei oder die einzelnen Ebenen</p>
+</div>
+<div class="intro-block">
+<p><code>flatten</code> Fügt eine Kette von Ebenen in einer Squashfs-Datei zusammen – der gleichen Art von Datei wie die <code>base.sfs</code> eines Puppy Linux- oder Fatdog-Systems oder die Squashfs einer Live-CD. <code>assemble</code> Sammelt die separaten Layer-Dateien, nummeriert in der Boot-Reihenfolge, um beim Booten gestapelt zu werden.</p>
+<p>moult comes with the recipe for its own <strong>initrd</strong>, the small start-up system the kernel runs first. Its boot script started as the init of James Budiono's Fatdog64 initrd and was modified for moult. The build script puts it together with Debian's busybox and the disk tools your machine already has: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Richten Sie Ihren Bootloader auf Ihren Kernel und diese initrd und teilen Sie ihm mit, wo sich die Ebenen befinden:</p>
+<pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
+kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
+extrasfs1=device:nvme0n1p2:boot/desktop.sfs
+savefile=direct:device:nvme0n1p2:save</pre>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Was Sie brauchen</h2>
+<p>Ein Linux-PC und ein paar Standardtools</p>
+</div>
+<table class="spec-table">
+<tr><th>Benötigt</th><th>Warum</th></tr>
+<tr><td>Linux, x86-64, als Root</td><td>Ebenen müssen die richtigen Dateieigentümer behalten</td></tr>
+<tr><td>Python 3.11 oder neuer</td><td>moult is one Python file using only the standard library</td></tr>
+<tr><td>Luftpolsterfolie 0.11 oder neuer</td><td>Die Build-Sandbox</td></tr>
+<tr><td>squashfs-tools, tar, zstd</td><td>Packen von Ebenen und Entpacken offizieller Distributionsimages</td></tr>
+<tr><td>debootstrap</td><td>Nur für Debian-Images, die mit debootstrap gestartet wurden</td></tr>
+<tr><td>2 GB bis 25 GB Festplattenspeicher</td><td>Ein kleines Bild auf einem vollständigen Desktop, einschließlich des Download-Cache</td></tr>
+</table>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Lesen Sie das Handbuch</h2>
+<p>Alles oben in voller Länge, Schritt für Schritt</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">📘</div><h3>Benutzerhandbuch (PDF)</h3><p>Installieren, Image-Dateien schreiben, Seeds, Sperren, Programme kompilieren, Booten, die Initrd, Aufräumen und Fehlerbehebung. <a href="../moult-assets/Moult-User-Manual.pdf">Laden Sie das PDF herunter</a>.</p></div>
+<div class="card"><div class="card-icon">💻</div><h3>Quellcode</h3><p>moult, the example images and the initrd recipe are on GitHub under the GNU GPL version 3 or later. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
+<div class="card"><div class="card-icon">☕</div><h3>Support moult</h3><p>moult is free. If it is useful to you, you can support its development at <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
+</div>
+<div class="cta-band">
+<h3>moult</h3>
+<p>Kostenlose Software unter der GNU GPL Version 3 oder höher – herunterladen, nutzen, verbessern.</p>
+<a class="btn btn-solid" href="https://github.com/cou645/moult">Get moult on GitHub</a>
+<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Herunterladen (.tar.gz)</a>
+<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">Benutzerhandbuch (PDF)</a>
+</div>
+</div>
+<footer>
+<div class="foot-links">
+<a href="../index.html">Start</a><a href="../ide.html">SIE HABEN IDEEN</a><a href="../presenter.html">Moderator</a>
+<a href="../accounting.html">Buchhaltung</a><a href="../technician.html">PC-Techniker</a>
+<a href="../classroom.html">Unterricht</a><a href="../contact.html">Kontakt</a><a href="../privacy.html">Datenschutz</a><a href="../terms.html">Bedingungen</a><a href="../accessibility.html">Barrierefreiheit</a><a href="../security.html">Sicherheit</a>
+</div>
+<p class="ai-notice">Geschrieben und übersetzt von KI.</p>
+<p>© 2026 Chameleon AI Agent Ltd · Erstellt von Marcos aka stemsee</p>
+</footer>
+</body>
+</html>

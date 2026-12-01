@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>moult — Chameleon AI</title>
+<link href="../style.css" rel="stylesheet"/>
+<style>
+    .moult-code {
+      background: #1e1e2e; color: #e6e6f0; border-radius: 10px;
+      padding: 1rem 1.2rem; margin: 1rem 0; overflow-x: auto;
+      font-family: "Noto Sans Mono", ui-monospace, monospace; font-size: .85rem; line-height: 1.5;
+    }
+    .intro-block code, .card code { background: #eeeeff; color: var(--brand-text); padding: 0 .3rem; border-radius: 4px; }
+    .pre-note {
+      background: #f0fdf4; border: 1px solid #86efac;
+      color: #166534; text-align: center;
+      padding: .6rem 1rem; font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Przejdź do treści głównej</a>
+<div class="pre-note">
+  moult is free software under the GNU GPL version 3 or later — <a href="https://github.com/cou645/moult">pobierz to na GitHubie</a>.
+</div>
+<nav aria-label="Podstawowy">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html"><img alt="Logo Chameleon AI" src="../icon.png"/><strong>Chameleon AI</strong></a>
+<div class="nav-links">
+<a href="../index.html">Dom</a>
+<a href="../ide.html">MASZ POMYSŁY</a>
+<a href="../presenter.html">Prezenter</a>
+<a href="../book64.html">Book64 Narrator</a>
+<a href="../companion.html">Aplikacja towarzysząca</a>
+<a href="../trxi-ctrl.html">TrXi-Ctrl</a>
+<a href="../media.html">Centrum multimediów</a>
+<a href="../logistics4x4.html">Logistics 4×4</a>
+<a href="../services.html">Usługi sieciowe</a>
+<a href="../accounting.html">Księgowość</a>
+<a href="../technician.html">Technik komputerowy</a>
+<a href="../classroom.html">Klasa</a>
+<a class="active" href="../moult.html">moult</a>
+<a href="../contact.html">Kontakt</a>
+<div class="lang-switcher"><button aria-expanded="false" aria-haspopup="true" class="lang-btn" onclick="var s=this.parentElement,o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)" type="button">🇵🇱 PL ▾</button><div class="lang-menu"><a href="../moult.html">🌐 EN — English</a><a href="../ar/moult.html">🇸🇦 AR — العربية</a><a href="../cy/moult.html">🏴󠁧󠁢󠁷󠁬󠁳󠁿 CY — Cymraeg</a><a href="../de/moult.html">🇩🇪 DE — Deutsch</a><a href="../es/moult.html">🇪🇸 ES — Español</a><a href="../fr/moult.html">🇫🇷 FR — Français</a><a href="../hi/moult.html">🇮🇳 HI — हिन्दी</a><a href="../it/moult.html">🇮🇹 IT — Italiano</a><a href="../ja/moult.html">🇯🇵 JA — 日本語</a><a href="../ko/moult.html">🇰🇷 KO — 한국어</a><a href="../pt/moult.html">🇵🇹 PT — Português</a><a href="../ru/moult.html">🇷🇺 RU — Русский</a><a href="../zh/moult.html">🇨🇳 ZH — 中文</a><a href="../el/moult.html">🇬🇷 EL — Ελληνικά</a><a href="../id/moult.html">🇮🇩 ID — Indonesia</a><a href="../ro/moult.html">🇷🇴 RO — Română</a><a href="../sw/moult.html">🇰🇪 SW — Kiswahili</a><a href="../uk/moult.html">🇺🇦 UK — Українська</a><a href="../vi/moult.html">🇻🇳 VI — Tiếng Việt</a></div></div></div>
+</div>
+</nav>
+<div class="hero">
+<div class="hero-icon">🦎</div>
+<h1>moult</h1>
+<p class="sub">Zbuduj system operacyjny Linux jako stos warstw — od krótkiego przepisu, w piaskownicy, bez konieczności przebudowywania tego, co się nie zmieniło.</p>
+<div class="hero-badges">
+<span class="badge">🧩 Debian, Ubuntu, Arch, Fedora</span>
+<span class="badge">⚡ Nic nie buduje się dwa razy</span>
+<span class="badge">🔒 Zamknięte kompilacje piaskownicy</span>
+<span class="badge">🐧 Buty z własnym initrd</span>
+<span class="badge">🆓 Darmowe oprogramowanie (GPL v3)</span>
+</div>
+</div>
+<div class="page" id="main" role="main">
+<div class="intro-block">
+<h2>What moult does</h2>
+<p>moult builds the files of a Linux system from a short recipe you write. The recipe names a starting point, called the <strong>nasienie</strong> — minimalny Debian, Ubuntu, Arch lub Fedora — a następnie lista <strong>warstwy</strong>. Każda warstwa dodaje coś do warstwy znajdującej się pod nią: niektóre pakiety, niektóre własne pliki, niektóre polecenia do uruchomienia.</p>
+<p>Każda warstwa jest zbudowana w zamkniętej piaskownicy i przechowuje tylko pliki, w których warstwa została zmieniona. Gotową warstwę stanowi warstwa skompresowana <code>.sfs</code> plik. Uruchom warstwy ułożone jedna na drugiej lub połącz je w jeden plik.</p>
+</div>
+<div class="section-title">
+<h2>Dlaczego jest szybki i przewidywalny</h2>
+<p>Całą pracę wykonują trzy pomysły</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">♻️</div><h3>Nic nie buduje się dwa razy</h3><p>Każda warstwa otrzymuje odcisk palca wszystkiego, co się w niej znalazło. Zbuduj ponownie bez żadnych zmian, a warstwa zostanie ponownie użyta w ciągu kilku sekund. Zmień jedną warstwę, a tylko ta warstwa i te powyżej zostaną odbudowane.</p></div>
+<div class="card"><div class="card-icon">⚡</div><h3>Obok siebie</h3><p>Warstwy znajdujące się na tym samym elemencie nadrzędnym są budowane w tym samym czasie. Obraz w kształcie drzewa — wspólny rdzeń z gałęziami komputerów stacjonarnych, serwerów i programistów — tworzy się szybciej niż jedna długa linia.</p></div>
+<div class="card"><div class="card-icon">🧼</div><h3>Nic się nie wkrada</h3><p>Pobrane pakiety i pamięci podręczne są współdzielone między kompilacjami, ale nigdy nie są przechowywane w warstwie. Własne pliki komputera kompilacji, nazwa hosta i ustawienia sieciowe nigdy nie są wprowadzane do obrazu.</p></div>
+<div class="card"><div class="card-icon">📌</div><h3>Za tydzień ten sam wynik</h3><p>Zablokuj obraz, a każdy pakiet zostanie przypięty do dokładnej wersji. Ponowne zbudowanie później daje ten sam system, a każdy pakiet jest pobierany jednocześnie przed rozpoczęciem kompilacji.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>Kompiluj własne programy</h3><p>Programy zbudowane ze źródeł są kompilowane w jednorazowej piaskownicy na warstwie kompilacji. Do obrazu dociera tylko to, co instalują — nigdy kompilator, nagłówki ani kod źródłowy.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>Miło dla Twojego pulpitu</h3><p>Kompilacje działają z niskim priorytetem i limitem pamięci i czekają, aż komputer będzie zajęty. Twój pulpit pozostaje użyteczny do czasu utworzenia pełnego obrazu systemu.</p></div>
+</div>
+<div class="intro-block" style="margin-top:3rem;">
+<h2>Why it is called moult</h2>
+<p>Puppy Linux został zbudowany z <em>wątek</em>i szczeniak urósł <em>Grubas</em>. moult is what the dog does next: dogs moult their coat, and chameleons shed their skin, a piece at a time, with the new one already there underneath. That is how moult builds a system — one layer at a time, each replaceable on its own, instead of rebuilding everything.</p>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Twój pierwszy obraz</h2>
+<p>Cztery polecenia jako root</p>
+</div>
+<div class="intro-block">
+<pre class="moult-code">./moult.py plan  trixie-mini     # what will be built
+./moult.py lock  trixie-mini     # pin exact package versions
+./moult.py build trixie-mini     # build the layers
+./moult.py shell trixie-mini     # look around inside — changes vanish on exit
+./moult.py flatten trixie-mini   # one squashfs file of the whole image</pre>
+<p>Przepis to krótki plik TOML. Ten zaczyna się od minimalnego Debiana i dodaje dwie warstwy, które budowane są w tym samym czasie:</p>
+<pre class="moult-code">[image]
+name = "trixie-mini"
+distro = "debian"
+suite = "trixie"
+
+[layer.core]
+seed = "debootstrap:minbase"
+packages = ["systemd-sysv", "udev", "dbus", "locales", "nano"]
+
+[layer.net]
+parent = "core"
+packages = ["network-manager", "openssh-client", "curl"]
+
+[layer.tools]
+parent = "core"
+packages = ["rsync", "htop", "squashfs-tools"]</pre>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Dowolna dystrybucja, z dowolnej dystrybucji</h2>
+<p>Różni się tylko krok „zainstaluj pakiety”.</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">🌀</div><h3>Debiana i Ubuntu</h3><p>Zacznij od debootstrap lub od oficjalnego obrazu. Blokowanie pełnej wersji i szybkie pobieranie równoległe.</p></div>
+<div class="card"><div class="card-icon">🏔️</div><h3>Archa i CachyOS</h3><p>Zacznij od oficjalnego obrazu Arch. Na twoim komputerze nie jest potrzebny żaden pacman — obraz Archa działa dobrze na komputerze z systemem Debian.</p></div>
+<div class="card"><div class="card-icon">🎩</div><h3>Fedora</h3><p>Zacznij od oficjalnego obrazu Fedory, pomijając słabe zależności, aby warstwy były małe.</p></div>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Uruchamianie wyniku</h2>
+<p>Pojedynczy plik lub osobne warstwy</p>
+</div>
+<div class="intro-block">
+<p><code>flatten</code> łączy łańcuch warstw w jeden plik squashfs — ten sam rodzaj pliku co plik <code>base.sfs</code> systemu w stylu Puppy Linux lub Fatdog, albo squashfs z Live CD. <code>assemble</code> zbiera oddzielne pliki warstw, ponumerowane w kolejności rozruchu, które mają być ułożone podczas rozruchu.</p>
+<p>moult comes with the recipe for its own <strong>initrd</strong>, the small start-up system the kernel runs first. Its boot script started as the init of James Budiono's Fatdog64 initrd and was modified for moult. The build script puts it together with Debian's busybox and the disk tools your machine already has: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Skieruj program ładujący na jądro i ten initrd i powiedz mu, gdzie znajdują się warstwy:</p>
+<pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
+kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
+extrasfs1=device:nvme0n1p2:boot/desktop.sfs
+savefile=direct:device:nvme0n1p2:save</pre>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Czego potrzebujesz</h2>
+<p>Komputer z systemem Linux i kilka standardowych narzędzi</p>
+</div>
+<table class="spec-table">
+<tr><th>Wymagany</th><th>Dlaczego</th></tr>
+<tr><td>Linux, x86-64, jako root</td><td>Warstwy muszą mieć odpowiednich właścicieli plików</td></tr>
+<tr><td>Python 3.11 lub nowszy</td><td>moult is one Python file using only the standard library</td></tr>
+<tr><td>folia bąbelkowa 0.11 lub nowsza</td><td>Budowa piaskownicy</td></tr>
+<tr><td>narzędzia-squashfs, tar, zstd</td><td>Pakowanie warstw i rozpakowywanie oficjalnych obrazów dystrybucji</td></tr>
+<tr><td>pasek startowy</td><td>Tylko dla obrazów Debiana rozpoczętych od debootstrap</td></tr>
+<tr><td>2 GB do 25 GB miejsca na dysku</td><td>Mały obraz na cały pulpit, łącznie z pamięcią podręczną pobierania</td></tr>
+</table>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Przeczytaj instrukcję</h2>
+<p>Wszystko powyżej w całości, krok po kroku</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">📘</div><h3>Instrukcja obsługi (PDF)</h3><p>Instalowanie, zapisywanie plików obrazów, nasiona, blokowanie, kompilowanie programów, uruchamianie, initrd, czyszczenie i rozwiązywanie problemów. <a href="../moult-assets/Moult-User-Manual.pdf">Pobierz plik PDF</a>.</p></div>
+<div class="card"><div class="card-icon">💻</div><h3>Kod źródłowy</h3><p>moult, the example images and the initrd recipe are on GitHub under the GNU GPL version 3 or later. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
+<div class="card"><div class="card-icon">☕</div><h3>Support moult</h3><p>moult is free. If it is useful to you, you can support its development at <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
+</div>
+<div class="cta-band">
+<h3>moult</h3>
+<p>Wolne oprogramowanie na licencji GNU GPL w wersji 3 lub nowszej — pobierz, używaj, ulepszaj.</p>
+<a class="btn btn-solid" href="https://github.com/cou645/moult">Get moult on GitHub</a>
+<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Pobierz (.tar.gz)</a>
+<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">Instrukcja obsługi (PDF)</a>
+</div>
+</div>
+<footer>
+<div class="foot-links">
+<a href="../index.html">Dom</a><a href="../ide.html">MASZ POMYSŁY</a><a href="../presenter.html">Prezenter</a>
+<a href="../accounting.html">Księgowość</a><a href="../technician.html">Technik komputerowy</a>
+<a href="../classroom.html">Klasa</a><a href="../contact.html">Kontakt</a><a href="../privacy.html">Prywatność</a><a href="../terms.html">Warunki</a><a href="../accessibility.html">Dostępność</a><a href="../security.html">Bezpieczeństwo</a>
+</div>
+<p class="ai-notice">Napisane i przetłumaczone przez AI.</p>
+<p>© 2026 Chameleon AI Agent Ltd · Stworzone przez Marcosa aka stemsee</p>
+</footer>
+</body>
+</html>

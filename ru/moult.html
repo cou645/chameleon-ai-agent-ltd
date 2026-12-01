@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>moult — Chameleon AI</title>
+<link href="../style.css" rel="stylesheet"/>
+<style>
+    .moult-code {
+      background: #1e1e2e; color: #e6e6f0; border-radius: 10px;
+      padding: 1rem 1.2rem; margin: 1rem 0; overflow-x: auto;
+      font-family: "Noto Sans Mono", ui-monospace, monospace; font-size: .85rem; line-height: 1.5;
+    }
+    .intro-block code, .card code { background: #eeeeff; color: var(--brand-text); padding: 0 .3rem; border-radius: 4px; }
+    .pre-note {
+      background: #f0fdf4; border: 1px solid #86efac;
+      color: #166534; text-align: center;
+      padding: .6rem 1rem; font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к основному содержанию</a>
+<div class="pre-note">
+  moult is free software under the GNU GPL version 3 or later — <a href="https://github.com/cou645/moult">получить это на GitHub</a>.
+</div>
+<nav aria-label="Основной">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html"><img alt="Логотип Chameleon AI" src="../icon.png"/><strong>Chameleon AI</strong></a>
+<div class="nav-links">
+<a href="../index.html">Главная</a>
+<a href="../ide.html">У ВАС ЕСТЬ ИДЕИ</a>
+<a href="../presenter.html">Ведущий</a>
+<a href="../book64.html">Book64 Narrator</a>
+<a href="../companion.html">Приложение-компаньон</a>
+<a href="../trxi-ctrl.html">TrXi-Ctrl</a>
+<a href="../media.html">Медиацентр</a>
+<a href="../logistics4x4.html">Logistics 4×4</a>
+<a href="../services.html">Веб-службы</a>
+<a href="../accounting.html">Бухгалтерия</a>
+<a href="../technician.html">ПК-техник</a>
+<a href="../classroom.html">Класс</a>
+<a class="active" href="../moult.html">moult</a>
+<a href="../contact.html">Контакт</a>
+<div class="lang-switcher"><button aria-expanded="false" aria-haspopup="true" class="lang-btn" onclick="var s=this.parentElement,o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)" type="button">🇷🇺 RU ▾</button><div class="lang-menu"><a href="../moult.html">🌐 EN — English</a><a href="../ar/moult.html">🇸🇦 AR — العربية</a><a href="../cy/moult.html">🏴󠁧󠁢󠁷󠁬󠁳󠁿 CY — Cymraeg</a><a href="../de/moult.html">🇩🇪 DE — Deutsch</a><a href="../es/moult.html">🇪🇸 ES — Español</a><a href="../fr/moult.html">🇫🇷 FR — Français</a><a href="../hi/moult.html">🇮🇳 HI — हिन्दी</a><a href="../it/moult.html">🇮🇹 IT — Italiano</a><a href="../ja/moult.html">🇯🇵 JA — 日本語</a><a href="../ko/moult.html">🇰🇷 KO — 한국어</a><a href="../pt/moult.html">🇵🇹 PT — Português</a><a href="../zh/moult.html">🇨🇳 ZH — 中文</a><a href="../el/moult.html">🇬🇷 EL — Ελληνικά</a><a href="../id/moult.html">🇮🇩 ID — Indonesia</a><a href="../pl/moult.html">🇵🇱 PL — Polski</a><a href="../ro/moult.html">🇷🇴 RO — Română</a><a href="../sw/moult.html">🇰🇪 SW — Kiswahili</a><a href="../uk/moult.html">🇺🇦 UK — Українська</a><a href="../vi/moult.html">🇻🇳 VI — Tiếng Việt</a></div></div></div>
+</div>
+</nav>
+<div class="hero">
+<div class="hero-icon">🦎</div>
+<h1>moult</h1>
+<p class="sub">Создайте операционную систему Linux как набор слоев — по краткому рецепту, в «песочнице», без необходимости пересобирать то, что не изменилось.</p>
+<div class="hero-badges">
+<span class="badge">🧩 Debian, Ubuntu, Arch, Fedora</span>
+<span class="badge">⚡ Ничто не строится дважды</span>
+<span class="badge">🔒 Запечатанные сборки в песочнице</span>
+<span class="badge">🐧 Ботинки со своим initrd</span>
+<span class="badge">🆓 Бесплатное программное обеспечение (GPL v3)</span>
+</div>
+</div>
+<div class="page" id="main" role="main">
+<div class="intro-block">
+<h2>What moult does</h2>
+<p>moult builds the files of a Linux system from a short recipe you write. The recipe names a starting point, called the <strong>семя</strong> — минимальный Debian, Ubuntu, Arch или Fedora — а затем список <strong>слои</strong>. Каждый уровень добавляет что-то поверх слоя, расположенного ниже: несколько пакетов, несколько ваших собственных файлов, несколько команд для запуска.</p>
+<p>Каждый уровень создается в изолированной изолированной программной среде и сохраняет только те файлы, которые были изменены в этом слое. Готовый слой представляет собой один сжатый <code>.sfs</code> файл. Загрузите слои, наложенные друг на друга, или объедините их в один файл.</p>
+</div>
+<div class="section-title">
+<h2>Почему это быстро и предсказуемо</h2>
+<p>Три идеи делают всю работу</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">♻️</div><h3>Ничто не строится дважды</h3><p>Каждый слой получает отпечаток всего, что в него вошло. Создайте заново, ничего не изменив, и слой будет повторно использован за считанные секунды. Измените один слой, и будет перестроен только этот слой и те, что находятся над ним.</p></div>
+<div class="card"><div class="card-icon">⚡</div><h3>Бок о бок</h3><p>Слои, находящиеся на одном родительском уровне, создаются одновременно. Древовидный образ — общее ядро ​​с ветвями настольных компьютеров, серверов и разработчиков — строится быстрее, чем одна длинная строка.</p></div>
+<div class="card"><div class="card-icon">🧼</div><h3>Ничего не проникает</h3><p>Загрузки пакетов и кэши распределяются между сборками, но никогда не сохраняются внутри слоя. Собственные файлы сборочной машины, имя хоста и сетевые настройки никогда не попадают в образ.</p></div>
+<div class="card"><div class="card-icon">📌</div><h3>Тот же результат на следующей неделе</h3><p>Заблокируйте изображение, и каждый пакет будет закреплен за точной версией. Повторная сборка позже дает ту же систему, и каждый пакет загружается сразу перед началом сборки.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>Скомпилируйте свои собственные программы</h3><p>Программы, собранные из исходного кода, компилируются в одноразовой песочнице на уровне сборки. В образ попадает только то, что они устанавливают, а не компилятор, заголовки или исходный код.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>С уважением к вашему рабочему столу</h3><p>Сборки выполняются с низким приоритетом и ограничением памяти и ждут, пока компьютер занят. Ваш рабочий стол остается работоспособным, пока создается полный образ системы.</p></div>
+</div>
+<div class="intro-block" style="margin-top:3rem;">
+<h2>Why it is called moult</h2>
+<p>Puppy Linux был создан с использованием <em>гав</em>, и щенок вырос в <em>Толстяк</em>. moult is what the dog does next: dogs moult their coat, and chameleons shed their skin, a piece at a time, with the new one already there underneath. That is how moult builds a system — one layer at a time, each replaceable on its own, instead of rebuilding everything.</p>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Ваше первое изображение</h2>
+<p>Четыре команды от имени root</p>
+</div>
+<div class="intro-block">
+<pre class="moult-code">./moult.py plan  trixie-mini     # what will be built
+./moult.py lock  trixie-mini     # pin exact package versions
+./moult.py build trixie-mini     # build the layers
+./moult.py shell trixie-mini     # look around inside — changes vanish on exit
+./moult.py flatten trixie-mini   # one squashfs file of the whole image</pre>
+<p>Рецепт представляет собой короткий файл TOML. Этот начинается с минимальной версии Debian и добавляет два уровня, которые собираются одновременно:</p>
+<pre class="moult-code">[image]
+name = "trixie-mini"
+distro = "debian"
+suite = "trixie"
+
+[layer.core]
+seed = "debootstrap:minbase"
+packages = ["systemd-sysv", "udev", "dbus", "locales", "nano"]
+
+[layer.net]
+parent = "core"
+packages = ["network-manager", "openssh-client", "curl"]
+
+[layer.tools]
+parent = "core"
+packages = ["rsync", "htop", "squashfs-tools"]</pre>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Любой дистрибутив, из любого дистрибутива</h2>
+<p>Отличается только шаг «установить пакеты».</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">🌀</div><h3>Дебиан и Убунту</h3><p>Начните с дебутстрапа или с официального образа. Полная блокировка версий и быстрая параллельная загрузка.</p></div>
+<div class="card"><div class="card-icon">🏔️</div><h3>Арка и CachyOS</h3><p>Начните с официального образа Arch. На вашем компьютере не требуется никакого pacman — образ Arch прекрасно собирается на ПК с Debian.</p></div>
+<div class="card"><div class="card-icon">🎩</div><h3>Федора</h3><p>Начните с официального образа Fedora, оставив слабые зависимости, чтобы уровни были небольшими.</p></div>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Загрузка результата</h2>
+<p>Один файл или отдельные слои</p>
+</div>
+<div class="intro-block">
+<p><code>flatten</code> объединяет цепочку слоев в один файл squshfs — файл того же типа, что и <code>base.sfs</code> системы типа Puppy Linux или Fatdog, или сквош-файлов живого компакт-диска. <code>assemble</code> собирает отдельные файлы слоев, пронумерованные в порядке загрузки, для группировки при загрузке.</p>
+<p>moult comes with the recipe for its own <strong>initrd</strong>, the small start-up system the kernel runs first. Its boot script started as the init of James Budiono's Fatdog64 initrd and was modified for moult. The build script puts it together with Debian's busybox and the disk tools your machine already has: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Направьте загрузчик на ваше ядро ​​и этот initrd и сообщите ему, где находятся слои:</p>
+<pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
+kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
+extrasfs1=device:nvme0n1p2:boot/desktop.sfs
+savefile=direct:device:nvme0n1p2:save</pre>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Что вам нужно</h2>
+<p>ПК с Linux и несколько стандартных инструментов</p>
+</div>
+<table class="spec-table">
+<tr><th>Нужный</th><th>Почему</th></tr>
+<tr><td>Linux, x86-64, с правами root</td><td>Слои должны содержать правильных владельцев файлов.</td></tr>
+<tr><td>Python 3.11 или новее</td><td>moult is one Python file using only the standard library</td></tr>
+<tr><td>пузырьковая пленка 0.11 или новее</td><td>Песочница сборки</td></tr>
+<tr><td>инструменты для сквошфс, tar, zstd</td><td>Упаковка слоев и распаковка официальных образов дистрибутива</td></tr>
+<tr><td>перезагрузка</td><td>Только для образов Debian, запускаемых с помощью debootstrap.</td></tr>
+<tr><td>От 2 ГБ до 25 ГБ дискового пространства</td><td>Небольшое изображение на полный рабочий стол, включая кэш загрузок.</td></tr>
+</table>
+<div class="section-title" style="margin-top:3rem;">
+<h2>Прочтите руководство</h2>
+<p>Все вышеперечисленное полностью, шаг за шагом.</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">📘</div><h3>Руководство пользователя (PDF)</h3><p>Установка, запись файлов образов, начальных значений, блокировка, компиляция программ, загрузка, initrd, очистка и устранение неполадок. <a href="../moult-assets/Moult-User-Manual.pdf">Скачать PDF-файл</a>.</p></div>
+<div class="card"><div class="card-icon">💻</div><h3>Исходный код</h3><p>moult, the example images and the initrd recipe are on GitHub under the GNU GPL version 3 or later. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
+<div class="card"><div class="card-icon">☕</div><h3>Support moult</h3><p>moult is free. If it is useful to you, you can support its development at <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
+</div>
+<div class="cta-band">
+<h3>moult</h3>
+<p>Бесплатное программное обеспечение под лицензией GNU GPL версии 3 или новее — скачивайте, используйте, улучшайте.</p>
+<a class="btn btn-solid" href="https://github.com/cou645/moult">Get moult on GitHub</a>
+<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Скачать (.tar.gz)</a>
+<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">Руководство пользователя (PDF)</a>
+</div>
+</div>
+<footer>
+<div class="foot-links">
+<a href="../index.html">Главная</a><a href="../ide.html">У ВАС ЕСТЬ ИДЕИ</a><a href="../presenter.html">Ведущий</a>
+<a href="../accounting.html">Бухгалтерия</a><a href="../technician.html">ПК-техник</a>
+<a href="../classroom.html">Класс</a><a href="../contact.html">Контакт</a><a href="../privacy.html">Конфиденциальность</a><a href="../terms.html">Условия</a><a href="../accessibility.html">Доступность</a><a href="../security.html">Безопасность</a>
+</div>
+<p class="ai-notice">Написано и переведено ИИ.</p>
+<p>© 2026 Chameleon AI Agent Ltd · Создано Marcos aka stemsee</p>
+</footer>
+</body>
+</html>

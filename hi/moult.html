@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>moult — Chameleon AI</title>
+<link href="../style.css" rel="stylesheet"/>
+<style>
+    .moult-code {
+      background: #1e1e2e; color: #e6e6f0; border-radius: 10px;
+      padding: 1rem 1.2rem; margin: 1rem 0; overflow-x: auto;
+      font-family: "Noto Sans Mono", ui-monospace, monospace; font-size: .85rem; line-height: 1.5;
+    }
+    .intro-block code, .card code { background: #eeeeff; color: var(--brand-text); padding: 0 .3rem; border-radius: 4px; }
+    .pre-note {
+      background: #f0fdf4; border: 1px solid #86efac;
+      color: #166534; text-align: center;
+      padding: .6rem 1rem; font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
+<div class="pre-note">
+  moult is free software under the GNU GPL version 3 or later — <a href="https://github.com/cou645/moult">इसे GitHub पर प्राप्त करें</a>.
+</div>
+<nav aria-label="प्राथमिक">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html"><img alt="Chameleon AI लोगो" src="../icon.png"/><strong>Chameleon AI</strong></a>
+<div class="nav-links">
+<a href="../index.html">होम</a>
+<a href="../ide.html">आपके पास विचार हैं</a>
+<a href="../presenter.html">प्रस्तुतकर्ता</a>
+<a href="../book64.html">Book64 Narrator</a>
+<a href="../companion.html">साथी ऐप</a>
+<a href="../trxi-ctrl.html">TrXi-Ctrl</a>
+<a href="../media.html">मीडिया सेंटर</a>
+<a href="../logistics4x4.html">Logistics 4×4</a>
+<a href="../services.html">वेब सेवाएं</a>
+<a href="../accounting.html">u0932u0947u0916u093e</a>
+<a href="../technician.html">पीसी तकनीशियन</a>
+<a href="../classroom.html">कक्षा</a>
+<a class="active" href="../moult.html">moult</a>
+<a href="../contact.html">संपर्क</a>
+<div class="lang-switcher"><button aria-expanded="false" aria-haspopup="true" class="lang-btn" onclick="var s=this.parentElement,o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)" type="button">🇮🇳 HI ▾</button><div class="lang-menu"><a href="../moult.html">🌐 EN — English</a><a href="../ar/moult.html">🇸🇦 AR — العربية</a><a href="../cy/moult.html">🏴󠁧󠁢󠁷󠁬󠁳󠁿 CY — Cymraeg</a><a href="../de/moult.html">🇩🇪 DE — Deutsch</a><a href="../es/moult.html">🇪🇸 ES — Español</a><a href="../fr/moult.html">🇫🇷 FR — Français</a><a href="../it/moult.html">🇮🇹 IT — Italiano</a><a href="../ja/moult.html">🇯🇵 JA — 日本語</a><a href="../ko/moult.html">🇰🇷 KO — 한국어</a><a href="../pt/moult.html">🇵🇹 PT — Português</a><a href="../ru/moult.html">🇷🇺 RU — Русский</a><a href="../zh/moult.html">🇨🇳 ZH — 中文</a><a href="../el/moult.html">🇬🇷 EL — Ελληνικά</a><a href="../id/moult.html">🇮🇩 ID — Indonesia</a><a href="../pl/moult.html">🇵🇱 PL — Polski</a><a href="../ro/moult.html">🇷🇴 RO — Română</a><a href="../sw/moult.html">🇰🇪 SW — Kiswahili</a><a href="../uk/moult.html">🇺🇦 UK — Українська</a><a href="../vi/moult.html">🇻🇳 VI — Tiếng Việt</a></div></div></div>
+</div>
+</nav>
+<div class="hero">
+<div class="hero-icon">🦎</div>
+<h1>moult</h1>
+<p class="sub">एक लिनक्स ऑपरेटिंग सिस्टम को परतों के ढेर के रूप में बनाएं - एक छोटी सी रेसिपी से, एक सैंडबॉक्स में, जो नहीं बदला है उसका पुनर्निर्माण किए बिना।</p>
+<div class="hero-badges">
+<span class="badge">🧩 डेबियन, उबंटू, आर्क, फेडोरा</span>
+<span class="badge">⚡ कोई भी चीज़ दो बार नहीं बनी</span>
+<span class="badge">🔒 सीलबंद सैंडबॉक्स निर्माण</span>
+<span class="badge">🐧 अपने स्वयं के initrd के साथ बूट</span>
+<span class="badge">🆓 मुफ़्त सॉफ़्टवेयर (GPL v3)</span>
+</div>
+</div>
+<div class="page" id="main" role="main">
+<div class="intro-block">
+<h2>What moult does</h2>
+<p>moult builds the files of a Linux system from a short recipe you write. The recipe names a starting point, called the <strong>बीज</strong> - एक न्यूनतम डेबियन, उबंटू, आर्क या फेडोरा - और फिर एक सूची <strong>परतें</strong>. प्रत्येक परत अपने नीचे वाले के ऊपर कुछ जोड़ती है: कुछ पैकेज, आपकी अपनी कुछ फ़ाइलें, चलाने के लिए कुछ आदेश।</p>
+<p>प्रत्येक परत एक सीलबंद सैंडबॉक्स में बनाई गई है और केवल वे फ़ाइलें रखती हैं जो परत में बदली गई हैं। एक तैयार परत एक संपीड़ित होती है <code>.sfs</code> फ़ाइल। एक दूसरे के ऊपर खड़ी परतों को बूट करें, या उन्हें एक फ़ाइल में मर्ज करें।</p>
+</div>
+<div class="section-title">
+<h2>यह त्वरित और पूर्वानुमानित क्यों है?</h2>
+<p>तीन विचार सारे काम करते हैं</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">♻️</div><h3>कोई भी चीज़ दो बार नहीं बनती</h3><p>प्रत्येक परत को उसमें गई प्रत्येक चीज़ का फिंगरप्रिंट मिलता है। बिना कुछ बदलाव किए दोबारा निर्माण करें और परत कुछ ही सेकंड में पुन: उपयोग में आ जाती है। एक परत बदलें और केवल वह परत तथा उसके ऊपर वाली परतें पुनः निर्मित होती हैं।</p></div>
+<div class="card"><div class="card-icon">⚡</div><h3>अगल बगल</h3><p>एक ही माता-पिता पर बैठने वाली परतें एक ही समय में बनाई जाती हैं। एक पेड़ के आकार की छवि - डेस्कटॉप, सर्वर और डेवलपर शाखाओं के साथ एक साझा कोर - एक लंबी लाइन से अधिक तेजी से बनती है।</p></div>
+<div class="card"><div class="card-icon">🧼</div><h3>कुछ भी छुपकर नहीं आता</h3><p>पैकेज डाउनलोड और कैश बिल्ड के बीच साझा किए जाते हैं लेकिन कभी भी एक परत के अंदर संग्रहीत नहीं किए जाते हैं। बिल्ड मशीन की अपनी फ़ाइलें, होस्ट नाम और नेटवर्क सेटिंग्स कभी भी छवि में प्रवेश नहीं करती हैं।</p></div>
+<div class="card"><div class="card-icon">📌</div><h3>अगले सप्ताह भी वही परिणाम</h3><p>एक छवि लॉक करें और प्रत्येक पैकेज को एक सटीक संस्करण पर पिन किया गया है। बाद में दोबारा बिल्डिंग करने से वही सिस्टम मिलता है और बिल्ड शुरू होने से पहले हर पैकेज एक बार में डाउनलोड हो जाता है।</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>अपने स्वयं के कार्यक्रम संकलित करें</h3><p>स्रोत से निर्मित प्रोग्राम को बिल्ड लेयर पर थ्रो-अवे सैंडबॉक्स में संकलित किया जाता है। केवल वे जो इंस्टॉल करते हैं वह छवि तक पहुंचता है - कंपाइलर, हेडर या स्रोत कोड कभी नहीं।</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>अपने डेस्कटॉप पर दयालु</h3><p>बिल्ड कम प्राथमिकता और मेमोरी सीमा के साथ चलते हैं, और कंप्यूटर व्यस्त होने तक प्रतीक्षा करते हैं। पूर्ण सिस्टम छवि बनने तक आपका डेस्कटॉप उपयोग योग्य रहता है।</p></div>
+</div>
+<div class="intro-block" style="margin-top:3rem;">
+<h2>Why it is called moult</h2>
+<p>पपी लिनक्स के साथ बनाया गया था <em>वाह</em>, और पिल्ला बड़ा हो गया <em>फैटडॉग</em>. moult is what the dog does next: dogs moult their coat, and chameleons shed their skin, a piece at a time, with the new one already there underneath. That is how moult builds a system — one layer at a time, each replaceable on its own, instead of rebuilding everything.</p>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>आपकी पहली छवि</h2>
+<p>रूट के रूप में चार कमांड</p>
+</div>
+<div class="intro-block">
+<pre class="moult-code">./moult.py plan  trixie-mini     # what will be built
+./moult.py lock  trixie-mini     # pin exact package versions
+./moult.py build trixie-mini     # build the layers
+./moult.py shell trixie-mini     # look around inside — changes vanish on exit
+./moult.py flatten trixie-mini   # one squashfs file of the whole image</pre>
+<p>रेसिपी एक छोटी TOML फ़ाइल है। यह न्यूनतम डेबियन से शुरू होता है और दो परतें जोड़ता है जो एक ही समय में बनती हैं:</p>
+<pre class="moult-code">[image]
+name = "trixie-mini"
+distro = "debian"
+suite = "trixie"
+
+[layer.core]
+seed = "debootstrap:minbase"
+packages = ["systemd-sysv", "udev", "dbus", "locales", "nano"]
+
+[layer.net]
+parent = "core"
+packages = ["network-manager", "openssh-client", "curl"]
+
+[layer.tools]
+parent = "core"
+packages = ["rsync", "htop", "squashfs-tools"]</pre>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>कोई भी डिस्ट्रो, किसी भी डिस्ट्रो से</h2>
+<p>केवल "संकुल स्थापित करें" चरण भिन्न है</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">🌀</div><h3>डेबियन और उबंटू</h3><p>डीबूटस्ट्रैप से या आधिकारिक छवि से प्रारंभ करें। पूर्ण संस्करण लॉकिंग और तेज़ समानांतर डाउनलोड।</p></div>
+<div class="card"><div class="card-icon">🏔️</div><h3>आर्क और कैचीओएस</h3><p>आधिकारिक आर्क छवि से प्रारंभ करें। आपकी अपनी मशीन पर किसी पैकमैन की आवश्यकता नहीं है - डेबियन पीसी पर एक आर्क छवि अच्छी तरह से बनती है।</p></div>
+<div class="card"><div class="card-icon">🎩</div><h3>फेडोरा</h3><p>फेडोरा की आधिकारिक छवि से शुरुआत करें, परतों को छोटा रखने के लिए कमजोर निर्भरता को छोड़ दें।</p></div>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>परिणाम बूट हो रहा है</h2>
+<p>एक एकल फ़ाइल, या अलग-अलग परतें</p>
+</div>
+<div class="intro-block">
+<p><code>flatten</code> परतों की एक श्रृंखला को एक स्क्वैशफ़्स फ़ाइल में मर्ज करता है - उसी प्रकार की फ़ाइल जैसी <code>base.sfs</code> पपी लिनक्स या फ़ैटडॉग-शैली प्रणाली, या लाइव सीडी के स्क्वैशफ़्स। <code>assemble</code> बूट क्रम में क्रमांकित अलग-अलग परत फ़ाइलों को बूट पर स्टैक करने के लिए एकत्र करता है।</p>
+<p>moult comes with the recipe for its own <strong>initrd</strong>, the small start-up system the kernel runs first. Its boot script started as the init of James Budiono's Fatdog64 initrd and was modified for moult. The build script puts it together with Debian's busybox and the disk tools your machine already has: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. अपने बूट लोडर को अपने कर्नेल और इस initrd पर इंगित करें, और बताएं कि परतें कहाँ हैं:</p>
+<pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
+kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
+extrasfs1=device:nvme0n1p2:boot/desktop.sfs
+savefile=direct:device:nvme0n1p2:save</pre>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>जिसकी आपको जरूरत है</h2>
+<p>एक लिनक्स पीसी और कुछ मानक उपकरण</p>
+</div>
+<table class="spec-table">
+<tr><th>आवश्यकता है</th><th>क्यों</th></tr>
+<tr><td>लिनक्स, x86-64, रूट के रूप में</td><td>परतों को सही फ़ाइल स्वामी रखना चाहिए</td></tr>
+<tr><td>पायथन 3.11 या नया</td><td>moult is one Python file using only the standard library</td></tr>
+<tr><td>बबलव्रैप 0.11 या नया</td><td>बिल्ड सैंडबॉक्स</td></tr>
+<tr><td>स्क्वैशफ्स-टूल्स, टार, जेडएसटीडी</td><td>परतों को पैक करना और आधिकारिक डिस्ट्रो छवियों को अनपैक करना</td></tr>
+<tr><td>डीबूटस्ट्रैप</td><td>केवल डेबियन छवियों के लिए डीबूटस्ट्रैप से शुरुआत हुई</td></tr>
+<tr><td>2 जीबी से 25 जीबी डिस्क स्थान</td><td>डाउनलोड कैश सहित पूर्ण डेस्कटॉप के लिए एक छोटी छवि</td></tr>
+</table>
+<div class="section-title" style="margin-top:3rem;">
+<h2>मैनुअल पढ़ें</h2>
+<p>उपरोक्त सभी चीज़ें पूर्ण रूप से, चरण दर चरण</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">📘</div><h3>उपयोगकर्ता पुस्तिका (पीडीएफ)</h3><p>स्थापित करना, छवि फ़ाइलें लिखना, बीज लगाना, लॉक करना, प्रोग्राम संकलित करना, बूट करना, initrd, सफाई करना और समस्या निवारण करना। <a href="../moult-assets/Moult-User-Manual.pdf">पीडीएफ डाउनलोड करें</a>.</p></div>
+<div class="card"><div class="card-icon">💻</div><h3>सोर्स कोड</h3><p>moult, the example images and the initrd recipe are on GitHub under the GNU GPL version 3 or later. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
+<div class="card"><div class="card-icon">☕</div><h3>Support moult</h3><p>moult is free. If it is useful to you, you can support its development at <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
+</div>
+<div class="cta-band">
+<h3>moult</h3>
+<p>जीएनयू जीपीएल संस्करण 3 या बाद के संस्करण के तहत मुफ्त सॉफ्टवेयर - इसे डाउनलोड करें, इसका उपयोग करें, इसमें सुधार करें।</p>
+<a class="btn btn-solid" href="https://github.com/cou645/moult">Get moult on GitHub</a>
+<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">डाउनलोड करें (.tar.gz)</a>
+<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">उपयोगकर्ता पुस्तिका (पीडीएफ)</a>
+</div>
+</div>
+<footer>
+<div class="foot-links">
+<a href="../index.html">होम</a><a href="../ide.html">आपके पास विचार हैं</a><a href="../presenter.html">प्रस्तुतकर्ता</a>
+<a href="../accounting.html">u0932u0947u0916u093e</a><a href="../technician.html">पीसी तकनीशियन</a>
+<a href="../classroom.html">कक्षा</a><a href="../contact.html">संपर्क</a><a href="../privacy.html">गोपनीयता</a><a href="../terms.html">शर्तें</a><a href="../accessibility.html">पहुंच</a><a href="../security.html">सुरक्षा</a>
+</div>
+<p class="ai-notice">एआई द्वारा लिखित और अनुवादित।</p>
+<p>© 2026 Chameleon AI Agent Ltd · मार्कोस उर्फ stemsee द्वारा निर्मित</p>
+</footer>
+</body>
+</html>

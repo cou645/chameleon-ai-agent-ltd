@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>moult — Chameleon AI</title>
+<link href="../style.css" rel="stylesheet"/>
+<style>
+    .moult-code {
+      background: #1e1e2e; color: #e6e6f0; border-radius: 10px;
+      padding: 1rem 1.2rem; margin: 1rem 0; overflow-x: auto;
+      font-family: "Noto Sans Mono", ui-monospace, monospace; font-size: .85rem; line-height: 1.5;
+    }
+    .intro-block code, .card code { background: #eeeeff; color: var(--brand-text); padding: 0 .3rem; border-radius: 4px; }
+    .pre-note {
+      background: #f0fdf4; border: 1px solid #86efac;
+      color: #166534; text-align: center;
+      padding: .6rem 1rem; font-size: .9rem;
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+<div class="pre-note">
+  moult is free software under the GNU GPL version 3 or later — <a href="https://github.com/cou645/moult">GitHub で入手</a>.
+</div>
+<nav aria-label="プライマリ">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html"><img alt="Chameleon AI ロゴ" src="../icon.png"/><strong>Chameleon AI</strong></a>
+<div class="nav-links">
+<a href="../index.html">ホーム</a>
+<a href="../ide.html">あなたにはアイデアがあります</a>
+<a href="../presenter.html">プレゼンター</a>
+<a href="../book64.html">Book64 Narrator</a>
+<a href="../companion.html">コンパニオンアプリ</a>
+<a href="../trxi-ctrl.html">TrXi-Ctrl</a>
+<a href="../media.html">メディアセンター</a>
+<a href="../logistics4x4.html">Logistics 4×4</a>
+<a href="../services.html">ウェブサービス</a>
+<a href="../accounting.html">会計</a>
+<a href="../technician.html">パソコン技術者</a>
+<a href="../classroom.html">u6388u696d</a>
+<a class="active" href="../moult.html">moult</a>
+<a href="../contact.html">接触</a>
+<div class="lang-switcher"><button aria-expanded="false" aria-haspopup="true" class="lang-btn" onclick="var s=this.parentElement,o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)" type="button">🇯🇵 JA ▾</button><div class="lang-menu"><a href="../moult.html">🌐 EN — English</a><a href="../ar/moult.html">🇸🇦 AR — العربية</a><a href="../cy/moult.html">🏴󠁧󠁢󠁷󠁬󠁳󠁿 CY — Cymraeg</a><a href="../de/moult.html">🇩🇪 DE — Deutsch</a><a href="../es/moult.html">🇪🇸 ES — Español</a><a href="../fr/moult.html">🇫🇷 FR — Français</a><a href="../hi/moult.html">🇮🇳 HI — हिन्दी</a><a href="../it/moult.html">🇮🇹 IT — Italiano</a><a href="../ko/moult.html">🇰🇷 KO — 한국어</a><a href="../pt/moult.html">🇵🇹 PT — Português</a><a href="../ru/moult.html">🇷🇺 RU — Русский</a><a href="../zh/moult.html">🇨🇳 ZH — 中文</a><a href="../el/moult.html">🇬🇷 EL — Ελληνικά</a><a href="../id/moult.html">🇮🇩 ID — Indonesia</a><a href="../pl/moult.html">🇵🇱 PL — Polski</a><a href="../ro/moult.html">🇷🇴 RO — Română</a><a href="../sw/moult.html">🇰🇪 SW — Kiswahili</a><a href="../uk/moult.html">🇺🇦 UK — Українська</a><a href="../vi/moult.html">🇻🇳 VI — Tiếng Việt</a></div></div></div>
+</div>
+</nav>
+<div class="hero">
+<div class="hero-icon">🦎</div>
+<h1>moult</h1>
+<p class="sub">変更されていないものを再構築することなく、サンドボックス内で短いレシピから、レイヤーのスタックとして Linux オペレーティング システムを構築します。</p>
+<div class="hero-badges">
+<span class="badge">🧩 Debian、Ubuntu、Arch、Fedora</span>
+<span class="badge">⚡ 二度建てるものはない</span>
+<span class="badge">🔒 密閉されたサンドボックスのビルド</span>
+<span class="badge">🐧 独自の initrd を備えたブート</span>
+<span class="badge">🆓 フリーソフトウェア (GPL v3)</span>
+</div>
+</div>
+<div class="page" id="main" role="main">
+<div class="intro-block">
+<h2>What moult does</h2>
+<p>moult builds the files of a Linux system from a short recipe you write. The recipe names a starting point, called the <strong>シード</strong> — 最小限の Debian、Ubuntu、Arch、または Fedora —、そして次のリスト <strong>レイヤー</strong>。各レイヤーは、その下のレイヤーの上に、パッケージ、独自のファイル、実行するコマンドなどを追加します。</p>
+<p>各レイヤーは密閉されたサンドボックス内に構築され、レイヤーが変更されたファイルのみが保持されます。完成したレイヤーは圧縮されたレイヤーです <code>.sfs</code> ファイル。積み重ねられたレイヤーをブートするか、単一のファイルにマージします。</p>
+</div>
+<div class="section-title">
+<h2>なぜ迅速かつ予測可能なのか</h2>
+<p>3 つのアイデアがすべてを実現します</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">♻️</div><h3>何事も二度構築されることはない</h3><p>すべてのレイヤーには、そこに含まれるすべてのもののフィンガープリントが取得されます。何も変更せずに再度ビルドすると、レイヤーは数秒で再利用されます。 1 つのレイヤーを変更すると、そのレイヤーとその上のレイヤーのみが再構築されます。</p></div>
+<div class="card"><div class="card-icon">⚡</div><h3>並んで</h3><p>同じ親上にあるレイヤーは同時に構築されます。ツリー状のイメージ (デスクトップ、サーバー、開発者のブランチを含む共有コア) は、1 つの長い行よりも速く構築されます。</p></div>
+<div class="card"><div class="card-icon">🧼</div><h3>何も侵入しません</h3><p>パッケージのダウンロードとキャッシュはビルド間で共有されますが、レイヤー内に保存されることはありません。ビルド マシン自身のファイル、ホスト名、およびネットワーク設定がイメージに組み込まれることはありません。</p></div>
+<div class="card"><div class="card-icon">📌</div><h3>来週も同じ結果</h3><p>イメージをロックすると、すべてのパッケージが正確なバージョンに固定されます。後で再度ビルドすると同じシステムが得られ、ビルドが開始される前にすべてのパッケージが一度にダウンロードされます。</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>独自のプログラムをコンパイルする</h3><p>ソースからビルドされたプログラムは、ビルド層の使い捨てサンドボックスでコンパイルされます。インストールされるもののみがイメージに到達し、コンパイラー、ヘッダー、またはソース コードには到達しません。</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>デスクトップに優しい</h3><p>ビルドは低い優先順位とメモリ上限で実行され、コンピューターがビジー状態の間待機します。完全なシステム イメージが構築されている間、デスクトップは引き続き使用できます。</p></div>
+</div>
+<div class="intro-block" style="margin-top:3rem;">
+<h2>Why it is called moult</h2>
+<p>Puppy Linux は以下を使用して構築されました <em>横糸</em>、そして子犬は成長しました <em>ファットドッグ</em>. moult is what the dog does next: dogs moult their coat, and chameleons shed their skin, a piece at a time, with the new one already there underneath. That is how moult builds a system — one layer at a time, each replaceable on its own, instead of rebuilding everything.</p>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>あなたの最初のイメージ</h2>
+<p>root としての 4 つのコマンド</p>
+</div>
+<div class="intro-block">
+<pre class="moult-code">./moult.py plan  trixie-mini     # what will be built
+./moult.py lock  trixie-mini     # pin exact package versions
+./moult.py build trixie-mini     # build the layers
+./moult.py shell trixie-mini     # look around inside — changes vanish on exit
+./moult.py flatten trixie-mini   # one squashfs file of the whole image</pre>
+<p>レシピは短い TOML ファイルです。これは最小限の Debian から始まり、同時にビルドする 2 つのレイヤーを追加します。</p>
+<pre class="moult-code">[image]
+name = "trixie-mini"
+distro = "debian"
+suite = "trixie"
+
+[layer.core]
+seed = "debootstrap:minbase"
+packages = ["systemd-sysv", "udev", "dbus", "locales", "nano"]
+
+[layer.net]
+parent = "core"
+packages = ["network-manager", "openssh-client", "curl"]
+
+[layer.tools]
+parent = "core"
+packages = ["rsync", "htop", "squashfs-tools"]</pre>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>どのディストリビューションでも、どのディストリビューションからでも</h2>
+<p>「パッケージのインストール」ステップのみが異なります</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">🌀</div><h3>Debian と Ubuntu</h3><p>debootstrap または公式イメージから開始します。フルバージョンのロックと高速並列ダウンロード。</p></div>
+<div class="card"><div class="card-icon">🏔️</div><h3>Arch と CachyOS</h3><p>まずはArchの公式画像から。自分のマシンに pacman は必要ありません。Arch イメージは Debian PC 上で適切に構築されます。</p></div>
+<div class="card"><div class="card-icon">🎩</div><h3>フェドーラ</h3><p>レイヤーを小さく保つために弱い依存関係を省略して、Fedora の公式イメージから開始します。</p></div>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>結果のブート</h2>
+<p>単一のファイルまたは個別のレイヤー</p>
+</div>
+<div class="intro-block">
+<p><code>flatten</code> 一連のレイヤーを 1 つの squashfs ファイルにマージします。これは、 <code>base.sfs</code> Puppy Linux または Fatdog スタイルのシステム、またはライブ CD の squashfs。 <code>assemble</code> 起動時にスタックされるように、起動順序で番号付けされた個別のレイヤー ファイルを収集します。</p>
+<p>moult comes with the recipe for its own <strong>初期化</strong>, the small start-up system the kernel runs first. Its boot script started as the init of James Budiono's Fatdog64 initrd and was modified for moult. The build script puts it together with Debian's busybox and the disk tools your machine already has: <code>initrd/build-initrd.sh /boot/initrd-moult</code>。ブートローダーにカーネルとこの initrd を指定し、レイヤーがどこにあるかを指示します。</p>
+<pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
+kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
+extrasfs1=device:nvme0n1p2:boot/desktop.sfs
+savefile=direct:device:nvme0n1p2:save</pre>
+</div>
+<div class="section-title" style="margin-top:3rem;">
+<h2>必要なもの</h2>
+<p>Linux PC といくつかの標準ツール</p>
+</div>
+<table class="spec-table">
+<tr><th>必要です</th><th>理由</th></tr>
+<tr><td>Linux、x86-64、root として</td><td>レイヤーは正しいファイル所有者を保持する必要がある</td></tr>
+<tr><td>Python 3.11以降</td><td>moult is one Python file using only the standard library</td></tr>
+<tr><td>バブルラップ 0.11 以降</td><td>ビルドサンドボックス</td></tr>
+<tr><td>squashfs ツール、tar、zstd</td><td>レイヤーのパックと公式ディストリビューションイメージの解凍</td></tr>
+<tr><td>デブートストラップ</td><td>debootstrap で開始された Debian イメージのみ</td></tr>
+<tr><td>2 GB ～ 25 GB のディスク容量</td><td>ダウンロード キャッシュを含む小さな画像をデスクトップ全体に</td></tr>
+</table>
+<div class="section-title" style="margin-top:3rem;">
+<h2>マニュアルを読む</h2>
+<p>上記のすべてを段階的に完全に説明します</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">📘</div><h3>ユーザーマニュアル（PDF）</h3><p>インストール、イメージ ファイルの書き込み、シード、ロック、プログラムのコンパイル、起動、initrd、クリーンアップ、トラブルシューティング。 <a href="../moult-assets/Moult-User-Manual.pdf">PDFをダウンロード</a>.</p></div>
+<div class="card"><div class="card-icon">💻</div><h3>ソースコード</h3><p>moult, the example images and the initrd recipe are on GitHub under the GNU GPL version 3 or later. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
+<div class="card"><div class="card-icon">☕</div><h3>Support moult</h3><p>moult is free. If it is useful to you, you can support its development at <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
+</div>
+<div class="cta-band">
+<h3>moult</h3>
+<p>GNU GPL バージョン 3 以降に基づくフリー ソフトウェア — ダウンロードし、使用し、改善します。</p>
+<a class="btn btn-solid" href="https://github.com/cou645/moult">Get moult on GitHub</a>
+<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">ダウンロード (.tar.gz)</a>
+<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">ユーザーマニュアル（PDF）</a>
+</div>
+</div>
+<footer>
+<div class="foot-links">
+<a href="../index.html">ホーム</a><a href="../ide.html">あなたにはアイデアがあります</a><a href="../presenter.html">プレゼンター</a>
+<a href="../accounting.html">会計</a><a href="../technician.html">パソコン技術者</a>
+<a href="../classroom.html">u6388u696d</a><a href="../contact.html">接触</a><a href="../privacy.html">プライバシー</a><a href="../terms.html">規約</a><a href="../accessibility.html">アクセシビリティ</a><a href="../security.html">安全</a>
+</div>
+<p class="ai-notice">AIによる執筆と翻訳。</p>
+<p>© 2026 Chameleon AI Agent Ltd · Marcos aka stemsee 制作</p>
+</footer>
+</body>
+</html>
