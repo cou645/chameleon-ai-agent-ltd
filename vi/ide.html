@@ -81,12 +81,12 @@
 <div class="card">
 <div class="card-icon">💻</div>
 <h3>Nó chạy các lệnh và đọc kết quả</h3>
-<p>AI chạy các lệnh shell trong terminal tích hợp, chờ kết quả từng lệnh, kiểm tra mã thoát và quyết định bước tiếp theo. Công việc thực tế trong shell trực tiếp — không phải sao chép-dán các đoạn mã.</p>
+<p>AI chạy các lệnh shell trong thiết bị đầu cuối tích hợp, chờ từng kết quả, kiểm tra mã thoát và quyết định việc cần làm tiếp theo. Công việc thực sự trong một trình bao trực tiếp - không phải các đoạn sao chép-dán. Các lệnh chỉ đọc đơn giản sẽ chạy ngay lập tức; bất cứ điều gì khác đang chờ đợi bạn <strong>Chạy</strong> hoặc <strong>Nhảy</strong>. Trong mặc định <strong>🛡 Hộp cát</strong> Các lệnh của AI chỉ có thể ghi vào các thư mục dự án và thư mục đầu của bạn, không thể xem các thư mục chính của bạn và không có mạng trừ khi bạn cho phép.</p>
 </div>
 <div class="card">
 <div class="card-icon">🛡️</div>
 <h3>An toàn theo mặc định</h3>
-<p>Mọi thứ AI đọc từ tệp tin, thiết bị đầu cuối hoặc trang web đều được ngăn cách như dữ liệu, không bao giờ là chỉ dẫn — một tệp tin độc hại không thể chiếm quyền phiên làm việc. Mọi thay đổi mà nó thực hiện đều được ghi lại kèm dấu thời gian và ID phiên, để bạn có toàn bộ lịch sử về những gì đã xảy ra.</p>
+<p>Mọi thứ AI đọc từ một tệp, thiết bị đầu cuối hoặc trang web đều được rào chắn dưới dạng dữ liệu, không bao giờ dưới dạng hướng dẫn — một tệp độc hại không thể chiếm quyền điều khiển phiên. Mọi thay đổi mà nó thực hiện đều được ghi lại bằng dấu thời gian và ID phiên, do đó bạn có toàn bộ lịch sử về những gì đã xảy ra. AI không thể đọc các tệp chính của bạn, việc ghi bên ngoài dự án của bạn sẽ được yêu cầu trước tiên và các tệp cài đặt của bạn sẽ được giữ kín đối với bạn.</p>
 </div>
 <div class="card">
 <div class="card-icon">🔀</div>
@@ -96,12 +96,12 @@
 <div class="card">
 <div class="card-icon">🎙️</div>
 <h3>Rảnh tay</h3>
-<p>Đọc một câu hỏi hoặc cả một prompt bằng tính năng chuyển giọng nói thành văn bản trên thiết bị và nhận câu trả lời được đọc bằng giọng nói tự nhiên — không có gì được gửi đến dịch vụ phiên âm trên đám mây. Hoặc bật chế độ giọng nói trực tiếp (GPT Realtime) và trò chuyện bằng giọng nói hai chiều với AI.</p>
+<p>Đọc chính tả một câu hỏi hoặc toàn bộ lời nhắc bằng tính năng chuyển giọng nói thành văn bản trên thiết bị và yêu cầu đọc lại câu trả lời bằng giọng nói tự nhiên — không có gì có thể xảy ra với dịch vụ phiên âm trên đám mây. Hoặc bật chế độ giọng nói trực tiếp (OpenAI GPT-Live) và tổ chức cuộc trò chuyện hai chiều với AI — và làm gián đoạn cuộc trò chuyện giữa câu.</p>
 </div>
 <div class="card">
 <div class="card-icon">🔌</div>
 <h3>Mang AI của riêng bạn</h3>
-<p>DeepSeek, OpenAI, Claude, Groq, Mistral, Kimi — chuyển đổi nhà cung cấp ngay giữa dự án. Chạy mô hình cục bộ qua Ollama hoặc LM Studio hoàn toàn miễn phí. Claude Code chạy như một tiến trình trực tiếp ngay trong terminal.</p>
+<p>DeepSeek, OpenAI, Claude, Groq, Mistral, Kimi — chuyển đổi nhà cung cấp khi đang thực hiện một dự án. Chạy mô hình cục bộ thông qua Ollama, LM Studio hoặc llama.cpp mà không mất phí. Claude Code chạy như một quy trình trực tiếp ngay bên trong thiết bị đầu cuối.</p>
 </div>
 <div class="card">
 <div class="card-icon">🧩</div>
@@ -148,7 +148,7 @@
 <tr><td>Grok</td><td>Cloud, tài khoản của bạn</td><td>Rất thấp — phản hồi nhanh nhất</td></tr>
 <tr><td>Mistral</td><td>Cloud, tài khoản của bạn</td><td>Thấp — lưu trữ tại Châu Âu</td></tr>
 <tr><td>Giống</td><td>Cloud, tài khoản của bạn</td><td>Thấp — ngữ cảnh rất lớn</td></tr>
-<tr><td>Ollama / LM Studio</td><td>Trên máy của bạn</td><td>Miễn phí</td></tr>
+<tr><td>Ollama / LM Studio / llama.cpp</td><td>Trên máy của bạn</td><td>Miễn phí</td></tr>
 </tbody>
 </table>
 <div class="section-title" style="margin-top:3rem;">
@@ -160,7 +160,7 @@
 <div class="strip-icon">🗺️</div>
 <div class="strip-body">
 <h4>Gửi tuyến đường và điểm dừng cho tài xế</h4>
-<p>Đẩy tệp lộ trình trực tiếp từ IDE đến điện thoại của tài xế — nó tải ngay trên bản đồ trực tiếp của họ. Các tập hợp điểm (trạm nhiên liệu, điểm nguy hiểm, địa chỉ giao hàng) có thể được gửi riêng và hiển thị dưới dạng ghim được mã hóa màu. Không cần phần mềm điều phối riêng.</p>
+<p>Đẩy tệp lộ trình trực tiếp từ IDE sang điện thoại của người lái xe — chọn tên người lái xe và tệp này sẽ tải ngay lập tức trên bản đồ trực tiếp của họ. Các tập hợp điểm (điểm dừng đổ xăng, mối nguy hiểm, địa chỉ giao hàng) có thể được gửi riêng và hiển thị dưới dạng các ghim có mã màu. IDE có thể là trung tâm của nhóm, kết nối với mã nhóm như mọi điện thoại và bàn điều phối HQ đầy đủ chạy dưới dạng một tab bên trong nó.</p>
 </div>
 </div>
 <div class="strip-item">
