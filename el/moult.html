@@ -22,7 +22,7 @@
 <body>
 <a class="skip-link" href="#main">Μετάβαση στο κύριο περιεχόμενο</a>
 <div class="pre-note">
-  moult is free software under the GNU GPL version 3 or later — <a href="https://github.com/cou645/moult">αποκτήστε το στο GitHub</a>.
+  Το moult είναι ελεύθερο λογισμικό με άδεια GNU GPL έκδοση 3 ή νεότερη — <a href="https://github.com/cou645/moult">αποκτήστε το στο GitHub</a>.
 </div>
 <nav aria-label="Κύριο">
 <div class="nav-inner">
@@ -59,8 +59,8 @@
 </div>
 <div class="page" id="main" role="main">
 <div class="intro-block">
-<h2>What moult does</h2>
-<p>moult builds the files of a Linux system from a short recipe you write. The recipe names a starting point, called the <strong>σπόρος</strong> — ένα ελάχιστο Debian, Ubuntu, Arch ή Fedora — και μετά μια λίστα με <strong>στρώματα</strong>. Κάθε επίπεδο προσθέτει κάτι πάνω από αυτό που βρίσκεται κάτω από αυτό: μερικά πακέτα, μερικά δικά σας αρχεία, μερικές εντολές για εκτέλεση.</p>
+<h2>Τι κάνει το moult</h2>
+<p>Το moult φτιάχνει τα αρχεία ενός συστήματος Linux από μια σύντομη συνταγή που γράφετε εσείς. Η συνταγή ορίζει ένα σημείο εκκίνησης, που λέγεται <strong>σπόρος</strong> — ένα ελάχιστο Debian, Ubuntu, Arch ή Fedora — και μετά μια λίστα με <strong>στρώματα</strong>. Κάθε επίπεδο προσθέτει κάτι πάνω από αυτό που βρίσκεται κάτω από αυτό: μερικά πακέτα, μερικά δικά σας αρχεία, μερικές εντολές για εκτέλεση.</p>
 <p>Κάθε επίπεδο είναι χτισμένο σε ένα σφραγισμένο sandbox και διατηρεί μόνο τα αρχεία που άλλαξαν αυτό το επίπεδο. Ένα τελειωμένο στρώμα είναι ένα συμπιεσμένο <code>.sfs</code> αρχείο. Εκκινήστε τα στρώματα που στοιβάζονται το ένα πάνω στο άλλο ή συγχωνεύστε τα σε ένα μόνο αρχείο.</p>
 </div>
 <div class="section-title">
@@ -76,8 +76,8 @@
 <div class="card"><div class="card-icon">🖥️</div><h3>Ευγενικό με την επιφάνεια εργασίας σας</h3><p>Οι εκδόσεις εκτελούνται με χαμηλή προτεραιότητα και ανώτατο όριο μνήμης και περιμένετε όσο ο υπολογιστής είναι απασχολημένος. Η επιφάνεια εργασίας σας παραμένει χρησιμοποιήσιμη κατά τη δημιουργία μιας πλήρους εικόνας συστήματος.</p></div>
 </div>
 <div class="intro-block" style="margin-top:3rem;">
-<h2>Why it is called moult</h2>
-<p>Το Puppy Linux κατασκευάστηκε με <em>υφάδι</em>, και το κουτάβι μεγάλωσε <em>Fatdog</em>. moult is what the dog does next: dogs moult their coat, and chameleons shed their skin, a piece at a time, with the new one already there underneath. That is how moult builds a system — one layer at a time, each replaceable on its own, instead of rebuilding everything.</p>
+<h2>Γιατί λέγεται moult</h2>
+<p>Το Puppy Linux κατασκευάστηκε με <em>υφάδι</em>, και το κουτάβι μεγάλωσε <em>Fatdog</em>. moult είναι αυτό που κάνει μετά ο σκύλος: τα σκυλιά αλλάζουν τρίχωμα («moult» στα αγγλικά) και οι χαμαιλέοντες αλλάζουν δέρμα, κομμάτι κομμάτι, με το καινούργιο ήδη από κάτω. Έτσι χτίζει το moult ένα σύστημα — ένα στρώμα κάθε φορά, το καθένα αντικαταστάσιμο μόνο του, αντί να ξαναχτίζει τα πάντα.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>Η πρώτη σου εικόνα</h2>
@@ -108,25 +108,25 @@ parent = "core"
 packages = ["rsync", "htop", "squashfs-tools"]</pre>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>A desktop, ready to build</h2>
-<p>A light Debian 13 desktop, in seven layers</p>
+<h2>Ένα γραφικό περιβάλλον έτοιμο για χτίσιμο</h2>
+<p>Ένα ελαφρύ γραφικό περιβάλλον Debian 13, σε επτά στρώματα</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Boots to a console: systemd, users, apt, shell tools, Python, git.</p></div>
-<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware for Wi-Fi, Bluetooth, graphics and sound chips, CPU microcode, video acceleration.</p></div>
-<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager with its tray icon, Wi-Fi, Bluetooth and a firewall.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>A login screen, Openbox with a panel, a terminal, file manager, text editor and on-screen keyboard.</p></div>
-<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Sound with a volume control, a video player and the common codecs.</p></div>
-<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, an archive manager, an image viewer and a calculator.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Optional: compilers and build tools, for programs you build from source.</p></div>
+<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Εκκινεί μέχρι την κονσόλα: systemd, χρήστες, apt, εργαλεία κελύφους, Python, git.</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Υλικολογισμικό για τσιπ Wi-Fi, Bluetooth, γραφικών και ήχου, μικροκώδικας CPU, επιτάχυνση βίντεο.</p></div>
+<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager με το εικονίδιό του στο πλαίσιο ειδοποιήσεων, Wi-Fi, Bluetooth και τείχος προστασίας.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>Οθόνη σύνδεσης, Openbox με πάνελ, τερματικό, διαχειριστής αρχείων, επεξεργαστής κειμένου και πληκτρολόγιο οθόνης.</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Ήχος με έλεγχο έντασης, πρόγραμμα αναπαραγωγής βίντεο και οι συνήθεις κωδικοποιητές.</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, διαχειριστής αρχειοθηκών, προβολή εικόνων και αριθμομηχανή.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Προαιρετικό: μεταγλωττιστές και εργαλεία κατασκευής, για προγράμματα που χτίζετε από τον πηγαίο κώδικα.</p></div>
 </div>
 <div class="intro-block">
-<p>Each layer's packages are a plain list, one package per line, in <code>images/desktop/</code>. To make the desktop yours, edit a list and build again — only the layers whose list changed, and the ones above them, are rebuilt.</p>
+<p>Τα πακέτα κάθε στρώματος είναι μια απλή λίστα, ένα πακέτο ανά γραμμή, στο <code>images/desktop/</code>. Για να κάνετε το περιβάλλον δικό σας, αλλάξτε μια λίστα και χτίστε ξανά — ξαναχτίζονται μόνο τα στρώματα των οποίων άλλαξε η λίστα και όσα βρίσκονται από πάνω τους.</p>
 <pre class="moult-code">nano images/desktop/apps.lst              # e.g. add libreoffice, gimp, vlc
 ./moult.py lock    desktop
 ./moult.py build   desktop
 ./moult.py flatten desktop --top apps    # one base.sfs of the whole desktop</pre>
-<p>On our test machine the whole desktop builds in about eight minutes and flattens to a 730 MB <code>base.sfs</code>. It boots with moult's own initrd to the login screen in about six seconds. The login is <strong>moult</strong>, password <strong>moult</strong> — change it after the first login.</p>
+<p>Στο δοκιμαστικό μας μηχάνημα όλο το περιβάλλον χτίζεται σε περίπου οκτώ λεπτά και συμπτύσσεται σε ένα αρχείο 730 MB: <code>base.sfs</code>. Εκκινεί με το δικό του initrd του moult μέχρι την οθόνη σύνδεσης σε περίπου έξι δευτερόλεπτα. Ο χρήστης είναι <strong>moult</strong>, κωδικός <strong>moult</strong> — αλλάξτε τον μετά την πρώτη σύνδεση.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>Οποιαδήποτε διανομή, από οποιαδήποτε διανομή</h2>
@@ -143,7 +143,7 @@ packages = ["rsync", "htop", "squashfs-tools"]</pre>
 </div>
 <div class="intro-block">
 <p><code>flatten</code> συγχωνεύει μια αλυσίδα επιπέδων σε ένα αρχείο squashfs — το ίδιο είδος αρχείου με το <code>base.sfs</code> ενός συστήματος τύπου Puppy Linux ή Fatdog, ή τα squashf ενός ζωντανού CD. <code>assemble</code> συλλέγει τα αρχεία ξεχωριστών επιπέδων, αριθμημένα με σειρά εκκίνησης, που θα στοιβάζονται κατά την εκκίνηση.</p>
-<p>moult comes with the recipe for its own <strong>initrd</strong>, the small start-up system the kernel runs first. Its boot script started as the init of James Budiono's Fatdog64 initrd and was modified for moult. The build script puts it together with Debian's busybox and the disk tools your machine already has: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Τοποθετήστε τον φορτωτή εκκίνησης στον πυρήνα σας και σε αυτό το initrd και πείτε του πού βρίσκονται τα επίπεδα:</p>
+<p>Το moult έρχεται με τη συνταγή για το δικό του <strong>initrd</strong>, το μικρό σύστημα εκκίνησης που τρέχει πρώτο ο πυρήνας. Το σενάριο εκκίνησής του ξεκίνησε ως το init του initrd του Fatdog64 του James Budiono και τροποποιήθηκε για το moult. Το σενάριο κατασκευής το συνδυάζει με το busybox του Debian και τα εργαλεία δίσκου που έχει ήδη ο υπολογιστής σας: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Τοποθετήστε τον φορτωτή εκκίνησης στον πυρήνα σας και σε αυτό το initrd και πείτε του πού βρίσκονται τα επίπεδα:</p>
 <pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
 kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
 extrasfs1=device:nvme0n1p2:boot/desktop.sfs
@@ -156,7 +156,7 @@ savefile=direct:device:nvme0n1p2:save</pre>
 <table class="spec-table">
 <tr><th>Χρειάζεται</th><th>Γιατί</th></tr>
 <tr><td>Linux, x86-64, ως root</td><td>Τα επίπεδα πρέπει να διατηρούν τους σωστούς κατόχους αρχείων</td></tr>
-<tr><td>Python 3.11 ή νεότερη έκδοση</td><td>moult is one Python file using only the standard library</td></tr>
+<tr><td>Python 3.11 ή νεότερη έκδοση</td><td>Το moult είναι ένα μόνο αρχείο Python που χρησιμοποιεί μόνο την τυπική βιβλιοθήκη</td></tr>
 <tr><td>bubblewrap 0,11 ή νεότερο</td><td>Το build sandbox</td></tr>
 <tr><td>squashfs-εργαλεία, πίσσα, zstd</td><td>Συσκευασία επιπέδων και αποσυσκευασία επίσημων εικόνων διανομής</td></tr>
 <tr><td>debootstrap</td><td>Μόνο για τις εικόνες του Debian που ξεκίνησαν με το debootstrap</td></tr>
@@ -168,13 +168,13 @@ savefile=direct:device:nvme0n1p2:save</pre>
 </div>
 <div class="cards">
 <div class="card"><div class="card-icon">📘</div><h3>Εγχειρίδιο χρήστη (PDF)</h3><p>Εγκατάσταση, εγγραφή αρχείων εικόνας, seeds, κλείδωμα, μεταγλώττιση προγραμμάτων, εκκίνηση, initrd, καθαρισμός και αντιμετώπιση προβλημάτων. <a href="../moult-assets/Moult-User-Manual.pdf">Κατεβάστε το PDF</a>.</p></div>
-<div class="card"><div class="card-icon">💻</div><h3>Πηγαίος κώδικας</h3><p>moult, the example images and the initrd recipe are on GitHub under the GNU GPL version 3 or later. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
-<div class="card"><div class="card-icon">☕</div><h3>Support moult</h3><p>moult is free. If it is useful to you, you can support its development at <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
+<div class="card"><div class="card-icon">💻</div><h3>Πηγαίος κώδικας</h3><p>Το moult, οι εικόνες παραδείγματα και η συνταγή του initrd βρίσκονται στο GitHub με άδεια GNU GPL έκδοση 3 ή νεότερη. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
+<div class="card"><div class="card-icon">☕</div><h3>Υποστηρίξτε το moult</h3><p>Το moult είναι δωρεάν. Αν σας είναι χρήσιμο, μπορείτε να στηρίξετε την ανάπτυξή του στο <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
 </div>
 <div class="cta-band">
 <h3>moult</h3>
 <p>Δωρεάν λογισμικό υπό την έκδοση 3 ή μεταγενέστερη GNU GPL — κατεβάστε το, χρησιμοποιήστε το, βελτιώστε το.</p>
-<a class="btn btn-solid" href="https://github.com/cou645/moult">Get moult on GitHub</a>
+<a class="btn btn-solid" href="https://github.com/cou645/moult">Κατεβάστε το moult από το GitHub</a>
 <a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Λήψη (.tar.gz)</a>
 <a class="btn" href="../moult-assets/Moult-User-Manual.pdf">Εγχειρίδιο χρήστη (PDF)</a>
 </div>

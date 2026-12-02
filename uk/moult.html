@@ -22,7 +22,7 @@
 <body>
 <a class="skip-link" href="#main">Перейти до основного вмісту</a>
 <div class="pre-note">
-  moult is free software under the GNU GPL version 3 or later — <a href="https://github.com/cou645/moult">get it on GitHub</a>.
+  moult — вільне ПЗ за ліцензією GNU GPL версії 3 або новішої — <a href="https://github.com/cou645/moult">завантажте з GitHub</a>.
 </div>
 <nav aria-label="Основний">
 <div class="nav-inner">
@@ -48,40 +48,40 @@
 <div class="hero">
 <div class="hero-icon">🦎</div>
 <h1>moult</h1>
-<p class="sub">Build a Linux operating system as a stack of layers — from a short recipe, in a sandbox, without ever rebuilding what hasn't changed.</p>
+<p class="sub">Зберіть операційну систему Linux як стос шарів — з короткого рецепта, у пісочниці, ніколи не перебудовуючи те, що не змінилося.</p>
 <div class="hero-badges">
 <span class="badge">🧩 Debian, Ubuntu, Arch, Fedora</span>
-<span class="badge">⚡ Nothing built twice</span>
-<span class="badge">🔒 Sealed sandbox builds</span>
-<span class="badge">🐧 Boots with its own initrd</span>
-<span class="badge">🆓 Free software (GPL v3)</span>
+<span class="badge">⚡ Нічого не збирається двічі</span>
+<span class="badge">🔒 Збирання в закритій пісочниці</span>
+<span class="badge">🐧 Завантажується з власним initrd</span>
+<span class="badge">🆓 Вільне ПЗ (GPL v3)</span>
 </div>
 </div>
 <div class="page" id="main" role="main">
 <div class="intro-block">
-<h2>What moult does</h2>
-<p>moult builds the files of a Linux system from a short recipe you write. The recipe names a starting point, called the <strong>seed</strong> — мінімальний Debian, Ubuntu, Arch або Fedora — а потім список <strong>layers</strong>. Each layer adds something on top of the one below it: some packages, some files of your own, some commands to run.</p>
-<p>Each layer is built in a sealed sandbox and keeps only the files that layer changed. A finished layer is one compressed <code>.sfs</code> file. Boot the layers stacked on top of each other, or merge them into a single file.</p>
+<h2>Що робить moult</h2>
+<p>moult збирає файли Linux-системи за коротким рецептом, який ви пишете самі. Рецепт називає відправну точку — так зване <strong>насіння (seed)</strong> — мінімальний Debian, Ubuntu, Arch або Fedora — а потім список <strong>шарів</strong>. Кожен шар додає щось поверх нижнього: якісь пакети, якісь ваші файли, якісь команди для виконання.</p>
+<p>Кожен шар збирається в закритій пісочниці й зберігає лише файли, які він змінив. Готовий шар — це один стиснений <code>.sfs</code> файл. Завантажуйте шари один поверх одного або об'єднайте їх в один файл.</p>
 </div>
 <div class="section-title">
-<h2>Why it is quick and predictable</h2>
-<p>Three ideas do all the work</p>
+<h2>Чому це швидко й передбачувано</h2>
+<p>Усю роботу роблять три ідеї</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">♻️</div><h3>Nothing is built twice</h3><p>Every layer gets a fingerprint of everything that went into it. Build again with nothing changed and the layer is reused in seconds. Change one layer and only that layer and the ones above it are rebuilt.</p></div>
-<div class="card"><div class="card-icon">⚡</div><h3>Side by side</h3><p>Layers that sit on the same parent are built at the same time. A tree-shaped image — a shared core with desktop, server and developer branches — builds faster than one long line.</p></div>
-<div class="card"><div class="card-icon">🧼</div><h3>Nothing sneaks in</h3><p>Package downloads and caches are shared between builds but never stored inside a layer. The build machine's own files, host name and network settings never enter the image.</p></div>
-<div class="card"><div class="card-icon">📌</div><h3>Same result next week</h3><p>Lock an image and every package is pinned to an exact version. Building again later gives the same system, and every package downloads at once before the build starts.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>Compile your own programs</h3><p>Programs built from source are compiled in a throw-away sandbox on a build layer. Only what they install reaches the image — never the compiler, headers or source code.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>Kind to your desktop</h3><p>Builds run with low priority and a memory ceiling, and wait while the computer is busy. Your desktop stays usable while a full system image builds.</p></div>
+<div class="card"><div class="card-icon">♻️</div><h3>Нічого не збирається двічі</h3><p>Кожен шар отримує відбиток усього, що в нього ввійшло. Зберіть знову без змін — і шар буде повторно використано за секунди. Змініть один шар — і перебудуються лише він і ті, що над ним.</p></div>
+<div class="card"><div class="card-icon">⚡</div><h3>Пліч-о-пліч</h3><p>Шари з тим самим батьком збираються одночасно. Образ у формі дерева — спільне ядро з гілками для робочого столу, сервера й розробки — збирається швидше, ніж одна довга лінія.</p></div>
+<div class="card"><div class="card-icon">🧼</div><h3>Нічого зайвого не потрапляє</h3><p>Завантаження й кеші пакетів спільні для всіх збирань, але ніколи не зберігаються в шарі. Власні файли машини збирання, її ім'я та мережеві налаштування ніколи не потрапляють в образ.</p></div>
+<div class="card"><div class="card-icon">📌</div><h3>Той самий результат наступного тижня</h3><p>Заблокуйте образ — і кожен пакет буде закріплено на точній версії. Пізніше збирання дасть ту саму систему, а всі пакети завантажуються одразу до початку збирання.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>Компілюйте власні програми</h3><p>Програми з вихідного коду компілюються в одноразовій пісочниці на шарі збирання. В образ потрапляє лише те, що вони встановлюють, — ніколи не компілятор, заголовки чи вихідний код.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>Дбайливо до вашого робочого столу</h3><p>Збирання працює з низьким пріоритетом і обмеженням пам'яті та чекає, поки комп'ютер зайнятий. Ваш робочий стіл лишається придатним до роботи, поки збирається повний образ системи.</p></div>
 </div>
 <div class="intro-block" style="margin-top:3rem;">
-<h2>Why it is called moult</h2>
-<p>Puppy Linux was built with <em>woof</em>, and the puppy grew into <em>Fatdog</em>. moult is what the dog does next: dogs moult their coat, and chameleons shed their skin, a piece at a time, with the new one already there underneath. That is how moult builds a system — one layer at a time, each replaceable on its own, instead of rebuilding everything.</p>
+<h2>Чому він називається moult</h2>
+<p>Puppy Linux було зібрано за допомогою <em>woof</em>, і цуценя виросло у <em>Fatdog</em>. moult — це те, що собака робить далі: собаки линяють (англійською «moult»), а хамелеони скидають шкіру шматочок за шматочком, і нова вже під нею. Так moult і збирає систему — по одному шару, кожен можна замінити окремо, замість того щоб перебудовувати все.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Your first image</h2>
-<p>Four commands, as root</p>
+<h2>Ваш перший образ</h2>
+<p>Чотири команди, від root</p>
 </div>
 <div class="intro-block">
 <pre class="moult-code">./moult.py plan  trixie-mini     # what will be built
@@ -89,7 +89,7 @@
 ./moult.py build trixie-mini     # build the layers
 ./moult.py shell trixie-mini     # look around inside — changes vanish on exit
 ./moult.py flatten trixie-mini   # one squashfs file of the whole image</pre>
-<p>A recipe is a short TOML file. This one starts from a minimal Debian and adds two layers that build at the same time:</p>
+<p>Рецепт — це короткий файл TOML. Цей починає з мінімального Debian і додає два шари, які збираються одночасно:</p>
 <pre class="moult-code">[image]
 name = "trixie-mini"
 distro = "debian"
@@ -108,75 +108,75 @@ parent = "core"
 packages = ["rsync", "htop", "squashfs-tools"]</pre>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>A desktop, ready to build</h2>
-<p>A light Debian 13 desktop, in seven layers</p>
+<h2>Робочий стіл, готовий до збирання</h2>
+<p>Легкий робочий стіл Debian 13 із семи шарів</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Boots to a console: systemd, users, apt, shell tools, Python, git.</p></div>
-<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware for Wi-Fi, Bluetooth, graphics and sound chips, CPU microcode, video acceleration.</p></div>
-<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager with its tray icon, Wi-Fi, Bluetooth and a firewall.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>A login screen, Openbox with a panel, a terminal, file manager, text editor and on-screen keyboard.</p></div>
-<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Sound with a volume control, a video player and the common codecs.</p></div>
-<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, an archive manager, an image viewer and a calculator.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Optional: compilers and build tools, for programs you build from source.</p></div>
+<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Завантажується до консолі: systemd, користувачі, apt, інструменти оболонки, Python, git.</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Прошивки для чипів Wi-Fi, Bluetooth, графіки та звуку, мікрокод процесора, відеоприскорення.</p></div>
+<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager зі значком у треї, Wi-Fi, Bluetooth і брандмауер.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>Екран входу, Openbox із панеллю, термінал, файловий менеджер, текстовий редактор і екранна клавіатура.</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Звук із регулятором гучності, відеопрогравач і поширені кодеки.</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, менеджер архівів, переглядач зображень і калькулятор.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Необов'язково: компілятори та інструменти збирання для програм, які ви збираєте з вихідного коду.</p></div>
 </div>
 <div class="intro-block">
-<p>Each layer's packages are a plain list, one package per line, in <code>images/desktop/</code>. To make the desktop yours, edit a list and build again — only the layers whose list changed, and the ones above them, are rebuilt.</p>
+<p>Пакети кожного шару — простий список, по одному пакету в рядку, у <code>images/desktop/</code>. Щоб налаштувати робочий стіл під себе, змініть список і зберіть знову — перебудовуються лише шари зі зміненим списком і ті, що над ними.</p>
 <pre class="moult-code">nano images/desktop/apps.lst              # e.g. add libreoffice, gimp, vlc
 ./moult.py lock    desktop
 ./moult.py build   desktop
 ./moult.py flatten desktop --top apps    # one base.sfs of the whole desktop</pre>
-<p>On our test machine the whole desktop builds in about eight minutes and flattens to a 730 MB <code>base.sfs</code>. It boots with moult's own initrd to the login screen in about six seconds. The login is <strong>moult</strong>, password <strong>moult</strong> — change it after the first login.</p>
+<p>На нашій тестовій машині весь робочий стіл збирається приблизно за вісім хвилин і зводиться в один файл на 730 МБ: <code>base.sfs</code>. Він завантажується з власним initrd moult до екрана входу приблизно за шість секунд. Логін — <strong>moult</strong>, пароль <strong>moult</strong> — змініть його після першого входу.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Any distro, from any distro</h2>
-<p>Only the "install packages" step differs</p>
+<h2>Будь-який дистрибутив, з будь-якого дистрибутива</h2>
+<p>Відрізняється лише крок «встановлення пакетів»</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">🌀</div><h3>Debian and Ubuntu</h3><p>Start from debootstrap or from the official image. Full version locking and fast parallel downloads.</p></div>
-<div class="card"><div class="card-icon">🏔️</div><h3>Arch and CachyOS</h3><p>Start from the official Arch image. No pacman is needed on your own machine — an Arch image builds fine on a Debian PC.</p></div>
-<div class="card"><div class="card-icon">🎩</div><h3>Fedora</h3><p>Start from Fedora's official image, with weak dependencies left out to keep layers small.</p></div>
+<div class="card"><div class="card-icon">🌀</div><h3>Debian і Ubuntu</h3><p>Почніть з debootstrap або з офіційного образу. Повне блокування версій і швидке паралельне завантаження.</p></div>
+<div class="card"><div class="card-icon">🏔️</div><h3>Arch і CachyOS</h3><p>Почніть з офіційного образу Arch. pacman на вашій машині не потрібен — образ Arch чудово збирається на ПК з Debian.</p></div>
+<div class="card"><div class="card-icon">🎩</div><h3>Fedora</h3><p>Почніть з офіційного образу Fedora, без слабких залежностей, щоб шари були малими.</p></div>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Booting the result</h2>
-<p>A single file, or the separate layers</p>
+<h2>Завантаження результату</h2>
+<p>Один файл або окремі шари</p>
 </div>
 <div class="intro-block">
-<p><code>flatten</code> merges a chain of layers into one squashfs file — the same kind of file as the <code>base.sfs</code> of a Puppy Linux or Fatdog-style system, or the squashfs of a live CD. <code>assemble</code> collects the separate layer files, numbered in boot order, to be stacked at boot.</p>
-<p>moult comes with the recipe for its own <strong>initrd</strong>, the small start-up system the kernel runs first. Its boot script started as the init of James Budiono's Fatdog64 initrd and was modified for moult. The build script puts it together with Debian's busybox and the disk tools your machine already has: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Point your boot loader at your kernel and this initrd, and tell it where the layers are:</p>
+<p><code>flatten</code> об'єднує ланцюжок шарів в один файл squashfs — такий самий файл, як <code>base.sfs</code> системи Puppy Linux чи в стилі Fatdog, або squashfs live-CD. <code>assemble</code> збирає окремі файли шарів, пронумеровані в порядку завантаження, щоб накласти їх під час завантаження.</p>
+<p>moult постачається з рецептом власного <strong>initrd</strong> — маленької системи запуску, яку ядро виконує першою. Його завантажувальний скрипт виріс з init в initrd Fatdog64 Джеймса Будіоно (James Budiono) і був змінений для moult. Скрипт збирання поєднує його з busybox із Debian і дисковими утилітами, які вже є на вашій машині: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Вкажіть завантажувачу ваше ядро й цей initrd і скажіть, де лежать шари:</p>
 <pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
 kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
 extrasfs1=device:nvme0n1p2:boot/desktop.sfs
 savefile=direct:device:nvme0n1p2:save</pre>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>What you need</h2>
-<p>A Linux PC and a few standard tools</p>
+<h2>Що вам потрібно</h2>
+<p>ПК з Linux і кілька стандартних інструментів</p>
 </div>
 <table class="spec-table">
-<tr><th>Needed</th><th>Чому</th></tr>
-<tr><td>Linux, x86-64, as root</td><td>Layers must keep the right file owners</td></tr>
-<tr><td>Python 3.11 or newer</td><td>moult is one Python file using only the standard library</td></tr>
-<tr><td>bubblewrap 0.11 or newer</td><td>The build sandbox</td></tr>
-<tr><td>squashfs-tools, tar, zstd</td><td>Packing layers and unpacking official distro images</td></tr>
-<tr><td>debootstrap</td><td>Only for Debian images started with debootstrap</td></tr>
-<tr><td>2 GB to 25 GB of disk space</td><td>A small image to a full desktop, including the download cache</td></tr>
+<tr><th>Потрібно</th><th>Чому</th></tr>
+<tr><td>Linux, x86-64, від root</td><td>Шари мають зберігати правильних власників файлів</td></tr>
+<tr><td>Python 3.11 або новіший</td><td>moult — це один файл на Python, що використовує лише стандартну бібліотеку</td></tr>
+<tr><td>bubblewrap 0.11 або новіший</td><td>Пісочниця збирання</td></tr>
+<tr><td>squashfs-tools, tar, zstd</td><td>Пакування шарів і розпакування офіційних образів дистрибутивів</td></tr>
+<tr><td>debootstrap</td><td>Лише для образів Debian, створених з debootstrap</td></tr>
+<tr><td>Від 2 ГБ до 25 ГБ дискового простору</td><td>Від малого образу до повного робочого столу, разом із кешем завантажень</td></tr>
 </table>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Read the manual</h2>
-<p>Everything above in full, step by step</p>
+<h2>Прочитайте посібник</h2>
+<p>Усе викладене вище — повністю, крок за кроком</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">📘</div><h3>User manual (PDF)</h3><p>Installing, writing image files, seeds, locking, compiling programs, booting, the initrd, cleaning up and troubleshooting. <a href="../moult-assets/Moult-User-Manual.pdf">Download the PDF</a>.</p></div>
-<div class="card"><div class="card-icon">💻</div><h3>Source code</h3><p>moult, the example images and the initrd recipe are on GitHub under the GNU GPL version 3 or later. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
-<div class="card"><div class="card-icon">☕</div><h3>Support moult</h3><p>moult is free. If it is useful to you, you can support its development at <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
+<div class="card"><div class="card-icon">📘</div><h3>Посібник користувача (PDF)</h3><p>Встановлення, написання файлів образів, seed, блокування, компіляція програм, завантаження, initrd, прибирання й усунення несправностей. <a href="../moult-assets/Moult-User-Manual.pdf">Завантажити PDF</a>.</p></div>
+<div class="card"><div class="card-icon">💻</div><h3>Вихідний код</h3><p>moult, приклади образів і рецепт initrd є на GitHub за ліцензією GNU GPL версії 3 або новішої. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
+<div class="card"><div class="card-icon">☕</div><h3>Підтримати moult</h3><p>moult безкоштовний. Якщо він вам корисний, ви можете підтримати його розробку на <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
 </div>
 <div class="cta-band">
 <h3>moult</h3>
-<p>Free software under the GNU GPL version 3 or later — download it, use it, improve it.</p>
-<a class="btn btn-solid" href="https://github.com/cou645/moult">Get moult on GitHub</a>
-<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Download (.tar.gz)</a>
-<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">User manual (PDF)</a>
+<p>Вільне ПЗ за GNU GPL версії 3 або новішої — завантажуйте, користуйтеся, покращуйте.</p>
+<a class="btn btn-solid" href="https://github.com/cou645/moult">Завантажити moult з GitHub</a>
+<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Завантажити (.tar.gz)</a>
+<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">Посібник користувача (PDF)</a>
 </div>
 </div>
 <footer>

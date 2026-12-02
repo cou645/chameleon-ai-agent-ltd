@@ -22,7 +22,7 @@
 <body>
 <a class="skip-link" href="#main">Ir para o conteúdo principal</a>
 <div class="pre-note">
-  moult is free software under the GNU GPL version 3 or later — <a href="https://github.com/cou645/moult">obtenha-o no GitHub</a>.
+  moult é software livre sob a GNU GPL versão 3 ou posterior — <a href="https://github.com/cou645/moult">obtenha-o no GitHub</a>.
 </div>
 <nav aria-label="Primário">
 <div class="nav-inner">
@@ -59,8 +59,8 @@
 </div>
 <div class="page" id="main" role="main">
 <div class="intro-block">
-<h2>What moult does</h2>
-<p>moult builds the files of a Linux system from a short recipe you write. The recipe names a starting point, called the <strong>semente</strong> — um mínimo de Debian, Ubuntu, Arch ou Fedora — e então uma lista de <strong>camadas</strong>. Cada camada adiciona algo em cima da camada abaixo dela: alguns pacotes, alguns arquivos de sua preferência, alguns comandos para executar.</p>
+<h2>O que o moult faz</h2>
+<p>O moult constrói os ficheiros de um sistema Linux a partir de uma receita curta que você escreve. A receita indica um ponto de partida, chamado <strong>semente</strong> — um mínimo de Debian, Ubuntu, Arch ou Fedora — e então uma lista de <strong>camadas</strong>. Cada camada adiciona algo em cima da camada abaixo dela: alguns pacotes, alguns arquivos de sua preferência, alguns comandos para executar.</p>
 <p>Cada camada é construída em uma sandbox selada e mantém apenas os arquivos dessa camada alterada. Uma camada finalizada é aquela compactada <code>.sfs</code> arquivo. Inicialize as camadas empilhadas umas sobre as outras ou mescle-as em um único arquivo.</p>
 </div>
 <div class="section-title">
@@ -76,8 +76,8 @@
 <div class="card"><div class="card-icon">🖥️</div><h3>Gentil com sua área de trabalho</h3><p>As compilações são executadas com baixa prioridade e limite de memória, e aguardam enquanto o computador está ocupado. Sua área de trabalho permanece utilizável enquanto uma imagem completa do sistema é criada.</p></div>
 </div>
 <div class="intro-block" style="margin-top:3rem;">
-<h2>Why it is called moult</h2>
-<p>Puppy Linux foi construído com <em>uau</em>, e o cachorrinho cresceu <em>Cachorro Gordo</em>. moult is what the dog does next: dogs moult their coat, and chameleons shed their skin, a piece at a time, with the new one already there underneath. That is how moult builds a system — one layer at a time, each replaceable on its own, instead of rebuilding everything.</p>
+<h2>Porque se chama moult</h2>
+<p>Puppy Linux foi construído com <em>uau</em>, e o cachorrinho cresceu <em>Cachorro Gordo</em>. moult é o que o cão faz a seguir: os cães mudam o pelo («moult» em inglês) e os camaleões mudam de pele, um pedaço de cada vez, com a nova já por baixo. É assim que o moult constrói um sistema — uma camada de cada vez, cada uma substituível por si, em vez de reconstruir tudo.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>Sua primeira imagem</h2>
@@ -108,25 +108,25 @@ parent = "core"
 packages = ["rsync", "htop", "squashfs-tools"]</pre>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>A desktop, ready to build</h2>
-<p>A light Debian 13 desktop, in seven layers</p>
+<h2>Um ambiente de trabalho pronto a construir</h2>
+<p>Um ambiente de trabalho Debian 13 leve, em sete camadas</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Boots to a console: systemd, users, apt, shell tools, Python, git.</p></div>
-<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware for Wi-Fi, Bluetooth, graphics and sound chips, CPU microcode, video acceleration.</p></div>
-<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager with its tray icon, Wi-Fi, Bluetooth and a firewall.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>A login screen, Openbox with a panel, a terminal, file manager, text editor and on-screen keyboard.</p></div>
-<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Sound with a volume control, a video player and the common codecs.</p></div>
-<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, an archive manager, an image viewer and a calculator.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Optional: compilers and build tools, for programs you build from source.</p></div>
+<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Arranca até à consola: systemd, utilizadores, apt, ferramentas de shell, Python, git.</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware para chips de Wi-Fi, Bluetooth, gráficos e som, microcódigo da CPU, aceleração de vídeo.</p></div>
+<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager com o seu ícone na bandeja, Wi-Fi, Bluetooth e uma firewall.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>Um ecrã de início de sessão, Openbox com um painel, um terminal, gestor de ficheiros, editor de texto e teclado no ecrã.</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Som com controlo de volume, um leitor de vídeo e os codecs comuns.</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, um gestor de arquivos, um visualizador de imagens e uma calculadora.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Opcional: compiladores e ferramentas de compilação, para programas compilados a partir do código-fonte.</p></div>
 </div>
 <div class="intro-block">
-<p>Each layer's packages are a plain list, one package per line, in <code>images/desktop/</code>. To make the desktop yours, edit a list and build again — only the layers whose list changed, and the ones above them, are rebuilt.</p>
+<p>Os pacotes de cada camada são uma lista simples, um pacote por linha, em <code>images/desktop/</code>. Para personalizar o ambiente de trabalho, edite uma lista e construa de novo — só as camadas cuja lista mudou, e as que estão acima, são reconstruídas.</p>
 <pre class="moult-code">nano images/desktop/apps.lst              # e.g. add libreoffice, gimp, vlc
 ./moult.py lock    desktop
 ./moult.py build   desktop
 ./moult.py flatten desktop --top apps    # one base.sfs of the whole desktop</pre>
-<p>On our test machine the whole desktop builds in about eight minutes and flattens to a 730 MB <code>base.sfs</code>. It boots with moult's own initrd to the login screen in about six seconds. The login is <strong>moult</strong>, password <strong>moult</strong> — change it after the first login.</p>
+<p>Na nossa máquina de teste, o ambiente completo constrói-se em cerca de oito minutos e é achatado num ficheiro de 730 MB: <code>base.sfs</code>. Arranca com o initrd próprio do moult até ao ecrã de início de sessão em cerca de seis segundos. O utilizador é <strong>moult</strong>, palavra-passe <strong>moult</strong> — altere-a após o primeiro início de sessão.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>Qualquer distro, de qualquer distro</h2>
@@ -143,7 +143,7 @@ packages = ["rsync", "htop", "squashfs-tools"]</pre>
 </div>
 <div class="intro-block">
 <p><code>flatten</code> mescla uma cadeia de camadas em um arquivo squashfs - o mesmo tipo de arquivo que o <code>base.sfs</code> de um sistema estilo Puppy Linux ou Fatdog, ou os squashfs de um live CD. <code>assemble</code> coleta os arquivos de camadas separados, numerados na ordem de inicialização, para serem empilhados na inicialização.</p>
-<p>moult comes with the recipe for its own <strong>initrd</strong>, the small start-up system the kernel runs first. Its boot script started as the init of James Budiono's Fatdog64 initrd and was modified for moult. The build script puts it together with Debian's busybox and the disk tools your machine already has: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Aponte seu carregador de boot para seu kernel e este initrd, e diga onde estão as camadas:</p>
+<p>O moult inclui a receita do seu próprio <strong>initrd</strong>, o pequeno sistema de arranque que o kernel executa primeiro. O seu script de arranque nasceu do init do initrd do Fatdog64 de James Budiono e foi modificado para o moult. O script de construção junta-o com o busybox do Debian e as ferramentas de disco que a sua máquina já tem: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Aponte seu carregador de boot para seu kernel e este initrd, e diga onde estão as camadas:</p>
 <pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
 kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
 extrasfs1=device:nvme0n1p2:boot/desktop.sfs
@@ -156,7 +156,7 @@ savefile=direct:device:nvme0n1p2:save</pre>
 <table class="spec-table">
 <tr><th>Necessário</th><th>Por quê</th></tr>
 <tr><td>Linux, x86-64, como root</td><td>As camadas devem manter os proprietários de arquivos corretos</td></tr>
-<tr><td>Python 3.11 ou mais recente</td><td>moult is one Python file using only the standard library</td></tr>
+<tr><td>Python 3.11 ou mais recente</td><td>O moult é um único ficheiro Python que usa apenas a biblioteca padrão</td></tr>
 <tr><td>bubblewrap 0.11 ou mais recente</td><td>A caixa de areia de construção</td></tr>
 <tr><td>ferramentas squashfs, tar, zstd</td><td>Empacotando camadas e descompactando imagens oficiais da distribuição</td></tr>
 <tr><td>debootstrap</td><td>Apenas para imagens Debian iniciadas com debootstrap</td></tr>
@@ -168,13 +168,13 @@ savefile=direct:device:nvme0n1p2:save</pre>
 </div>
 <div class="cards">
 <div class="card"><div class="card-icon">📘</div><h3>Manual do usuário (PDF)</h3><p>Instalação, gravação de arquivos de imagem, sementes, bloqueio, compilação de programas, inicialização, initrd, limpeza e solução de problemas. <a href="../moult-assets/Moult-User-Manual.pdf">Baixe o PDF</a>.</p></div>
-<div class="card"><div class="card-icon">💻</div><h3>Código fonte</h3><p>moult, the example images and the initrd recipe are on GitHub under the GNU GPL version 3 or later. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
-<div class="card"><div class="card-icon">☕</div><h3>Support moult</h3><p>moult is free. If it is useful to you, you can support its development at <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
+<div class="card"><div class="card-icon">💻</div><h3>Código fonte</h3><p>O moult, as imagens de exemplo e a receita do initrd estão no GitHub sob a GNU GPL versão 3 ou posterior. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
+<div class="card"><div class="card-icon">☕</div><h3>Apoiar o moult</h3><p>O moult é gratuito. Se lhe for útil, pode apoiar o seu desenvolvimento em <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
 </div>
 <div class="cta-band">
 <h3>moult</h3>
 <p>Software gratuito sob a GNU GPL versão 3 ou posterior – baixe, use, melhore.</p>
-<a class="btn btn-solid" href="https://github.com/cou645/moult">Get moult on GitHub</a>
+<a class="btn btn-solid" href="https://github.com/cou645/moult">Obter o moult no GitHub</a>
 <a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Baixar (.tar.gz)</a>
 <a class="btn" href="../moult-assets/Moult-User-Manual.pdf">Manual do usuário (PDF)</a>
 </div>

@@ -22,7 +22,7 @@
 <body>
 <a class="skip-link" href="#main">Salt la conținutul principal</a>
 <div class="pre-note">
-  moult is free software under the GNU GPL version 3 or later — <a href="https://github.com/cou645/moult">get it on GitHub</a>.
+  moult este software liber sub licența GNU GPL versiunea 3 sau mai nouă — <a href="https://github.com/cou645/moult">obțineți-l de pe GitHub</a>.
 </div>
 <nav aria-label="Principal">
 <div class="nav-inner">
@@ -48,40 +48,40 @@
 <div class="hero">
 <div class="hero-icon">🦎</div>
 <h1>moult</h1>
-<p class="sub">Build a Linux operating system as a stack of layers — from a short recipe, in a sandbox, without ever rebuilding what hasn't changed.</p>
+<p class="sub">Construiți un sistem de operare Linux ca o stivă de straturi — dintr-o rețetă scurtă, într-un sandbox, fără să reconstruiți vreodată ce nu s-a schimbat.</p>
 <div class="hero-badges">
 <span class="badge">🧩 Debian, Ubuntu, Arch, Fedora</span>
-<span class="badge">⚡ Nothing built twice</span>
-<span class="badge">🔒 Sealed sandbox builds</span>
-<span class="badge">🐧 Boots with its own initrd</span>
-<span class="badge">🆓 Free software (GPL v3)</span>
+<span class="badge">⚡ Nimic construit de două ori</span>
+<span class="badge">🔒 Construcții în sandbox sigilat</span>
+<span class="badge">🐧 Pornește cu propriul initrd</span>
+<span class="badge">🆓 Software liber (GPL v3)</span>
 </div>
 </div>
 <div class="page" id="main" role="main">
 <div class="intro-block">
-<h2>What moult does</h2>
-<p>moult builds the files of a Linux system from a short recipe you write. The recipe names a starting point, called the <strong>seed</strong> — a minimal Debian, Ubuntu, Arch or Fedora — and then a list of <strong>layers</strong>. Each layer adds something on top of the one below it: some packages, some files of your own, some commands to run.</p>
-<p>Each layer is built in a sealed sandbox and keeps only the files that layer changed. A finished layer is one compressed <code>.sfs</code> file. Boot the layers stacked on top of each other, or merge them into a single file.</p>
+<h2>Ce face moult</h2>
+<p>moult construiește fișierele unui sistem Linux dintr-o rețetă scurtă pe care o scrieți. Rețeta numește un punct de plecare, numit <strong>seed (sămânță)</strong> — un Debian, Ubuntu, Arch sau Fedora minimal — și apoi o listă de <strong>straturi</strong>. Fiecare strat adaugă ceva peste cel de dedesubt: niște pachete, niște fișiere proprii, niște comenzi de rulat.</p>
+<p>Fiecare strat este construit într-un sandbox sigilat și păstrează doar fișierele pe care le-a schimbat. Un strat terminat este un singur fișier comprimat <code>.sfs</code> . Porniți straturile suprapuse unul peste altul sau uniți-le într-un singur fișier.</p>
 </div>
 <div class="section-title">
-<h2>Why it is quick and predictable</h2>
-<p>Three ideas do all the work</p>
+<h2>De ce este rapid și previzibil</h2>
+<p>Trei idei fac toată treaba</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">♻️</div><h3>Nothing is built twice</h3><p>Every layer gets a fingerprint of everything that went into it. Build again with nothing changed and the layer is reused in seconds. Change one layer and only that layer and the ones above it are rebuilt.</p></div>
-<div class="card"><div class="card-icon">⚡</div><h3>Side by side</h3><p>Layers that sit on the same parent are built at the same time. A tree-shaped image — a shared core with desktop, server and developer branches — builds faster than one long line.</p></div>
-<div class="card"><div class="card-icon">🧼</div><h3>Nothing sneaks in</h3><p>Package downloads and caches are shared between builds but never stored inside a layer. The build machine's own files, host name and network settings never enter the image.</p></div>
-<div class="card"><div class="card-icon">📌</div><h3>Same result next week</h3><p>Lock an image and every package is pinned to an exact version. Building again later gives the same system, and every package downloads at once before the build starts.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>Compile your own programs</h3><p>Programs built from source are compiled in a throw-away sandbox on a build layer. Only what they install reaches the image — never the compiler, headers or source code.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>Kind to your desktop</h3><p>Builds run with low priority and a memory ceiling, and wait while the computer is busy. Your desktop stays usable while a full system image builds.</p></div>
+<div class="card"><div class="card-icon">♻️</div><h3>Nimic nu e construit de două ori</h3><p>Fiecare strat primește o amprentă a tot ce a intrat în el. Construiți din nou fără schimbări și stratul e refolosit în câteva secunde. Schimbați un strat și se reconstruiesc doar acel strat și cele de deasupra.</p></div>
+<div class="card"><div class="card-icon">⚡</div><h3>Unul lângă altul</h3><p>Straturile cu același părinte se construiesc în același timp. O imagine în formă de arbore — un nucleu comun cu ramuri pentru desktop, server și dezvoltare — se construiește mai repede decât o linie lungă.</p></div>
+<div class="card"><div class="card-icon">🧼</div><h3>Nimic nu se strecoară</h3><p>Descărcările și cache-urile de pachete sunt partajate între construcții, dar nu sunt stocate niciodată într-un strat. Fișierele, numele și setările de rețea ale mașinii de construire nu intră niciodată în imagine.</p></div>
+<div class="card"><div class="card-icon">📌</div><h3>Același rezultat săptămâna viitoare</h3><p>Blocați o imagine și fiecare pachet e fixat la o versiune exactă. O construcție ulterioară dă același sistem, iar toate pachetele se descarcă deodată înainte de începerea construcției.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>Compilați-vă propriile programe</h3><p>Programele construite din surse sunt compilate într-un sandbox de unică folosință pe un strat de construire. Doar ce instalează ele ajunge în imagine — niciodată compilatorul, antetele sau codul sursă.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>Blând cu desktopul vostru</h3><p>Construcțiile rulează cu prioritate scăzută și o limită de memorie și așteaptă cât timp calculatorul e ocupat. Desktopul rămâne utilizabil cât se construiește o imagine de sistem completă.</p></div>
 </div>
 <div class="intro-block" style="margin-top:3rem;">
-<h2>Why it is called moult</h2>
-<p>Puppy Linux was built with <em>woof</em>, and the puppy grew into <em>Fatdog</em>. moult is what the dog does next: dogs moult their coat, and chameleons shed their skin, a piece at a time, with the new one already there underneath. That is how moult builds a system — one layer at a time, each replaceable on its own, instead of rebuilding everything.</p>
+<h2>De ce se numește moult</h2>
+<p>Puppy Linux a fost construit cu <em>woof</em>, iar cățelul a crescut și a devenit <em>Fatdog</em>. moult este ce face câinele mai departe: câinii năpârlesc (în engleză „moult”), iar cameleonii își schimbă pielea, bucată cu bucată, cu cea nouă deja dedesubt. Așa construiește moult un sistem — câte un strat, fiecare înlocuibil separat, în loc să reconstruiască totul.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Your first image</h2>
-<p>Four commands, as root</p>
+<h2>Prima voastră imagine</h2>
+<p>Patru comenzi, ca root</p>
 </div>
 <div class="intro-block">
 <pre class="moult-code">./moult.py plan  trixie-mini     # what will be built
@@ -89,7 +89,7 @@
 ./moult.py build trixie-mini     # build the layers
 ./moult.py shell trixie-mini     # look around inside — changes vanish on exit
 ./moult.py flatten trixie-mini   # one squashfs file of the whole image</pre>
-<p>A recipe is a short TOML file. This one starts from a minimal Debian and adds two layers that build at the same time:</p>
+<p>O rețetă este un fișier TOML scurt. Aceasta pornește de la un Debian minimal și adaugă două straturi care se construiesc în același timp:</p>
 <pre class="moult-code">[image]
 name = "trixie-mini"
 distro = "debian"
@@ -108,75 +108,75 @@ parent = "core"
 packages = ["rsync", "htop", "squashfs-tools"]</pre>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>A desktop, ready to build</h2>
-<p>A light Debian 13 desktop, in seven layers</p>
+<h2>Un desktop gata de construit</h2>
+<p>Un desktop Debian 13 ușor, în șapte straturi</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Boots to a console: systemd, users, apt, shell tools, Python, git.</p></div>
-<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware for Wi-Fi, Bluetooth, graphics and sound chips, CPU microcode, video acceleration.</p></div>
-<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager with its tray icon, Wi-Fi, Bluetooth and a firewall.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>A login screen, Openbox with a panel, a terminal, file manager, text editor and on-screen keyboard.</p></div>
-<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Sound with a volume control, a video player and the common codecs.</p></div>
-<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, an archive manager, an image viewer and a calculator.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Optional: compilers and build tools, for programs you build from source.</p></div>
+<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Pornește până la consolă: systemd, utilizatori, apt, unelte de shell, Python, git.</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware pentru cipuri Wi-Fi, Bluetooth, grafice și de sunet, microcod CPU, accelerare video.</p></div>
+<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager cu pictograma sa în tavă, Wi-Fi, Bluetooth și un firewall.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>Un ecran de autentificare, Openbox cu un panou, un terminal, manager de fișiere, editor de text și tastatură pe ecran.</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Sunet cu control al volumului, un player video și codecurile obișnuite.</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, un manager de arhive, un vizualizator de imagini și un calculator.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Opțional: compilatoare și unelte de construire, pentru programe construite din surse.</p></div>
 </div>
 <div class="intro-block">
-<p>Each layer's packages are a plain list, one package per line, in <code>images/desktop/</code>. To make the desktop yours, edit a list and build again — only the layers whose list changed, and the ones above them, are rebuilt.</p>
+<p>Pachetele fiecărui strat sunt o listă simplă, un pachet pe linie, în <code>images/desktop/</code>. Ca să faceți desktopul al vostru, editați o listă și construiți din nou — se reconstruiesc doar straturile a căror listă s-a schimbat și cele de deasupra lor.</p>
 <pre class="moult-code">nano images/desktop/apps.lst              # e.g. add libreoffice, gimp, vlc
 ./moult.py lock    desktop
 ./moult.py build   desktop
 ./moult.py flatten desktop --top apps    # one base.sfs of the whole desktop</pre>
-<p>On our test machine the whole desktop builds in about eight minutes and flattens to a 730 MB <code>base.sfs</code>. It boots with moult's own initrd to the login screen in about six seconds. The login is <strong>moult</strong>, password <strong>moult</strong> — change it after the first login.</p>
+<p>Pe mașina noastră de test întregul desktop se construiește în circa opt minute și se comprimă într-un fișier de 730 MB: <code>base.sfs</code>. Pornește cu initrd-ul propriu al moult până la ecranul de autentificare în circa șase secunde. Utilizatorul este <strong>moult</strong>, parola <strong>moult</strong> — schimbați-o după prima autentificare.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Any distro, from any distro</h2>
-<p>Only the "install packages" step differs</p>
+<h2>Orice distribuție, din orice distribuție</h2>
+<p>Doar pasul „instalare pachete” diferă</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">🌀</div><h3>Debian and Ubuntu</h3><p>Start from debootstrap or from the official image. Full version locking and fast parallel downloads.</p></div>
-<div class="card"><div class="card-icon">🏔️</div><h3>Arch and CachyOS</h3><p>Start from the official Arch image. No pacman is needed on your own machine — an Arch image builds fine on a Debian PC.</p></div>
-<div class="card"><div class="card-icon">🎩</div><h3>Fedora</h3><p>Start from Fedora's official image, with weak dependencies left out to keep layers small.</p></div>
+<div class="card"><div class="card-icon">🌀</div><h3>Debian și Ubuntu</h3><p>Porniți de la debootstrap sau de la imaginea oficială. Blocare completă a versiunilor și descărcări paralele rapide.</p></div>
+<div class="card"><div class="card-icon">🏔️</div><h3>Arch și CachyOS</h3><p>Porniți de la imaginea oficială Arch. Nu aveți nevoie de pacman pe mașina voastră — o imagine Arch se construiește fără probleme pe un PC cu Debian.</p></div>
+<div class="card"><div class="card-icon">🎩</div><h3>Fedora</h3><p>Porniți de la imaginea oficială Fedora, fără dependențele slabe, ca straturile să rămână mici.</p></div>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Booting the result</h2>
-<p>A single file, or the separate layers</p>
+<h2>Pornirea rezultatului</h2>
+<p>Un singur fișier sau straturile separate</p>
 </div>
 <div class="intro-block">
-<p><code>flatten</code> merges a chain of layers into one squashfs file — the same kind of file as the <code>base.sfs</code> of a Puppy Linux or Fatdog-style system, or the squashfs of a live CD. <code>assemble</code> collects the separate layer files, numbered in boot order, to be stacked at boot.</p>
-<p>moult comes with the recipe for its own <strong>initrd</strong>, the small start-up system the kernel runs first. Its boot script started as the init of James Budiono's Fatdog64 initrd and was modified for moult. The build script puts it together with Debian's busybox and the disk tools your machine already has: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Point your boot loader at your kernel and this initrd, and tell it where the layers are:</p>
+<p><code>flatten</code> unește un lanț de straturi într-un singur fișier squashfs — același tip de fișier ca <code>base.sfs</code> unui sistem Puppy Linux sau de tip Fatdog, ori squashfs-ul unui CD live. <code>assemble</code> adună fișierele de strat separate, numerotate în ordinea pornirii, pentru a fi suprapuse la pornire.</p>
+<p>moult vine cu rețeta pentru propriul <strong>initrd</strong>, micul sistem de pornire pe care nucleul îl rulează primul. Scriptul său de pornire a pornit de la init-ul din initrd-ul Fatdog64 al lui James Budiono și a fost modificat pentru moult. Scriptul de construire îl îmbină cu busybox din Debian și cu uneltele de disc pe care mașina dvs. le are deja: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Îndreptați încărcătorul de pornire spre nucleul vostru și acest initrd și spuneți-i unde sunt straturile:</p>
 <pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
 kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
 extrasfs1=device:nvme0n1p2:boot/desktop.sfs
 savefile=direct:device:nvme0n1p2:save</pre>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>What you need</h2>
-<p>A Linux PC and a few standard tools</p>
+<h2>De ce aveți nevoie</h2>
+<p>Un PC cu Linux și câteva unelte standard</p>
 </div>
 <table class="spec-table">
-<tr><th>Needed</th><th>De ce</th></tr>
-<tr><td>Linux, x86-64, as root</td><td>Layers must keep the right file owners</td></tr>
-<tr><td>Python 3.11 or newer</td><td>moult is one Python file using only the standard library</td></tr>
-<tr><td>bubblewrap 0.11 or newer</td><td>The build sandbox</td></tr>
-<tr><td>squashfs-tools, tar, zstd</td><td>Packing layers and unpacking official distro images</td></tr>
-<tr><td>debootstrap</td><td>Only for Debian images started with debootstrap</td></tr>
-<tr><td>2 GB to 25 GB of disk space</td><td>A small image to a full desktop, including the download cache</td></tr>
+<tr><th>Necesar</th><th>De ce</th></tr>
+<tr><td>Linux, x86-64, ca root</td><td>Straturile trebuie să păstreze proprietarii corecți ai fișierelor</td></tr>
+<tr><td>Python 3.11 sau mai nou</td><td>moult este un singur fișier Python care folosește doar biblioteca standard</td></tr>
+<tr><td>bubblewrap 0.11 sau mai nou</td><td>Sandboxul de construire</td></tr>
+<tr><td>squashfs-tools, tar, zstd</td><td>Împachetarea straturilor și despachetarea imaginilor oficiale ale distribuțiilor</td></tr>
+<tr><td>debootstrap</td><td>Doar pentru imagini Debian pornite cu debootstrap</td></tr>
+<tr><td>Între 2 GB și 25 GB de spațiu pe disc</td><td>De la o imagine mică la un desktop complet, inclusiv cache-ul de descărcări</td></tr>
 </table>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Read the manual</h2>
-<p>Everything above in full, step by step</p>
+<h2>Citiți manualul</h2>
+<p>Tot ce e mai sus, pe larg, pas cu pas</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">📘</div><h3>User manual (PDF)</h3><p>Installing, writing image files, seeds, locking, compiling programs, booting, the initrd, cleaning up and troubleshooting. <a href="../moult-assets/Moult-User-Manual.pdf">Download the PDF</a>.</p></div>
-<div class="card"><div class="card-icon">💻</div><h3>Source code</h3><p>moult, the example images and the initrd recipe are on GitHub under the GNU GPL version 3 or later. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
-<div class="card"><div class="card-icon">☕</div><h3>Support moult</h3><p>moult is free. If it is useful to you, you can support its development at <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
+<div class="card"><div class="card-icon">📘</div><h3>Manual de utilizare (PDF)</h3><p>Instalare, scrierea fișierelor de imagine, seed-uri, blocare, compilarea programelor, pornire, initrd-ul, curățenie și depanare. <a href="../moult-assets/Moult-User-Manual.pdf">Descărcați PDF-ul</a>.</p></div>
+<div class="card"><div class="card-icon">💻</div><h3>Cod sursă</h3><p>moult, imaginile de exemplu și rețeta initrd sunt pe GitHub sub licența GNU GPL versiunea 3 sau mai nouă. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
+<div class="card"><div class="card-icon">☕</div><h3>Susțineți moult</h3><p>moult este gratuit. Dacă vă este util, îi puteți susține dezvoltarea la <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
 </div>
 <div class="cta-band">
 <h3>moult</h3>
-<p>Free software under the GNU GPL version 3 or later — download it, use it, improve it.</p>
-<a class="btn btn-solid" href="https://github.com/cou645/moult">Get moult on GitHub</a>
-<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Download (.tar.gz)</a>
-<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">User manual (PDF)</a>
+<p>Software liber sub GNU GPL versiunea 3 sau mai nouă — descărcați-l, folosiți-l, îmbunătățiți-l.</p>
+<a class="btn btn-solid" href="https://github.com/cou645/moult">Obțineți moult de pe GitHub</a>
+<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Descărcare (.tar.gz)</a>
+<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">Manual de utilizare (PDF)</a>
 </div>
 </div>
 <footer>

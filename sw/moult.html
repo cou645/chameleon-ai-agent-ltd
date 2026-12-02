@@ -22,7 +22,7 @@
 <body>
 <a class="skip-link" href="#main">Ruka hadi maudhui makuu</a>
 <div class="pre-note">
-  moult is free software under the GNU GPL version 3 or later — <a href="https://github.com/cou645/moult">get it on GitHub</a>.
+  moult ni programu huria chini ya GNU GPL toleo la 3 au jipya zaidi — <a href="https://github.com/cou645/moult">ipate kwenye GitHub</a>.
 </div>
 <nav aria-label="Msingi">
 <div class="nav-inner">
@@ -48,40 +48,40 @@
 <div class="hero">
 <div class="hero-icon">🦎</div>
 <h1>moult</h1>
-<p class="sub">Build a Linux operating system as a stack of layers — from a short recipe, in a sandbox, without ever rebuilding what hasn't changed.</p>
+<p class="sub">Jenga mfumo wa uendeshaji wa Linux kama mrundikano wa tabaka — kutoka kwa mapishi mafupi, ndani ya sandbox, bila kamwe kujenga upya kisichobadilika.</p>
 <div class="hero-badges">
 <span class="badge">🧩 Debian, Ubuntu, Arch, Fedora</span>
-<span class="badge">⚡ Nothing built twice</span>
-<span class="badge">🔒 Sealed sandbox builds</span>
-<span class="badge">🐧 Boots with its own initrd</span>
-<span class="badge">🆓 Free software (GPL v3)</span>
+<span class="badge">⚡ Hakuna kinachojengwa mara mbili</span>
+<span class="badge">🔒 Ujenzi ndani ya sandbox iliyofungwa</span>
+<span class="badge">🐧 Huwasha kwa initrd yake yenyewe</span>
+<span class="badge">🆓 Programu huria (GPL v3)</span>
 </div>
 </div>
 <div class="page" id="main" role="main">
 <div class="intro-block">
-<h2>What moult does</h2>
-<p>moult builds the files of a Linux system from a short recipe you write. The recipe names a starting point, called the <strong>seed</strong> — a minimal Debian, Ubuntu, Arch or Fedora — and then a list of <strong>layers</strong>. Each layer adds something on top of the one below it: some packages, some files of your own, some commands to run.</p>
-<p>Each layer is built in a sealed sandbox and keeps only the files that layer changed. A finished layer is one compressed <code>.sfs</code> file. Boot the layers stacked on top of each other, or merge them into a single file.</p>
+<h2>moult hufanya nini</h2>
+<p>moult hujenga faili za mfumo wa Linux kutoka kwa mapishi mafupi unayoandika. Mapishi hutaja mahali pa kuanzia, panaitwa <strong>mbegu (seed)</strong> — Debian, Ubuntu, Arch au Fedora ndogo — kisha orodha ya <strong>tabaka</strong>. Kila tabaka huongeza kitu juu ya lile lililo chini yake: vifurushi kadhaa, faili zako kadhaa, amri kadhaa za kuendesha.</p>
+<p>Kila tabaka hujengwa ndani ya sandbox iliyofungwa na huhifadhi faili ambazo tabaka hilo lilibadilisha pekee. Tabaka lililokamilika ni faili moja iliyobanwa ya <code>.sfs</code> . Washa tabaka zikiwa zimerundikwa juu ya nyingine, au ziunganishe kuwa faili moja.</p>
 </div>
 <div class="section-title">
-<h2>Why it is quick and predictable</h2>
-<p>Three ideas do all the work</p>
+<h2>Kwa nini ni haraka na ya kutabirika</h2>
+<p>Mawazo matatu hufanya kazi yote</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">♻️</div><h3>Nothing is built twice</h3><p>Every layer gets a fingerprint of everything that went into it. Build again with nothing changed and the layer is reused in seconds. Change one layer and only that layer and the ones above it are rebuilt.</p></div>
-<div class="card"><div class="card-icon">⚡</div><h3>Side by side</h3><p>Layers that sit on the same parent are built at the same time. A tree-shaped image — a shared core with desktop, server and developer branches — builds faster than one long line.</p></div>
-<div class="card"><div class="card-icon">🧼</div><h3>Nothing sneaks in</h3><p>Package downloads and caches are shared between builds but never stored inside a layer. The build machine's own files, host name and network settings never enter the image.</p></div>
-<div class="card"><div class="card-icon">📌</div><h3>Same result next week</h3><p>Lock an image and every package is pinned to an exact version. Building again later gives the same system, and every package downloads at once before the build starts.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>Compile your own programs</h3><p>Programs built from source are compiled in a throw-away sandbox on a build layer. Only what they install reaches the image — never the compiler, headers or source code.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>Kind to your desktop</h3><p>Builds run with low priority and a memory ceiling, and wait while the computer is busy. Your desktop stays usable while a full system image builds.</p></div>
+<div class="card"><div class="card-icon">♻️</div><h3>Hakuna kinachojengwa mara mbili</h3><p>Kila tabaka hupata alama ya kila kitu kilichoingia ndani yake. Jenga tena bila mabadiliko na tabaka hutumika tena kwa sekunde chache. Badilisha tabaka moja na ni tabaka hilo tu na zilizo juu yake zinazojengwa upya.</p></div>
+<div class="card"><div class="card-icon">⚡</div><h3>Sambamba</h3><p>Tabaka zenye mzazi mmoja hujengwa kwa wakati mmoja. Picha yenye umbo la mti — kiini kimoja chenye matawi ya eneo-kazi, seva na wasanidi — hujengwa haraka kuliko mstari mmoja mrefu.</p></div>
+<div class="card"><div class="card-icon">🧼</div><h3>Hakuna kinachoingia kwa siri</h3><p>Vipakuliwa na akiba za vifurushi hushirikiwa kati ya ujenzi lakini kamwe havihifadhiwi ndani ya tabaka. Faili za mashine ya kujenga, jina lake na mipangilio ya mtandao kamwe haviingii kwenye picha.</p></div>
+<div class="card"><div class="card-icon">📌</div><h3>Matokeo yale yale wiki ijayo</h3><p>Funga picha na kila kifurushi kinabanwa kwenye toleo kamili. Kujenga tena baadaye hutoa mfumo ule ule, na kila kifurushi hupakuliwa mara moja kabla ya ujenzi kuanza.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>Kusanya programu zako mwenyewe</h3><p>Programu zinazojengwa kutoka msimbo chanzo hukusanywa ndani ya sandbox ya kutupwa kwenye tabaka la ujenzi. Kile tu wanachosakinisha hufika kwenye picha — kamwe si kikusanyaji, vichwa wala msimbo chanzo.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>Mpole kwa eneo-kazi lako</h3><p>Ujenzi huendeshwa kwa kipaumbele cha chini na kikomo cha kumbukumbu, na husubiri kompyuta ikiwa na shughuli. Eneo-kazi lako hubaki likitumika wakati picha kamili ya mfumo inajengwa.</p></div>
 </div>
 <div class="intro-block" style="margin-top:3rem;">
-<h2>Why it is called moult</h2>
-<p>Puppy Linux was built with <em>woof</em>, and the puppy grew into <em>Fatdog</em>. moult is what the dog does next: dogs moult their coat, and chameleons shed their skin, a piece at a time, with the new one already there underneath. That is how moult builds a system — one layer at a time, each replaceable on its own, instead of rebuilding everything.</p>
+<h2>Kwa nini inaitwa moult</h2>
+<p>Puppy Linux ilijengwa kwa <em>woof</em>, na mtoto wa mbwa akakua kuwa <em>Fatdog</em>. moult ndicho mbwa hufanya baadaye: mbwa hupukutisha manyoya (kwa Kiingereza “moult”), na vinyonga huvua ngozi yao, kipande kwa kipande, huku mpya ikiwa tayari chini yake. Hivyo ndivyo moult hujenga mfumo — tabaka moja kwa wakati, kila moja linaweza kubadilishwa peke yake, badala ya kujenga upya kila kitu.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Your first image</h2>
-<p>Four commands, as root</p>
+<h2>Picha yako ya kwanza</h2>
+<p>Amri nne, kama root</p>
 </div>
 <div class="intro-block">
 <pre class="moult-code">./moult.py plan  trixie-mini     # what will be built
@@ -89,7 +89,7 @@
 ./moult.py build trixie-mini     # build the layers
 ./moult.py shell trixie-mini     # look around inside — changes vanish on exit
 ./moult.py flatten trixie-mini   # one squashfs file of the whole image</pre>
-<p>A recipe is a short TOML file. This one starts from a minimal Debian and adds two layers that build at the same time:</p>
+<p>Mapishi ni faili fupi la TOML. Hili linaanza kutoka Debian ndogo na kuongeza tabaka mbili zinazojengwa kwa wakati mmoja:</p>
 <pre class="moult-code">[image]
 name = "trixie-mini"
 distro = "debian"
@@ -108,75 +108,75 @@ parent = "core"
 packages = ["rsync", "htop", "squashfs-tools"]</pre>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>A desktop, ready to build</h2>
-<p>A light Debian 13 desktop, in seven layers</p>
+<h2>Eneo-kazi, tayari kujengwa</h2>
+<p>Eneo-kazi jepesi la Debian 13, katika tabaka saba</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Boots to a console: systemd, users, apt, shell tools, Python, git.</p></div>
-<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware for Wi-Fi, Bluetooth, graphics and sound chips, CPU microcode, video acceleration.</p></div>
-<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager with its tray icon, Wi-Fi, Bluetooth and a firewall.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>A login screen, Openbox with a panel, a terminal, file manager, text editor and on-screen keyboard.</p></div>
-<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Sound with a volume control, a video player and the common codecs.</p></div>
-<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, an archive manager, an image viewer and a calculator.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Optional: compilers and build tools, for programs you build from source.</p></div>
+<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Huwasha hadi kwenye konsoli: systemd, watumiaji, apt, zana za shell, Python, git.</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware ya chipu za Wi-Fi, Bluetooth, michoro na sauti, microcode ya CPU, uharakishaji wa video.</p></div>
+<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager pamoja na ikoni yake kwenye trei, Wi-Fi, Bluetooth na ngome-moto.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>Skrini ya kuingia, Openbox yenye paneli, terminal, kidhibiti faili, kihariri maandishi na kibodi ya skrini.</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Sauti pamoja na kidhibiti sauti, kicheza video na kodeki za kawaida.</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, kidhibiti kumbukumbu zilizobanwa, kitazamaji picha na kikokotoo.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Hiari: vikusanyaji na zana za kujenga, kwa programu unazojenga kutoka msimbo chanzo.</p></div>
 </div>
 <div class="intro-block">
-<p>Each layer's packages are a plain list, one package per line, in <code>images/desktop/</code>. To make the desktop yours, edit a list and build again — only the layers whose list changed, and the ones above them, are rebuilt.</p>
+<p>Vifurushi vya kila tabaka ni orodha rahisi, kifurushi kimoja kwa kila mstari, ndani ya <code>images/desktop/</code>. Ili kulifanya eneo-kazi kuwa lako, hariri orodha na ujenge tena — ni tabaka ambazo orodha zake zimebadilika, na zile zilizo juu yake, pekee zinazojengwa upya.</p>
 <pre class="moult-code">nano images/desktop/apps.lst              # e.g. add libreoffice, gimp, vlc
 ./moult.py lock    desktop
 ./moult.py build   desktop
 ./moult.py flatten desktop --top apps    # one base.sfs of the whole desktop</pre>
-<p>On our test machine the whole desktop builds in about eight minutes and flattens to a 730 MB <code>base.sfs</code>. It boots with moult's own initrd to the login screen in about six seconds. The login is <strong>moult</strong>, password <strong>moult</strong> — change it after the first login.</p>
+<p>Kwenye mashine yetu ya majaribio eneo-kazi zima hujengwa kwa takriban dakika nane na kubanwa kuwa faili moja la MB 730: <code>base.sfs</code>. Huwasha kwa initrd ya moult yenyewe hadi skrini ya kuingia kwa takriban sekunde sita. Jina la kuingia ni <strong>moult</strong>, nenosiri <strong>moult</strong> — libadilishe baada ya kuingia mara ya kwanza.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Any distro, from any distro</h2>
-<p>Only the "install packages" step differs</p>
+<h2>Distro yoyote, kutoka distro yoyote</h2>
+<p>Ni hatua ya “kusakinisha vifurushi” pekee inayotofautiana</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">🌀</div><h3>Debian and Ubuntu</h3><p>Start from debootstrap or from the official image. Full version locking and fast parallel downloads.</p></div>
-<div class="card"><div class="card-icon">🏔️</div><h3>Arch and CachyOS</h3><p>Start from the official Arch image. No pacman is needed on your own machine — an Arch image builds fine on a Debian PC.</p></div>
-<div class="card"><div class="card-icon">🎩</div><h3>Fedora</h3><p>Start from Fedora's official image, with weak dependencies left out to keep layers small.</p></div>
+<div class="card"><div class="card-icon">🌀</div><h3>Debian na Ubuntu</h3><p>Anza kutoka debootstrap au kutoka picha rasmi. Ufungaji kamili wa matoleo na upakuaji sambamba wa haraka.</p></div>
+<div class="card"><div class="card-icon">🏔️</div><h3>Arch na CachyOS</h3><p>Anza kutoka picha rasmi ya Arch. Hauhitaji pacman kwenye mashine yako — picha ya Arch hujengwa vizuri kwenye PC ya Debian.</p></div>
+<div class="card"><div class="card-icon">🎩</div><h3>Fedora</h3><p>Anza kutoka picha rasmi ya Fedora, bila utegemezi dhaifu ili tabaka zibaki ndogo.</p></div>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Booting the result</h2>
-<p>A single file, or the separate layers</p>
+<h2>Kuwasha matokeo</h2>
+<p>Faili moja, au tabaka tofauti</p>
 </div>
 <div class="intro-block">
-<p><code>flatten</code> merges a chain of layers into one squashfs file — the same kind of file as the <code>base.sfs</code> of a Puppy Linux or Fatdog-style system, or the squashfs of a live CD. <code>assemble</code> collects the separate layer files, numbered in boot order, to be stacked at boot.</p>
-<p>moult comes with the recipe for its own <strong>initrd</strong>, the small start-up system the kernel runs first. Its boot script started as the init of James Budiono's Fatdog64 initrd and was modified for moult. The build script puts it together with Debian's busybox and the disk tools your machine already has: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Point your boot loader at your kernel and this initrd, and tell it where the layers are:</p>
+<p><code>flatten</code> huunganisha mnyororo wa tabaka kuwa faili moja la squashfs — aina ile ile ya faili kama <code>base.sfs</code> ya mfumo wa Puppy Linux au wa mtindo wa Fatdog, au squashfs ya CD hai. <code>assemble</code> hukusanya faili za tabaka tofauti, zikiwa zimepewa namba kwa mpangilio wa kuwasha, ili zirundikwe wakati wa kuwasha.</p>
+<p>moult huja na mapishi ya <strong>initrd</strong> yake yenyewe, mfumo mdogo wa kuanzisha ambao kernel huendesha kwanza. Hati yake ya kuwasha ilianza kama init ya initrd ya Fatdog64 ya James Budiono na ikarekebishwa kwa ajili ya moult. Hati ya kujenga huiunganisha na busybox ya Debian na zana za diski ambazo mashine yako tayari inazo: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Elekeza kipakiaji cha kuwasha kwenye kernel yako na initrd hii, na ukiambie tabaka ziko wapi:</p>
 <pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
 kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
 extrasfs1=device:nvme0n1p2:boot/desktop.sfs
 savefile=direct:device:nvme0n1p2:save</pre>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>What you need</h2>
-<p>A Linux PC and a few standard tools</p>
+<h2>Unachohitaji</h2>
+<p>PC ya Linux na zana chache za kawaida</p>
 </div>
 <table class="spec-table">
-<tr><th>Needed</th><th>Kwa nini</th></tr>
-<tr><td>Linux, x86-64, as root</td><td>Layers must keep the right file owners</td></tr>
-<tr><td>Python 3.11 or newer</td><td>moult is one Python file using only the standard library</td></tr>
-<tr><td>bubblewrap 0.11 or newer</td><td>The build sandbox</td></tr>
-<tr><td>squashfs-tools, tar, zstd</td><td>Packing layers and unpacking official distro images</td></tr>
-<tr><td>debootstrap</td><td>Only for Debian images started with debootstrap</td></tr>
-<tr><td>2 GB to 25 GB of disk space</td><td>A small image to a full desktop, including the download cache</td></tr>
+<tr><th>Inahitajika</th><th>Kwa nini</th></tr>
+<tr><td>Linux, x86-64, kama root</td><td>Tabaka lazima zihifadhi wamiliki sahihi wa faili</td></tr>
+<tr><td>Python 3.11 au jipya zaidi</td><td>moult ni faili moja la Python linalotumia maktaba ya kawaida pekee</td></tr>
+<tr><td>bubblewrap 0.11 au jipya zaidi</td><td>Sandbox ya ujenzi</td></tr>
+<tr><td>squashfs-tools, tar, zstd</td><td>Kufunga tabaka na kufungua picha rasmi za distro</td></tr>
+<tr><td>debootstrap</td><td>Kwa picha za Debian zilizoanzishwa na debootstrap pekee</td></tr>
+<tr><td>GB 2 hadi GB 25 za nafasi ya diski</td><td>Kutoka picha ndogo hadi eneo-kazi kamili, pamoja na akiba ya vipakuliwa</td></tr>
 </table>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Read the manual</h2>
-<p>Everything above in full, step by step</p>
+<h2>Soma mwongozo</h2>
+<p>Yote yaliyo juu kwa ukamilifu, hatua kwa hatua</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">📘</div><h3>User manual (PDF)</h3><p>Installing, writing image files, seeds, locking, compiling programs, booting, the initrd, cleaning up and troubleshooting. <a href="../moult-assets/Moult-User-Manual.pdf">Download the PDF</a>.</p></div>
-<div class="card"><div class="card-icon">💻</div><h3>Source code</h3><p>moult, the example images and the initrd recipe are on GitHub under the GNU GPL version 3 or later. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
-<div class="card"><div class="card-icon">☕</div><h3>Support moult</h3><p>moult is free. If it is useful to you, you can support its development at <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
+<div class="card"><div class="card-icon">📘</div><h3>Mwongozo wa mtumiaji (PDF)</h3><p>Kusakinisha, kuandika faili za picha, mbegu, kufunga matoleo, kukusanya programu, kuwasha, initrd, kusafisha na kutatua matatizo. <a href="../moult-assets/Moult-User-Manual.pdf">Pakua PDF</a>.</p></div>
+<div class="card"><div class="card-icon">💻</div><h3>Msimbo chanzo</h3><p>moult, picha za mfano na mapishi ya initrd ziko GitHub chini ya GNU GPL toleo la 3 au jipya zaidi. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
+<div class="card"><div class="card-icon">☕</div><h3>Saidia moult</h3><p>moult ni bure. Ikiwa inakufaa, unaweza kusaidia maendeleo yake kupitia <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
 </div>
 <div class="cta-band">
 <h3>moult</h3>
-<p>Free software under the GNU GPL version 3 or later — download it, use it, improve it.</p>
-<a class="btn btn-solid" href="https://github.com/cou645/moult">Get moult on GitHub</a>
-<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Download (.tar.gz)</a>
-<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">User manual (PDF)</a>
+<p>Programu huria chini ya GNU GPL toleo la 3 au jipya zaidi — ipakue, itumie, iboreshe.</p>
+<a class="btn btn-solid" href="https://github.com/cou645/moult">Pata moult kwenye GitHub</a>
+<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Pakua (.tar.gz)</a>
+<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">Mwongozo wa mtumiaji (PDF)</a>
 </div>
 </div>
 <footer>

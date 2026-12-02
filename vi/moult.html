@@ -22,7 +22,7 @@
 <body>
 <a class="skip-link" href="#main">Chuyển đến nội dung chính</a>
 <div class="pre-note">
-  moult is free software under the GNU GPL version 3 or later — <a href="https://github.com/cou645/moult">get it on GitHub</a>.
+  moult là phần mềm tự do theo giấy phép GNU GPL phiên bản 3 trở lên — <a href="https://github.com/cou645/moult">tải trên GitHub</a>.
 </div>
 <nav aria-label="Chính">
 <div class="nav-inner">
@@ -48,40 +48,40 @@
 <div class="hero">
 <div class="hero-icon">🦎</div>
 <h1>moult</h1>
-<p class="sub">Build a Linux operating system as a stack of layers — from a short recipe, in a sandbox, without ever rebuilding what hasn't changed.</p>
+<p class="sub">Dựng một hệ điều hành Linux như một chồng lớp — từ một công thức ngắn, trong sandbox, không bao giờ dựng lại thứ chưa thay đổi.</p>
 <div class="hero-badges">
 <span class="badge">🧩 Debian, Ubuntu, Arch, Fedora</span>
-<span class="badge">⚡ Nothing built twice</span>
-<span class="badge">🔒 Sealed sandbox builds</span>
-<span class="badge">🐧 Boots with its own initrd</span>
-<span class="badge">🆓 Free software (GPL v3)</span>
+<span class="badge">⚡ Không gì dựng hai lần</span>
+<span class="badge">🔒 Dựng trong sandbox kín</span>
+<span class="badge">🐧 Khởi động bằng initrd riêng</span>
+<span class="badge">🆓 Phần mềm tự do (GPL v3)</span>
 </div>
 </div>
 <div class="page" id="main" role="main">
 <div class="intro-block">
-<h2>What moult does</h2>
-<p>moult builds the files of a Linux system from a short recipe you write. The recipe names a starting point, called the <strong>seed</strong> — a minimal Debian, Ubuntu, Arch or Fedora — and then a list of <strong>layers</strong>. Each layer adds something on top of the one below it: some packages, some files of your own, some commands to run.</p>
-<p>Each layer is built in a sealed sandbox and keeps only the files that layer changed. A finished layer is one compressed <code>.sfs</code> file. Boot the layers stacked on top of each other, or merge them into a single file.</p>
+<h2>moult làm gì</h2>
+<p>moult dựng các tệp của một hệ thống Linux từ một công thức ngắn do bạn viết. Công thức nêu một điểm khởi đầu, gọi là <strong>hạt giống (seed)</strong> — một bản Debian, Ubuntu, Arch hoặc Fedora tối giản — rồi một danh sách các <strong>lớp</strong>. Mỗi lớp thêm thứ gì đó lên trên lớp bên dưới: vài gói, vài tệp của riêng bạn, vài lệnh cần chạy.</p>
+<p>Mỗi lớp được dựng trong một sandbox kín và chỉ giữ các tệp mà lớp đó đã thay đổi. Một lớp hoàn chỉnh là một tệp nén <code>.sfs</code> . Khởi động các lớp xếp chồng lên nhau, hoặc gộp chúng thành một tệp duy nhất.</p>
 </div>
 <div class="section-title">
-<h2>Why it is quick and predictable</h2>
-<p>Three ideas do all the work</p>
+<h2>Vì sao nhanh và dễ đoán</h2>
+<p>Ba ý tưởng làm toàn bộ công việc</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">♻️</div><h3>Nothing is built twice</h3><p>Every layer gets a fingerprint of everything that went into it. Build again with nothing changed and the layer is reused in seconds. Change one layer and only that layer and the ones above it are rebuilt.</p></div>
-<div class="card"><div class="card-icon">⚡</div><h3>Side by side</h3><p>Layers that sit on the same parent are built at the same time. A tree-shaped image — a shared core with desktop, server and developer branches — builds faster than one long line.</p></div>
-<div class="card"><div class="card-icon">🧼</div><h3>Nothing sneaks in</h3><p>Package downloads and caches are shared between builds but never stored inside a layer. The build machine's own files, host name and network settings never enter the image.</p></div>
-<div class="card"><div class="card-icon">📌</div><h3>Same result next week</h3><p>Lock an image and every package is pinned to an exact version. Building again later gives the same system, and every package downloads at once before the build starts.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>Compile your own programs</h3><p>Programs built from source are compiled in a throw-away sandbox on a build layer. Only what they install reaches the image — never the compiler, headers or source code.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>Kind to your desktop</h3><p>Builds run with low priority and a memory ceiling, and wait while the computer is busy. Your desktop stays usable while a full system image builds.</p></div>
+<div class="card"><div class="card-icon">♻️</div><h3>Không gì được dựng hai lần</h3><p>Mỗi lớp có một dấu vân tay của mọi thứ đi vào nó. Dựng lại khi không có gì thay đổi và lớp được dùng lại trong vài giây. Đổi một lớp thì chỉ lớp đó và các lớp phía trên được dựng lại.</p></div>
+<div class="card"><div class="card-icon">⚡</div><h3>Song song</h3><p>Các lớp có cùng lớp cha được dựng cùng lúc. Một image hình cây — một lõi chung với các nhánh desktop, máy chủ và lập trình — dựng nhanh hơn một chuỗi dài.</p></div>
+<div class="card"><div class="card-icon">🧼</div><h3>Không gì lọt vào</h3><p>Các gói tải về và bộ nhớ đệm được dùng chung giữa các lần dựng nhưng không bao giờ lưu trong một lớp. Tệp riêng, tên máy và cài đặt mạng của máy dựng không bao giờ lọt vào image.</p></div>
+<div class="card"><div class="card-icon">📌</div><h3>Cùng kết quả vào tuần sau</h3><p>Khóa một image thì mọi gói được ghim vào một phiên bản chính xác. Dựng lại sau này cho ra cùng hệ thống, và mọi gói được tải cùng lúc trước khi bắt đầu dựng.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>Biên dịch chương trình của riêng bạn</h3><p>Chương trình dựng từ mã nguồn được biên dịch trong một sandbox dùng một lần trên lớp build. Chỉ những gì chúng cài đặt mới vào image — không bao giờ có trình biên dịch, header hay mã nguồn.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>Nhẹ nhàng với desktop của bạn</h3><p>Việc dựng chạy với mức ưu tiên thấp và giới hạn bộ nhớ, và chờ khi máy tính đang bận. Desktop của bạn vẫn dùng được trong khi cả một image hệ thống đang được dựng.</p></div>
 </div>
 <div class="intro-block" style="margin-top:3rem;">
-<h2>Why it is called moult</h2>
-<p>Puppy Linux was built with <em>woof</em>, and the puppy grew into <em>Fatdog</em>. moult is what the dog does next: dogs moult their coat, and chameleons shed their skin, a piece at a time, with the new one already there underneath. That is how moult builds a system — one layer at a time, each replaceable on its own, instead of rebuilding everything.</p>
+<h2>Vì sao tên là moult</h2>
+<p>Puppy Linux được dựng bằng <em>woof</em>, và chú cún lớn lên thành <em>Fatdog</em>. moult là việc con chó làm tiếp theo: chó thay lông (tiếng Anh là “moult”), còn tắc kè hoa lột da, từng mảng một, với lớp mới đã có sẵn bên dưới. Đó là cách moult dựng một hệ thống — từng lớp một, mỗi lớp thay riêng được, thay vì dựng lại tất cả.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Your first image</h2>
-<p>Four commands, as root</p>
+<h2>Image đầu tiên của bạn</h2>
+<p>Bốn lệnh, với quyền root</p>
 </div>
 <div class="intro-block">
 <pre class="moult-code">./moult.py plan  trixie-mini     # what will be built
@@ -89,7 +89,7 @@
 ./moult.py build trixie-mini     # build the layers
 ./moult.py shell trixie-mini     # look around inside — changes vanish on exit
 ./moult.py flatten trixie-mini   # one squashfs file of the whole image</pre>
-<p>A recipe is a short TOML file. This one starts from a minimal Debian and adds two layers that build at the same time:</p>
+<p>Công thức là một tệp TOML ngắn. Công thức này bắt đầu từ một Debian tối giản và thêm hai lớp được dựng cùng lúc:</p>
 <pre class="moult-code">[image]
 name = "trixie-mini"
 distro = "debian"
@@ -108,75 +108,75 @@ parent = "core"
 packages = ["rsync", "htop", "squashfs-tools"]</pre>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>A desktop, ready to build</h2>
-<p>A light Debian 13 desktop, in seven layers</p>
+<h2>Một màn hình desktop sẵn sàng để dựng</h2>
+<p>Một desktop Debian 13 nhẹ, gồm bảy lớp</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Boots to a console: systemd, users, apt, shell tools, Python, git.</p></div>
-<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware for Wi-Fi, Bluetooth, graphics and sound chips, CPU microcode, video acceleration.</p></div>
-<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager with its tray icon, Wi-Fi, Bluetooth and a firewall.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>A login screen, Openbox with a panel, a terminal, file manager, text editor and on-screen keyboard.</p></div>
-<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Sound with a volume control, a video player and the common codecs.</p></div>
-<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, an archive manager, an image viewer and a calculator.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Optional: compilers and build tools, for programs you build from source.</p></div>
+<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Khởi động tới console: systemd, người dùng, apt, công cụ shell, Python, git.</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware cho chip Wi-Fi, Bluetooth, đồ họa và âm thanh, microcode CPU, tăng tốc video.</p></div>
+<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager với biểu tượng trên khay, Wi-Fi, Bluetooth và tường lửa.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>Màn hình đăng nhập, Openbox với thanh panel, terminal, trình quản lý tệp, trình soạn thảo văn bản và bàn phím ảo.</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Âm thanh với điều chỉnh âm lượng, trình phát video và các codec thông dụng.</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, trình quản lý tệp nén, trình xem ảnh và máy tính.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Tùy chọn: trình biên dịch và công cụ build, cho các chương trình bạn dựng từ mã nguồn.</p></div>
 </div>
 <div class="intro-block">
-<p>Each layer's packages are a plain list, one package per line, in <code>images/desktop/</code>. To make the desktop yours, edit a list and build again — only the layers whose list changed, and the ones above them, are rebuilt.</p>
+<p>Các gói của mỗi lớp là một danh sách đơn giản, mỗi dòng một gói, trong <code>images/desktop/</code>. Để biến desktop thành của riêng bạn, sửa một danh sách và dựng lại — chỉ những lớp có danh sách thay đổi, và các lớp phía trên, mới được dựng lại.</p>
 <pre class="moult-code">nano images/desktop/apps.lst              # e.g. add libreoffice, gimp, vlc
 ./moult.py lock    desktop
 ./moult.py build   desktop
 ./moult.py flatten desktop --top apps    # one base.sfs of the whole desktop</pre>
-<p>On our test machine the whole desktop builds in about eight minutes and flattens to a 730 MB <code>base.sfs</code>. It boots with moult's own initrd to the login screen in about six seconds. The login is <strong>moult</strong>, password <strong>moult</strong> — change it after the first login.</p>
+<p>Trên máy thử của chúng tôi, toàn bộ desktop dựng xong trong khoảng tám phút và được gộp thành một tệp 730 MB: <code>base.sfs</code>. Nó khởi động bằng initrd riêng của moult tới màn hình đăng nhập trong khoảng sáu giây. Tên đăng nhập là <strong>moult</strong>, mật khẩu <strong>moult</strong> — hãy đổi sau lần đăng nhập đầu tiên.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Any distro, from any distro</h2>
-<p>Only the "install packages" step differs</p>
+<h2>Bất kỳ distro nào, từ bất kỳ distro nào</h2>
+<p>Chỉ bước “cài gói” là khác nhau</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">🌀</div><h3>Debian and Ubuntu</h3><p>Start from debootstrap or from the official image. Full version locking and fast parallel downloads.</p></div>
-<div class="card"><div class="card-icon">🏔️</div><h3>Arch and CachyOS</h3><p>Start from the official Arch image. No pacman is needed on your own machine — an Arch image builds fine on a Debian PC.</p></div>
-<div class="card"><div class="card-icon">🎩</div><h3>Fedora</h3><p>Start from Fedora's official image, with weak dependencies left out to keep layers small.</p></div>
+<div class="card"><div class="card-icon">🌀</div><h3>Debian và Ubuntu</h3><p>Bắt đầu từ debootstrap hoặc từ image chính thức. Khóa phiên bản đầy đủ và tải song song nhanh.</p></div>
+<div class="card"><div class="card-icon">🏔️</div><h3>Arch và CachyOS</h3><p>Bắt đầu từ image Arch chính thức. Máy bạn không cần pacman — một image Arch vẫn dựng tốt trên PC chạy Debian.</p></div>
+<div class="card"><div class="card-icon">🎩</div><h3>Fedora</h3><p>Bắt đầu từ image chính thức của Fedora, bỏ các phụ thuộc yếu để các lớp nhỏ gọn.</p></div>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Booting the result</h2>
-<p>A single file, or the separate layers</p>
+<h2>Khởi động kết quả</h2>
+<p>Một tệp duy nhất, hoặc các lớp riêng</p>
 </div>
 <div class="intro-block">
-<p><code>flatten</code> merges a chain of layers into one squashfs file — the same kind of file as the <code>base.sfs</code> of a Puppy Linux or Fatdog-style system, or the squashfs of a live CD. <code>assemble</code> collects the separate layer files, numbered in boot order, to be stacked at boot.</p>
-<p>moult comes with the recipe for its own <strong>initrd</strong>, the small start-up system the kernel runs first. Its boot script started as the init of James Budiono's Fatdog64 initrd and was modified for moult. The build script puts it together with Debian's busybox and the disk tools your machine already has: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Point your boot loader at your kernel and this initrd, and tell it where the layers are:</p>
+<p><code>flatten</code> gộp một chuỗi lớp thành một tệp squashfs — cùng loại tệp với <code>base.sfs</code> của hệ thống Puppy Linux hoặc kiểu Fatdog, hay squashfs của một live CD. <code>assemble</code> gom các tệp lớp riêng, đánh số theo thứ tự khởi động, để xếp chồng khi khởi động.</p>
+<p>moult đi kèm công thức cho <strong>initrd</strong> riêng của nó, hệ thống khởi động nhỏ mà kernel chạy đầu tiên. Script khởi động của nó bắt nguồn từ init trong initrd Fatdog64 của James Budiono và đã được sửa cho moult. Script build ghép nó với busybox của Debian và các công cụ đĩa mà máy bạn đã có: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. Trỏ trình nạp khởi động tới kernel của bạn và initrd này, rồi cho nó biết các lớp nằm ở đâu:</p>
 <pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
 kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
 extrasfs1=device:nvme0n1p2:boot/desktop.sfs
 savefile=direct:device:nvme0n1p2:save</pre>
 </div>
 <div class="section-title" style="margin-top:3rem;">
-<h2>What you need</h2>
-<p>A Linux PC and a few standard tools</p>
+<h2>Bạn cần gì</h2>
+<p>Một PC Linux và vài công cụ tiêu chuẩn</p>
 </div>
 <table class="spec-table">
-<tr><th>Needed</th><th>Tại sao</th></tr>
-<tr><td>Linux, x86-64, as root</td><td>Layers must keep the right file owners</td></tr>
-<tr><td>Python 3.11 or newer</td><td>moult is one Python file using only the standard library</td></tr>
-<tr><td>bubblewrap 0.11 or newer</td><td>The build sandbox</td></tr>
-<tr><td>squashfs-tools, tar, zstd</td><td>Packing layers and unpacking official distro images</td></tr>
-<tr><td>debootstrap</td><td>Only for Debian images started with debootstrap</td></tr>
-<tr><td>2 GB to 25 GB of disk space</td><td>A small image to a full desktop, including the download cache</td></tr>
+<tr><th>Cần thiết</th><th>Tại sao</th></tr>
+<tr><td>Linux, x86-64, với quyền root</td><td>Các lớp phải giữ đúng chủ sở hữu tệp</td></tr>
+<tr><td>Python 3.11 trở lên</td><td>moult là một tệp Python duy nhất, chỉ dùng thư viện chuẩn</td></tr>
+<tr><td>bubblewrap 0.11 trở lên</td><td>Sandbox để dựng</td></tr>
+<tr><td>squashfs-tools, tar, zstd</td><td>Đóng gói các lớp và giải nén image chính thức của distro</td></tr>
+<tr><td>debootstrap</td><td>Chỉ cho image Debian khởi tạo bằng debootstrap</td></tr>
+<tr><td>2 GB đến 25 GB dung lượng đĩa</td><td>Từ image nhỏ tới desktop đầy đủ, kể cả bộ nhớ đệm tải về</td></tr>
 </table>
 <div class="section-title" style="margin-top:3rem;">
-<h2>Read the manual</h2>
-<p>Everything above in full, step by step</p>
+<h2>Đọc hướng dẫn</h2>
+<p>Mọi điều ở trên, đầy đủ, từng bước</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">📘</div><h3>User manual (PDF)</h3><p>Installing, writing image files, seeds, locking, compiling programs, booting, the initrd, cleaning up and troubleshooting. <a href="../moult-assets/Moult-User-Manual.pdf">Download the PDF</a>.</p></div>
-<div class="card"><div class="card-icon">💻</div><h3>Source code</h3><p>moult, the example images and the initrd recipe are on GitHub under the GNU GPL version 3 or later. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
-<div class="card"><div class="card-icon">☕</div><h3>Support moult</h3><p>moult is free. If it is useful to you, you can support its development at <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
+<div class="card"><div class="card-icon">📘</div><h3>Hướng dẫn sử dụng (PDF)</h3><p>Cài đặt, viết tệp image, seed, khóa phiên bản, biên dịch chương trình, khởi động, initrd, dọn dẹp và xử lý sự cố. <a href="../moult-assets/Moult-User-Manual.pdf">Tải PDF</a>.</p></div>
+<div class="card"><div class="card-icon">💻</div><h3>Mã nguồn</h3><p>moult, các image mẫu và công thức initrd có trên GitHub theo giấy phép GNU GPL phiên bản 3 trở lên. <a href="https://github.com/cou645/moult">github.com/cou645/moult</a>.</p></div>
+<div class="card"><div class="card-icon">☕</div><h3>Ủng hộ moult</h3><p>moult miễn phí. Nếu nó hữu ích với bạn, bạn có thể ủng hộ việc phát triển tại <a href="https://buymeacoffee.com/stemsee">buymeacoffee.com/stemsee</a>.</p></div>
 </div>
 <div class="cta-band">
 <h3>moult</h3>
-<p>Free software under the GNU GPL version 3 or later — download it, use it, improve it.</p>
-<a class="btn btn-solid" href="https://github.com/cou645/moult">Get moult on GitHub</a>
-<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Download (.tar.gz)</a>
-<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">User manual (PDF)</a>
+<p>Phần mềm tự do theo GNU GPL phiên bản 3 trở lên — tải về, sử dụng, cải tiến.</p>
+<a class="btn btn-solid" href="https://github.com/cou645/moult">Tải moult trên GitHub</a>
+<a class="btn" href="https://github.com/cou645/moult/archive/refs/heads/main.tar.gz">Tải về (.tar.gz)</a>
+<a class="btn" href="../moult-assets/Moult-User-Manual.pdf">Hướng dẫn sử dụng (PDF)</a>
 </div>
 </div>
 <footer>
