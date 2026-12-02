@@ -108,6 +108,27 @@ parent = "core"
 packages = ["rsync", "htop", "squashfs-tools"]</pre>
 </div>
 <div class="section-title" style="margin-top:3rem;">
+<h2>A desktop, ready to build</h2>
+<p>A light Debian 13 desktop, in seven layers</p>
+</div>
+<div class="cards">
+<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Boots to a console: systemd, users, apt, shell tools, Python, git.</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware for Wi-Fi, Bluetooth, graphics and sound chips, CPU microcode, video acceleration.</p></div>
+<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager with its tray icon, Wi-Fi, Bluetooth and a firewall.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>A login screen, Openbox with a panel, a terminal, file manager, text editor and on-screen keyboard.</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Sound with a volume control, a video player and the common codecs.</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, an archive manager, an image viewer and a calculator.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Optional: compilers and build tools, for programs you build from source.</p></div>
+</div>
+<div class="intro-block">
+<p>Each layer's packages are a plain list, one package per line, in <code>images/desktop/</code>. To make the desktop yours, edit a list and build again — only the layers whose list changed, and the ones above them, are rebuilt.</p>
+<pre class="moult-code">nano images/desktop/apps.lst              # e.g. add libreoffice, gimp, vlc
+./moult.py lock    desktop
+./moult.py build   desktop
+./moult.py flatten desktop --top apps    # one base.sfs of the whole desktop</pre>
+<p>On our test machine the whole desktop builds in about eight minutes and flattens to a 730 MB <code>base.sfs</code>. It boots with moult's own initrd to the login screen in about six seconds. The login is <strong>moult</strong>, password <strong>moult</strong> — change it after the first login.</p>
+</div>
+<div class="section-title" style="margin-top:3rem;">
 <h2>Any distro, from any distro</h2>
 <p>Only the "install packages" step differs</p>
 </div>
