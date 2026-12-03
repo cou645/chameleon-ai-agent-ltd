@@ -419,6 +419,12 @@
 <p>We have working drafts, not yet in any release, of the annual accounts a micro-entity (FRS 105) or small company (FRS 102 Section 1A) must prepare, a tax computation in HMRC's prescribed layout, and a Company Tax Return (CT600). They could let a small company do its year end in one place. <strong>This app cannot file any of them today, and we make no promise that it will.</strong> That depends on an accountant's review, on HMRC recognising the software for Company Tax Returns, on passing HMRC's test services, and on Companies House's own requirements.</p>
 </div>
 <div class="card">
+<div class="card-icon">🧾</div>
+<h3>Director loans, worked out</h3>
+<p><strong>In development, alongside the Company Tax Return drafts.</strong> Money a director takes out that isn't pay, dividends or expenses is a loan from the company. The app keeps a loan account for each director and shows what each one owes. If a director who is also a shareholder hasn't repaid within nine months of the year end, the company pays a temporary tax on the loan: 33.75%, or 35.75% for loans made from 6 April 2026, following the higher dividend rate. HMRC gives it back once the loan is repaid. The app works out the tax and the date to repay by, and warns if a loan is repaid and borrowed again within 30 days.</p>
+<p>If the company writes a loan off, the app books it and warns that it then counts as the director's income. It is taxed like a dividend on their tax return, National Insurance is due through payroll, and the company gets no Corporation Tax deduction for it, though it can still reclaim the tax it paid on the loan. If more than £10,000 was owed at any time in a tax year, the app works out the taxable benefit at HMRC's official interest rate (3.75% for 2025-26 and 2026-27) and the employer's National Insurance on it, and adds the P11D and payment dates to your reminders. <strong>Check these figures with your accountant.</strong></p>
+</div>
+<div class="card">
 <div class="card-icon">📋</div>
 <h3>Security paperwork, checked like code</h3>
 <p>ISO/IEC 27001 is the international standard for managing information security. It lists 93 security measures, and a company must say for each one whether it applies and what proves it. We keep that list, and automated tests check on every change that all 93 are there, that every file and test named as proof exists, and that the risk scores add up. The first run found 14 measures missing from our list; they are now covered. We are working towards the standard; we are <strong>not certified</strong> to it.</p>
@@ -457,6 +463,9 @@
 <li><a href="https://www.icaew.com/technical/corporate-reporting/uk-gaap/uk-gaap-faqs/micro-entities-accounts-faqs" rel="noopener">ICAEW: Micro-entities accounts FAQs</a></li>
 <li><a href="https://www.icaew.com/insights/viewpoints-on-the-news/2024/dec-2024/uk-company-size-thresholds-to-increase-from-april-2025" rel="noopener">ICAEW: UK company size thresholds increase from April 2025</a></li>
 <li><a href="https://gofile.co.uk/knowledgebase/corporation-tax/ct-payment-deadlines/" rel="noopener">GoFile: Corporation Tax payment deadlines</a></li>
+<li><a href="https://www.gov.uk/directors-loans" rel="noopener">GOV.UK: Director's loans</a></li>
+<li><a href="https://www.gov.uk/government/publications/rates-and-allowances-beneficial-loan-arrangements-hmrc-official-rates/beneficial-loan-arrangements-hmrc-official-rates" rel="noopener">GOV.UK: Beneficial loan arrangements, HMRC official rates</a></li>
+<li><a href="https://www.gov.uk/hmrc-internal-manuals/company-taxation-manual/ctm61660" rel="noopener">HMRC Company Taxation Manual CTM61660: a loan written off, and Class 1 National Insurance</a></li>
 <li><a href="https://www.iso.org/standard/27001" rel="noopener">ISO/IEC 27001:2022: Information security management systems, requirements</a></li>
 <li><a href="https://www.iso.org/standard/75652.html" rel="noopener">ISO/IEC 27002:2022: Information security controls</a></li>
 <li><a href="https://www.iso27001security.com/" rel="noopener">ISO27k Forum: ISO27k Toolkit (free, CC BY-NC-SA 4.0), studied for the device check and our security records</a></li>

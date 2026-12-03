@@ -419,6 +419,12 @@
 <p>私たちは、小規模事業体 (FRS 105) または小規模企業 (FRS 102 セクション 1A) が作成しなければならない年次決算書、HMRC の規定のレイアウトでの税金計算、および法人税申告書 (CT600) について、まだリリースされていない作業草案を持っています。中小企業に年末を一か所でやらせることもできるだろう。 <strong>このアプリは現在、それらをファイルすることはできませんし、そうするという約束もありません。</strong> それは会計士の審査、HMRC が法人税申告書用ソフトウェアを認定すること、HMRC のテスト サービスに合格すること、および Companies House 独自の要件に依存します。</p>
 </div>
 <div class="card">
+<div class="card-icon">🧾</div>
+<h3>役員貸付金を自動で計算</h3>
+<p><strong>開発中。法人税申告書の下書きと合わせて進めています。</strong> 役員が会社から引き出したお金のうち、給与・配当・経費でないものは会社からの貸付金です。アプリは役員ごとに貸付金勘定を管理し、それぞれの未返済額を表示します。株主でもある役員が決算日から9か月以内に返済しなかった場合、会社はその貸付金に一時的な税金を払います。税率は33.75%で、2026年4月6日以降の貸付金は配当の高い税率に合わせて35.75%です。貸付金が返済されると、HMRCがこの税金を返還します。アプリは税額と返済期限を計算し、返済後30日以内に再び借りた場合は警告します。</p>
+<p>会社が貸付金を免除した場合、アプリはそれを記帳し、その金額が役員の所得になることを警告します。役員の確定申告では配当と同様に課税され、給与計算を通じてNational Insuranceがかかり、会社は法人税の控除を受けられません。ただし、貸付金について支払った税金は引き続き取り戻せます。課税年度中のいずれかの時点で残高が1万ポンドを超えていた場合、アプリはHMRCの公定利率（2025-26年度と2026-27年度は3.75%）で課税対象の利益と事業主負担のNational Insuranceを計算し、P11Dと支払いの期日をリマインダーに追加します。 <strong>これらの数字は会計士と確認してください。</strong></p>
+</div>
+<div class="card">
 <div class="card-icon">📋</div>
 <h3>セキュリティ書類をコードのようにチェック</h3>
 <p>ISO/IEC 27001 は、情報セキュリティを管理するための国際規格です。これには 93 のセキュリティ対策が列挙されており、企業はそれぞれの対策について、それが適用されるかどうか、またそれを何を証明するかを述べなければなりません。私たちはそのリストを保管し、自動テストはすべての変更をチェックし、93 個すべてが存在すること、証明として指定されたすべてのファイルとテストが存在すること、リスク スコアが合計されていることを確認します。最初の実行では、リストに 14 小節が欠けていることがわかりました。現在はカバーされています。私たちは標準に向けて取り組んでいます。私たちは <strong>認定されていない</strong> それに。</p>
@@ -457,6 +463,9 @@
 <li><a href="https://www.icaew.com/technical/corporate-reporting/uk-gaap/uk-gaap-faqs/micro-entities-accounts-faqs" rel="noopener">ICAEW: マイクロエンティティアカウントに関するよくある質問</a></li>
 <li><a href="https://www.icaew.com/insights/viewpoints-on-the-news/2024/dec-2024/uk-company-size-thresholds-to-increase-from-april-2025" rel="noopener">ICAEW：英国の企業規模の基準が2025年4月から引き上げられる</a></li>
 <li><a href="https://gofile.co.uk/knowledgebase/corporation-tax/ct-payment-deadlines/" rel="noopener">GoFile: 法人税の納税期限</a></li>
+<li><a href="https://www.gov.uk/directors-loans" rel="noopener">GOV.UK: 役員貸付金</a></li>
+<li><a href="https://www.gov.uk/government/publications/rates-and-allowances-beneficial-loan-arrangements-hmrc-official-rates/beneficial-loan-arrangements-hmrc-official-rates" rel="noopener">GOV.UK: 優遇貸付の取り決め、HMRCの公定利率</a></li>
+<li><a href="https://www.gov.uk/hmrc-internal-manuals/company-taxation-manual/ctm61660" rel="noopener">HMRC法人税マニュアル CTM61660: 免除された貸付金とClass 1 National Insurance</a></li>
 <li><a href="https://www.iso.org/standard/27001" rel="noopener">ISO/IEC 27001:2022: 情報セキュリティ管理システム、要件</a></li>
 <li><a href="https://www.iso.org/standard/75652.html" rel="noopener">ISO/IEC 27002:2022: 情報セキュリティ管理</a></li>
 <li><a href="https://www.iso27001security.com/" rel="noopener">ISO27k フォーラム: ISO27k ツールキット (無料、CC BY-NC-SA 4.0)、デバイス チェックとセキュリティ記録のために研究されました</a></li>
