@@ -77,7 +77,7 @@
 </div>
 <div class="intro-block" style="margin-top:3rem;">
 <h2>なぜ moult という名前なのか</h2>
-<p>Puppy Linux は以下を使用して構築されました <em>横糸</em>、そして子犬は成長しました <em>ファットドッグ</em>。moult は犬が次にすることです。犬は毛が生え替わり（英語で「moult」）、カメレオンは脱皮します。少しずつ、新しい皮はもう下にできています。moult もそうやってシステムを作ります。すべてを作り直すのではなく、一度に一層ずつ、それぞれを単独で入れ替えられるように。</p>
+<p>Puppy Linux は以下を使用して構築されました <em>woof</em>、そして子犬は成長しました <em>Fatdog</em>。moult は犬が次にすることです。犬は毛が生え替わり（英語で「moult」）、カメレオンは脱皮します。少しずつ、新しい皮はもう下にできています。moult もそうやってシステムを作ります。すべてを作り直すのではなく、一度に一層ずつ、それぞれを単独で入れ替えられるように。</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>あなたの最初のイメージ</h2>
@@ -112,13 +112,13 @@ packages = ["rsync", "htop", "squashfs-tools"]</pre>
 <p>7 つのレイヤーからなる軽量な Debian 13 デスクトップ</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>コンソールまで起動：systemd、ユーザー、apt、シェルツール、Python、git。</p></div>
-<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Wi-Fi、Bluetooth、グラフィックス、サウンドチップ用ファームウェア、CPU マイクロコード、動画支援。</p></div>
-<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>トレイアイコン付きの NetworkManager、Wi-Fi、Bluetooth、ファイアウォール。</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>ログイン画面、パネル付きの Openbox、端末、ファイルマネージャー、テキストエディター、スクリーンキーボード。</p></div>
-<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>音量調整付きのサウンド、動画プレーヤー、一般的なコーデック。</p></div>
-<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox、アーカイブマネージャー、画像ビューアー、電卓。</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>任意：ソースからプログラムを作るためのコンパイラーとビルドツール。</p></div>
+<div class="card"><div class="card-icon">⚙️</div><h3><code>core</code></h3><p>コンソールまで起動：systemd、ユーザー、apt、シェルツール、Python、git。</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3><code>hw</code></h3><p>Wi-Fi、Bluetooth、グラフィックス、サウンドチップ用ファームウェア、CPU マイクロコード、動画支援。</p></div>
+<div class="card"><div class="card-icon">📶</div><h3><code>net</code></h3><p>トレイアイコン付きの NetworkManager、Wi-Fi、Bluetooth、ファイアウォール。</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3><code>desktop</code></h3><p>ログイン画面、パネル付きの Openbox、端末、ファイルマネージャー、テキストエディター、スクリーンキーボード。</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3><code>media</code></h3><p>音量調整付きのサウンド、動画プレーヤー、一般的なコーデック。</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3><code>apps</code></h3><p>Firefox、アーカイブマネージャー、画像ビューアー、電卓。</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3><code>devx</code></h3><p>任意：ソースからプログラムを作るためのコンパイラーとビルドツール。</p></div>
 </div>
 <div class="intro-block">
 <p>各レイヤーのパッケージは 1 行に 1 つのシンプルなリストで、場所は <code>images/desktop/</code>です。デスクトップを自分好みにするには、リストを編集してもう一度ビルドします。リストが変わったレイヤーとその上のレイヤーだけが作り直されます。</p>
@@ -143,7 +143,7 @@ packages = ["rsync", "htop", "squashfs-tools"]</pre>
 </div>
 <div class="intro-block">
 <p><code>flatten</code> 一連のレイヤーを 1 つの squashfs ファイルにマージします。これは、 <code>base.sfs</code> Puppy Linux または Fatdog スタイルのシステム、またはライブ CD の squashfs。 <code>assemble</code> 起動時にスタックされるように、起動順序で番号付けされた個別のレイヤー ファイルを収集します。</p>
-<p>moult には独自の <strong>初期化</strong>のレシピが付属します。カーネルが最初に実行する小さな起動システムです。その起動スクリプトは James Budiono 氏の Fatdog64 initrd の init を元にし、moult 用に変更されました。ビルドスクリプトは、Debian の busybox と、あなたのマシンにすでにあるディスクツールと組み合わせて作ります： <code>initrd/build-initrd.sh /boot/initrd-moult</code>。ブートローダーにカーネルとこの initrd を指定し、レイヤーがどこにあるかを指示します。</p>
+<p>moult には独自の <strong>initrd</strong>のレシピが付属します。カーネルが最初に実行する小さな起動システムです。その起動スクリプトは James Budiono 氏の Fatdog64 initrd の init を元にし、moult 用に変更されました。ビルドスクリプトは、Debian の busybox と、あなたのマシンにすでにあるディスクツールと組み合わせて作ります： <code>initrd/build-initrd.sh /boot/initrd-moult</code>。ブートローダーにカーネルとこの initrd を指定し、レイヤーがどこにあるかを指示します。</p>
 <pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
 kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
 extrasfs1=device:nvme0n1p2:boot/desktop.sfs
@@ -158,7 +158,7 @@ savefile=direct:device:nvme0n1p2:save</pre>
 <tr><td>Linux、x86-64、root として</td><td>レイヤーは正しいファイル所有者を保持する必要がある</td></tr>
 <tr><td>Python 3.11以降</td><td>moult は標準ライブラリだけを使う 1 つの Python ファイルです</td></tr>
 <tr><td>バブルラップ 0.11 以降</td><td>ビルドサンドボックス</td></tr>
-<tr><td>squashfs ツール、tar、zstd</td><td>レイヤーのパックと公式ディストリビューションイメージの解凍</td></tr>
+<tr><td>squashfs-tools, tar, zstd</td><td>レイヤーのパックと公式ディストリビューションイメージの解凍</td></tr>
 <tr><td>デブートストラップ</td><td>debootstrap で開始された Debian イメージのみ</td></tr>
 <tr><td>2 GB ～ 25 GB のディスク容量</td><td>ダウンロード キャッシュを含む小さな画像をデスクトップ全体に</td></tr>
 </table>

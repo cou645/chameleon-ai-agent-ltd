@@ -77,7 +77,7 @@
 </div>
 <div class="intro-block" style="margin-top:3rem;">
 <h2>왜 이름이 moult인가</h2>
-<p>강아지 리눅스는 다음과 같이 만들어졌습니다. <em>씨</em>그리고 강아지는 이렇게 자랐습니다 <em>팻독</em>. moult는 개가 다음에 하는 일입니다. 개는 털갈이를 하고(영어로 “moult”), 카멜레온은 허물을 벗습니다. 한 조각씩, 새 피부는 이미 그 아래에 있습니다. moult도 그렇게 시스템을 만듭니다. 모든 것을 다시 만드는 대신 한 번에 한 레이어씩, 각각 따로 교체할 수 있게.</p>
+<p>강아지 리눅스는 다음과 같이 만들어졌습니다. <em>woof</em>그리고 강아지는 이렇게 자랐습니다 <em>Fatdog</em>. moult는 개가 다음에 하는 일입니다. 개는 털갈이를 하고(영어로 “moult”), 카멜레온은 허물을 벗습니다. 한 조각씩, 새 피부는 이미 그 아래에 있습니다. moult도 그렇게 시스템을 만듭니다. 모든 것을 다시 만드는 대신 한 번에 한 레이어씩, 각각 따로 교체할 수 있게.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>첫 번째 이미지</h2>
@@ -112,13 +112,13 @@ packages = ["rsync", "htop", "squashfs-tools"]</pre>
 <p>7개 레이어로 된 가벼운 Debian 13 데스크톱</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>콘솔까지 부팅: systemd, 사용자, apt, 셸 도구, Python, git.</p></div>
-<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Wi-Fi, Bluetooth, 그래픽, 사운드 칩용 펌웨어, CPU 마이크로코드, 비디오 가속.</p></div>
-<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>트레이 아이콘이 있는 NetworkManager, Wi-Fi, Bluetooth, 방화벽.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>로그인 화면, 패널이 있는 Openbox, 터미널, 파일 관리자, 텍스트 편집기, 화상 키보드.</p></div>
-<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>볼륨 조절이 있는 사운드, 동영상 플레이어, 일반 코덱.</p></div>
-<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, 압축 파일 관리자, 이미지 뷰어, 계산기.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>선택 사항: 소스에서 빌드하는 프로그램을 위한 컴파일러와 빌드 도구.</p></div>
+<div class="card"><div class="card-icon">⚙️</div><h3><code>core</code></h3><p>콘솔까지 부팅: systemd, 사용자, apt, 셸 도구, Python, git.</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3><code>hw</code></h3><p>Wi-Fi, Bluetooth, 그래픽, 사운드 칩용 펌웨어, CPU 마이크로코드, 비디오 가속.</p></div>
+<div class="card"><div class="card-icon">📶</div><h3><code>net</code></h3><p>트레이 아이콘이 있는 NetworkManager, Wi-Fi, Bluetooth, 방화벽.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3><code>desktop</code></h3><p>로그인 화면, 패널이 있는 Openbox, 터미널, 파일 관리자, 텍스트 편집기, 화상 키보드.</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3><code>media</code></h3><p>볼륨 조절이 있는 사운드, 동영상 플레이어, 일반 코덱.</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3><code>apps</code></h3><p>Firefox, 압축 파일 관리자, 이미지 뷰어, 계산기.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3><code>devx</code></h3><p>선택 사항: 소스에서 빌드하는 프로그램을 위한 컴파일러와 빌드 도구.</p></div>
 </div>
 <div class="intro-block">
 <p>각 레이어의 패키지는 한 줄에 하나씩 적은 간단한 목록이며, 위치는 <code>images/desktop/</code>입니다. 데스크톱을 내 것으로 만들려면 목록을 고치고 다시 빌드하세요. 목록이 바뀐 레이어와 그 위의 레이어만 다시 빌드됩니다.</p>
@@ -143,7 +143,7 @@ packages = ["rsync", "htop", "squashfs-tools"]</pre>
 </div>
 <div class="intro-block">
 <p><code>flatten</code> 일련의 레이어를 하나의 squashfs 파일로 병합합니다. <code>base.sfs</code> Puppy Linux 또는 Fatdog 스타일 시스템 또는 라이브 CD의 squashfs. <code>assemble</code> 부팅 순서에 따라 번호가 매겨진 별도의 레이어 파일을 수집하여 부팅 시 쌓입니다.</p>
-<p>moult에는 자체 <strong>초기화</strong> 레시피가 함께 제공됩니다. 커널이 가장 먼저 실행하는 작은 시작 시스템입니다. 부팅 스크립트는 James Budiono의 Fatdog64 initrd의 init에서 시작해 moult에 맞게 수정되었습니다. 빌드 스크립트는 이를 Debian의 busybox와 여러분의 컴퓨터에 이미 있는 디스크 도구와 함께 묶습니다: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. 커널과 이 initrd에서 부트로더를 가리키고 레이어가 어디에 있는지 알려줍니다.</p>
+<p>moult에는 자체 <strong>initrd</strong> 레시피가 함께 제공됩니다. 커널이 가장 먼저 실행하는 작은 시작 시스템입니다. 부팅 스크립트는 James Budiono의 Fatdog64 initrd의 init에서 시작해 moult에 맞게 수정되었습니다. 빌드 스크립트는 이를 Debian의 busybox와 여러분의 컴퓨터에 이미 있는 디스크 도구와 함께 묶습니다: <code>initrd/build-initrd.sh /boot/initrd-moult</code>. 커널과 이 initrd에서 부트로더를 가리키고 레이어가 어디에 있는지 알려줍니다.</p>
 <pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
 kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
 extrasfs1=device:nvme0n1p2:boot/desktop.sfs
@@ -158,7 +158,7 @@ savefile=direct:device:nvme0n1p2:save</pre>
 <tr><td>Linux, x86-64, 루트로</td><td>레이어는 올바른 파일 소유자를 유지해야 합니다</td></tr>
 <tr><td>Python 3.11 이상</td><td>moult는 표준 라이브러리만 쓰는 Python 파일 하나입니다</td></tr>
 <tr><td>버블랩 0.11 이상</td><td>빌드 샌드박스</td></tr>
-<tr><td>squashfs 도구, tar, zstd</td><td>레이어 패킹 및 공식 배포판 이미지 언패킹</td></tr>
+<tr><td>squashfs-tools, tar, zstd</td><td>레이어 패킹 및 공식 배포판 이미지 언패킹</td></tr>
 <tr><td>디부트스트랩</td><td>debootstrap으로 시작된 Debian 이미지에만 해당</td></tr>
 <tr><td>2GB~25GB의 디스크 공간</td><td>다운로드 캐시를 포함하여 전체 데스크탑에 대한 작은 이미지</td></tr>
 </table>

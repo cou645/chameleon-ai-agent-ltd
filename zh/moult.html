@@ -77,7 +77,7 @@
 </div>
 <div class="intro-block" style="margin-top:3rem;">
 <h2>为什么叫 moult</h2>
-<p>Puppy Linux 是用 <em>纬</em>，小狗长成了 <em>胖狗</em>。moult 是狗接下来做的事：狗会换毛（英语叫 “moult”），变色龙会蜕皮，一次一块，新皮早已在下面长好。moult 就是这样构建系统的——一次一层，每层都能单独替换，而不是全部重建。</p>
+<p>Puppy Linux 是用 <em>woof</em>，小狗长成了 <em>Fatdog</em>。moult 是狗接下来做的事：狗会换毛（英语叫 “moult”），变色龙会蜕皮，一次一块，新皮早已在下面长好。moult 就是这样构建系统的——一次一层，每层都能单独替换，而不是全部重建。</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>你的第一张图片</h2>
@@ -112,13 +112,13 @@ packages = ["rsync", "htop", "squashfs-tools"]</pre>
 <p>一个轻量的 Debian 13 桌面，共七层</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>启动到控制台：systemd、用户、apt、shell 工具、Python、git。</p></div>
-<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Wi-Fi、蓝牙、显卡和声卡芯片的固件，CPU 微码，视频加速。</p></div>
-<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>带托盘图标的 NetworkManager、Wi-Fi、蓝牙和防火墙。</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>登录界面、带面板的 Openbox、终端、文件管理器、文本编辑器和屏幕键盘。</p></div>
-<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>带音量控制的声音、视频播放器和常用编解码器。</p></div>
-<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox、压缩包管理器、图片查看器和计算器。</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>可选：编译器和构建工具，用于从源码构建的程序。</p></div>
+<div class="card"><div class="card-icon">⚙️</div><h3><code>core</code></h3><p>启动到控制台：systemd、用户、apt、shell 工具、Python、git。</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3><code>hw</code></h3><p>Wi-Fi、蓝牙、显卡和声卡芯片的固件，CPU 微码，视频加速。</p></div>
+<div class="card"><div class="card-icon">📶</div><h3><code>net</code></h3><p>带托盘图标的 NetworkManager、Wi-Fi、蓝牙和防火墙。</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3><code>desktop</code></h3><p>登录界面、带面板的 Openbox、终端、文件管理器、文本编辑器和屏幕键盘。</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3><code>media</code></h3><p>带音量控制的声音、视频播放器和常用编解码器。</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3><code>apps</code></h3><p>Firefox、压缩包管理器、图片查看器和计算器。</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3><code>devx</code></h3><p>可选：编译器和构建工具，用于从源码构建的程序。</p></div>
 </div>
 <div class="intro-block">
 <p>每层的软件包是一份简单列表，每行一个软件包，位于 <code>images/desktop/</code>。想让桌面成为你自己的，就编辑列表再构建一次——只有列表改变了的层以及它上面的层会被重建。</p>
@@ -143,7 +143,7 @@ packages = ["rsync", "htop", "squashfs-tools"]</pre>
 </div>
 <div class="intro-block">
 <p><code>flatten</code> 将一系列层合并到一个 squashfs 文件中——与 <code>base.sfs</code> Puppy Linux 或 Fatdog 风格的系统，或者 live CD 的 squashfs。 <code>assemble</code> 收集单独的层文件，按启动顺序编号，在启动时堆叠。</p>
-<p>moult 自带其 <strong>初始化程序</strong> 的配方，即内核最先运行的小型启动系统。它的启动脚本源自 James Budiono 的 Fatdog64 initrd 中的 init，并为 moult 做了修改。构建脚本将它与 Debian 的 busybox 以及你机器上已有的磁盘工具组合在一起： <code>initrd/build-initrd.sh /boot/initrd-moult</code>。将引导加载程序指向内核和这个 initrd，并告诉它各层的位置：</p>
+<p>moult 自带其 <strong>initrd</strong> 的配方，即内核最先运行的小型启动系统。它的启动脚本源自 James Budiono 的 Fatdog64 initrd 中的 init，并为 moult 做了修改。构建脚本将它与 Debian 的 busybox 以及你机器上已有的磁盘工具组合在一起： <code>initrd/build-initrd.sh /boot/initrd-moult</code>。将引导加载程序指向内核和这个 initrd，并告诉它各层的位置：</p>
 <pre class="moult-code">basesfs=direct:device:nvme0n1p2:boot/base.sfs
 kernelmodules=direct:device:nvme0n1p2:boot/kernel-modules.sfs
 extrasfs1=device:nvme0n1p2:boot/desktop.sfs
@@ -158,7 +158,7 @@ savefile=direct:device:nvme0n1p2:save</pre>
 <tr><td>Linux，x86-64，作为 root</td><td>图层必须保留正确的文件所有者</td></tr>
 <tr><td>Python 3.11 或更高版本</td><td>moult 是单个 Python 文件，只使用标准库</td></tr>
 <tr><td>bubblewrap 0.11 或更新版本</td><td>构建沙箱</td></tr>
-<tr><td>squashfs-工具、tar、zstd</td><td>打包层并解压官方发行版镜像</td></tr>
+<tr><td>squashfs-tools, tar, zstd</td><td>打包层并解压官方发行版镜像</td></tr>
 <tr><td>反引导程序</td><td>仅适用于以 debootstrap 启动的 Debian 映像</td></tr>
 <tr><td>2 GB 至 25 GB 磁盘空间</td><td>小图像到完整桌面，包括下载缓存</td></tr>
 </table>

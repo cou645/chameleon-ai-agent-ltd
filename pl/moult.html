@@ -77,7 +77,7 @@
 </div>
 <div class="intro-block" style="margin-top:3rem;">
 <h2>Skąd nazwa moult</h2>
-<p>Puppy Linux został zbudowany z <em>wątek</em>i szczeniak urósł <em>Grubas</em>. moult to to, co pies robi dalej: psy linieją (po angielsku „moult”), a kameleony zrzucają skórę kawałek po kawałku, z nową już pod spodem. Tak moult buduje system — po jednej warstwie, każdą wymienialną osobno, zamiast budować wszystko od nowa.</p>
+<p>Puppy Linux został zbudowany z <em>woof</em>i szczeniak urósł <em>Fatdog</em>. moult to to, co pies robi dalej: psy linieją (po angielsku „moult”), a kameleony zrzucają skórę kawałek po kawałku, z nową już pod spodem. Tak moult buduje system — po jednej warstwie, każdą wymienialną osobno, zamiast budować wszystko od nowa.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>Twój pierwszy obraz</h2>
@@ -112,13 +112,13 @@ packages = ["rsync", "htop", "squashfs-tools"]</pre>
 <p>Lekki pulpit Debian 13 w siedmiu warstwach</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Uruchamia się do konsoli: systemd, użytkownicy, apt, narzędzia powłoki, Python, git.</p></div>
-<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware do układów Wi-Fi, Bluetooth, grafiki i dźwięku, mikrokod CPU, akceleracja wideo.</p></div>
-<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager z ikoną w zasobniku, Wi-Fi, Bluetooth i zapora sieciowa.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>Ekran logowania, Openbox z panelem, terminal, menedżer plików, edytor tekstu i klawiatura ekranowa.</p></div>
-<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Dźwięk z regulacją głośności, odtwarzacz wideo i popularne kodeki.</p></div>
-<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, menedżer archiwów, przeglądarka obrazów i kalkulator.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Opcjonalnie: kompilatory i narzędzia do budowania, dla programów budowanych ze źródeł.</p></div>
+<div class="card"><div class="card-icon">⚙️</div><h3><code>core</code></h3><p>Uruchamia się do konsoli: systemd, użytkownicy, apt, narzędzia powłoki, Python, git.</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3><code>hw</code></h3><p>Firmware do układów Wi-Fi, Bluetooth, grafiki i dźwięku, mikrokod CPU, akceleracja wideo.</p></div>
+<div class="card"><div class="card-icon">📶</div><h3><code>net</code></h3><p>NetworkManager z ikoną w zasobniku, Wi-Fi, Bluetooth i zapora sieciowa.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3><code>desktop</code></h3><p>Ekran logowania, Openbox z panelem, terminal, menedżer plików, edytor tekstu i klawiatura ekranowa.</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3><code>media</code></h3><p>Dźwięk z regulacją głośności, odtwarzacz wideo i popularne kodeki.</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3><code>apps</code></h3><p>Firefox, menedżer archiwów, przeglądarka obrazów i kalkulator.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3><code>devx</code></h3><p>Opcjonalnie: kompilatory i narzędzia do budowania, dla programów budowanych ze źródeł.</p></div>
 </div>
 <div class="intro-block">
 <p>Pakiety każdej warstwy to zwykła lista, jeden pakiet w wierszu, w <code>images/desktop/</code>. Aby dopasować pulpit do siebie, zmień listę i zbuduj ponownie — przebudowywane są tylko warstwy, których lista się zmieniła, i te nad nimi.</p>
@@ -158,7 +158,7 @@ savefile=direct:device:nvme0n1p2:save</pre>
 <tr><td>Linux, x86-64, jako root</td><td>Warstwy muszą mieć odpowiednich właścicieli plików</td></tr>
 <tr><td>Python 3.11 lub nowszy</td><td>moult to jeden plik Pythona, korzystający tylko z biblioteki standardowej</td></tr>
 <tr><td>folia bąbelkowa 0.11 lub nowsza</td><td>Budowa piaskownicy</td></tr>
-<tr><td>narzędzia-squashfs, tar, zstd</td><td>Pakowanie warstw i rozpakowywanie oficjalnych obrazów dystrybucji</td></tr>
+<tr><td>squashfs-tools, tar, zstd</td><td>Pakowanie warstw i rozpakowywanie oficjalnych obrazów dystrybucji</td></tr>
 <tr><td>pasek startowy</td><td>Tylko dla obrazów Debiana rozpoczętych od debootstrap</td></tr>
 <tr><td>2 GB do 25 GB miejsca na dysku</td><td>Mały obraz na cały pulpit, łącznie z pamięcią podręczną pobierania</td></tr>
 </table>

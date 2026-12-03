@@ -77,7 +77,7 @@
 </div>
 <div class="intro-block" style="margin-top:3rem;">
 <h2>Почему он называется moult</h2>
-<p>Puppy Linux был создан с использованием <em>гав</em>, и щенок вырос в <em>Толстяк</em>. moult — это то, что собака делает дальше: собаки линяют (по-английски «moult»), а хамелеоны сбрасывают кожу по кусочку, и новая уже под ней. Так moult и собирает систему — по одному слою, каждый можно заменить отдельно, вместо того чтобы пересобирать всё.</p>
+<p>Puppy Linux был создан с использованием <em>woof</em>, и щенок вырос в <em>Fatdog</em>. moult — это то, что собака делает дальше: собаки линяют (по-английски «moult»), а хамелеоны сбрасывают кожу по кусочку, и новая уже под ней. Так moult и собирает систему — по одному слою, каждый можно заменить отдельно, вместо того чтобы пересобирать всё.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>Ваше первое изображение</h2>
@@ -112,13 +112,13 @@ packages = ["rsync", "htop", "squashfs-tools"]</pre>
 <p>Лёгкий рабочий стол Debian 13 из семи слоёв</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Загружается до консоли: systemd, пользователи, apt, инструменты оболочки, Python, git.</p></div>
-<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Прошивки для чипов Wi-Fi, Bluetooth, графики и звука, микрокод процессора, видеоускорение.</p></div>
-<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager со значком в трее, Wi-Fi, Bluetooth и брандмауэр.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>Экран входа, Openbox с панелью, терминал, файловый менеджер, текстовый редактор и экранная клавиатура.</p></div>
-<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Звук с регулятором громкости, видеоплеер и распространённые кодеки.</p></div>
-<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, менеджер архивов, просмотрщик изображений и калькулятор.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Необязательно: компиляторы и инструменты сборки для программ, собираемых из исходников.</p></div>
+<div class="card"><div class="card-icon">⚙️</div><h3><code>core</code></h3><p>Загружается до консоли: systemd, пользователи, apt, инструменты оболочки, Python, git.</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3><code>hw</code></h3><p>Прошивки для чипов Wi-Fi, Bluetooth, графики и звука, микрокод процессора, видеоускорение.</p></div>
+<div class="card"><div class="card-icon">📶</div><h3><code>net</code></h3><p>NetworkManager со значком в трее, Wi-Fi, Bluetooth и брандмауэр.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3><code>desktop</code></h3><p>Экран входа, Openbox с панелью, терминал, файловый менеджер, текстовый редактор и экранная клавиатура.</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3><code>media</code></h3><p>Звук с регулятором громкости, видеоплеер и распространённые кодеки.</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3><code>apps</code></h3><p>Firefox, менеджер архивов, просмотрщик изображений и калькулятор.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3><code>devx</code></h3><p>Необязательно: компиляторы и инструменты сборки для программ, собираемых из исходников.</p></div>
 </div>
 <div class="intro-block">
 <p>Пакеты каждого слоя — простой список, по одному пакету в строке, в <code>images/desktop/</code>. Чтобы настроить рабочий стол под себя, измените список и соберите заново — пересобираются только слои с изменённым списком и те, что над ними.</p>
@@ -158,7 +158,7 @@ savefile=direct:device:nvme0n1p2:save</pre>
 <tr><td>Linux, x86-64, с правами root</td><td>Слои должны содержать правильных владельцев файлов.</td></tr>
 <tr><td>Python 3.11 или новее</td><td>moult — это один файл на Python, использующий только стандартную библиотеку</td></tr>
 <tr><td>пузырьковая пленка 0.11 или новее</td><td>Песочница сборки</td></tr>
-<tr><td>инструменты для сквошфс, tar, zstd</td><td>Упаковка слоев и распаковка официальных образов дистрибутива</td></tr>
+<tr><td>squashfs-tools, tar, zstd</td><td>Упаковка слоев и распаковка официальных образов дистрибутива</td></tr>
 <tr><td>перезагрузка</td><td>Только для образов Debian, запускаемых с помощью debootstrap.</td></tr>
 <tr><td>От 2 ГБ до 25 ГБ дискового пространства</td><td>Небольшое изображение на полный рабочий стол, включая кэш загрузок.</td></tr>
 </table>

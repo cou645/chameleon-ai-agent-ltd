@@ -77,7 +77,7 @@
 </div>
 <div class="intro-block" style="margin-top:3rem;">
 <h2>Porque se chama moult</h2>
-<p>Puppy Linux foi construído com <em>uau</em>, e o cachorrinho cresceu <em>Cachorro Gordo</em>. moult é o que o cão faz a seguir: os cães mudam o pelo («moult» em inglês) e os camaleões mudam de pele, um pedaço de cada vez, com a nova já por baixo. É assim que o moult constrói um sistema — uma camada de cada vez, cada uma substituível por si, em vez de reconstruir tudo.</p>
+<p>Puppy Linux foi construído com <em>woof</em>, e o cachorrinho cresceu <em>Fatdog</em>. moult é o que o cão faz a seguir: os cães mudam o pelo («moult» em inglês) e os camaleões mudam de pele, um pedaço de cada vez, com a nova já por baixo. É assim que o moult constrói um sistema — uma camada de cada vez, cada uma substituível por si, em vez de reconstruir tudo.</p>
 </div>
 <div class="section-title" style="margin-top:3rem;">
 <h2>Sua primeira imagem</h2>
@@ -112,13 +112,13 @@ packages = ["rsync", "htop", "squashfs-tools"]</pre>
 <p>Um ambiente de trabalho Debian 13 leve, em sete camadas</p>
 </div>
 <div class="cards">
-<div class="card"><div class="card-icon">⚙️</div><h3>core</h3><p>Arranca até à consola: systemd, utilizadores, apt, ferramentas de shell, Python, git.</p></div>
-<div class="card"><div class="card-icon">🔌</div><h3>hw</h3><p>Firmware para chips de Wi-Fi, Bluetooth, gráficos e som, microcódigo da CPU, aceleração de vídeo.</p></div>
-<div class="card"><div class="card-icon">📶</div><h3>net</h3><p>NetworkManager com o seu ícone na bandeja, Wi-Fi, Bluetooth e uma firewall.</p></div>
-<div class="card"><div class="card-icon">🖥️</div><h3>desktop</h3><p>Um ecrã de início de sessão, Openbox com um painel, um terminal, gestor de ficheiros, editor de texto e teclado no ecrã.</p></div>
-<div class="card"><div class="card-icon">🎵</div><h3>media</h3><p>Som com controlo de volume, um leitor de vídeo e os codecs comuns.</p></div>
-<div class="card"><div class="card-icon">🌍</div><h3>apps</h3><p>Firefox, um gestor de arquivos, um visualizador de imagens e uma calculadora.</p></div>
-<div class="card"><div class="card-icon">🛠️</div><h3>devx</h3><p>Opcional: compiladores e ferramentas de compilação, para programas compilados a partir do código-fonte.</p></div>
+<div class="card"><div class="card-icon">⚙️</div><h3><code>core</code></h3><p>Arranca até à consola: systemd, utilizadores, apt, ferramentas de shell, Python, git.</p></div>
+<div class="card"><div class="card-icon">🔌</div><h3><code>hw</code></h3><p>Firmware para chips de Wi-Fi, Bluetooth, gráficos e som, microcódigo da CPU, aceleração de vídeo.</p></div>
+<div class="card"><div class="card-icon">📶</div><h3><code>net</code></h3><p>NetworkManager com o seu ícone na bandeja, Wi-Fi, Bluetooth e uma firewall.</p></div>
+<div class="card"><div class="card-icon">🖥️</div><h3><code>desktop</code></h3><p>Um ecrã de início de sessão, Openbox com um painel, um terminal, gestor de ficheiros, editor de texto e teclado no ecrã.</p></div>
+<div class="card"><div class="card-icon">🎵</div><h3><code>media</code></h3><p>Som com controlo de volume, um leitor de vídeo e os codecs comuns.</p></div>
+<div class="card"><div class="card-icon">🌍</div><h3><code>apps</code></h3><p>Firefox, um gestor de arquivos, um visualizador de imagens e uma calculadora.</p></div>
+<div class="card"><div class="card-icon">🛠️</div><h3><code>devx</code></h3><p>Opcional: compiladores e ferramentas de compilação, para programas compilados a partir do código-fonte.</p></div>
 </div>
 <div class="intro-block">
 <p>Os pacotes de cada camada são uma lista simples, um pacote por linha, em <code>images/desktop/</code>. Para personalizar o ambiente de trabalho, edite uma lista e construa de novo — só as camadas cuja lista mudou, e as que estão acima, são reconstruídas.</p>
@@ -158,7 +158,7 @@ savefile=direct:device:nvme0n1p2:save</pre>
 <tr><td>Linux, x86-64, como root</td><td>As camadas devem manter os proprietários de arquivos corretos</td></tr>
 <tr><td>Python 3.11 ou mais recente</td><td>O moult é um único ficheiro Python que usa apenas a biblioteca padrão</td></tr>
 <tr><td>bubblewrap 0.11 ou mais recente</td><td>A caixa de areia de construção</td></tr>
-<tr><td>ferramentas squashfs, tar, zstd</td><td>Empacotando camadas e descompactando imagens oficiais da distribuição</td></tr>
+<tr><td>squashfs-tools, tar, zstd</td><td>Empacotando camadas e descompactando imagens oficiais da distribuição</td></tr>
 <tr><td>debootstrap</td><td>Apenas para imagens Debian iniciadas com debootstrap</td></tr>
 <tr><td>2 GB a 25 GB de espaço em disco</td><td>Uma pequena imagem para uma área de trabalho completa, incluindo o cache de download</td></tr>
 </table>
