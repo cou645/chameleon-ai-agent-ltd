@@ -347,7 +347,8 @@ python3 chameleon_accounting.py --companies-house 12345678</pre>
 <p>The Companies House lookup needs a free API key from <code>developer.company-information.service.gov.uk</code> in <code>api_keys.env</code> as <code>COMPANIES_HOUSE_API_KEY</code>. Use a key from a <em>Live</em> application for real companies; a <em>Test</em> key works only against the sandbox (<code>--companies-house-sandbox</code>). Neither check proves legal identity — that rests with HMRC's VAT register and the MTD authorisation.</p>
 
 <h2>14. Multiple devices and licensing</h2>
-<p>A licence covers one desktop and one phone, paired together as a seat (typically by scanning a QR code shown by the desktop app). Additional devices may connect and sync as secondary binds. One device at a time is expected to hold MTD filing authority for a set of books; others may view, edit and sync.</p>
+<p>A licence covers one desktop and one phone, together as a seat.</p>
+<div class="note"><strong>Coming soon:</strong> pairing the phone with the desktop (by scanning a QR code shown by the desktop app) and keeping the same books in step on both. Until then, each device keeps its own books. When pairing arrives, additional devices will be able to connect and sync as secondary binds, and one device at a time will hold MTD filing authority for a set of books; others will be able to view, edit and sync.</div>
 <div class="note">No warranty is offered for data loss, conflicting edits or duplicate/missed filings arising from running the software, or syncing the same books, across more than one device. Review the device log where multiple devices are in use.</div>
 <pre>python3 chameleon_accounting.py --device-log 20
 python3 chameleon_accounting.py --device-log-event sync_pull --device-kind phone</pre>
